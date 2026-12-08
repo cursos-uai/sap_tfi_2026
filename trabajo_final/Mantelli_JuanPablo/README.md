@@ -8,6 +8,7 @@
 ## Documento
 
 - [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf): plan completo (capítulos 1–10), negocios y solución tecnológica. Versión enviada el 1/12/2026 (198 páginas).
+- [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
 
 ## Pack técnico ICONIX
 
