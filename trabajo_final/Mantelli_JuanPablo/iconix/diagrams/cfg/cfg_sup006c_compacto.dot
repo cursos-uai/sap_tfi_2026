@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=TB; nodesep=0.25; ranksep=0.18;
+  node [fontname="Helvetica", fontsize=10, style=filled, color="#555555", margin="0.08,0.04"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+  n1 [label="1", shape="circle", fillcolor="#E2E3E5", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n2 [label="2", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n3 [label="3", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n4 [label="4", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n5 [label="5", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n6 [label="6", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n7 [label="7", shape="circle", fillcolor="#E2E3E5", peripheries="2", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n1 -> n2;
+  n2 -> n3 [label="sí"];
+  n2 -> n4 [label="no"];
+  n3 -> n7;
+  n4 -> n5 [label="sí"];
+  n4 -> n6 [label="no"];
+  n5 -> n7;
+  n6 -> n7;
+  {rank=same; n2; n3;}
+  {rank=same; n4; n5;}
+  {rank=same; n4; n6;}
+}

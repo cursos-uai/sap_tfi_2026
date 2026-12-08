@@ -1,0 +1,93 @@
+@startuml d_sec_sup_001_ver_tablero_dia
+' D-SEC-SUP-001 — CU-SUP-001 Ver tablero del día
+' Deriva de D-ROB-SUP-001 · mismos objetos
+' Render: plantuml -tsvg -tpng d_sec_sup_001_ver_tablero_dia.puml
+
+title D-SEC-SUP-001 — Ver tablero del día (CU-SUP-001)\nDiagrama de secuencia — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+
+actor "Supervisor" as SUP
+
+participant "UI-SUP-TABLERO\n<<boundary>>" as B_TAB
+participant "UI-LOGIN\n<<boundary>>" as B_LOGIN
+
+participant "ValidarSesion\n<<control>>\n(CU-AUTH-001)" as C_AUTH
+participant "ListarSedesSupervision\n<<control>>" as C_SITES
+participant "ConstruirTableroDia\n<<control>>" as C_BOARD
+participant "CalcularEstadoAsistencia\n<<control>>\n<<Strategy>>" as C_STATE
+
+database "Usuario\n<<entity>>" as E_USER
+database "SupervisorAsignacion\n<<entity>>" as E_SA
+database "AsignacionSede\n<<entity>>" as E_ASIG
+database "Sede\n<<entity>>" as E_SEDE
+database "Fichada\n<<entity>>" as E_FIC
+database "AsignacionTurno\n<<entity>>" as E_AT
+database "Turno\n<<entity>>" as E_TURNO
+database "Jornada\n<<entity>>" as E_JOR
+database "EstadoAsistencia\n<<entity>>" as E_EST
+
+== Apertura ==
+
+SUP -> B_TAB : 1. abrir()
+activate B_TAB
+B_TAB -> C_AUTH : 2. validarSesion()
+activate C_AUTH
+C_AUTH -> E_USER : 3. tieneRol(supervisor|owner)
+C_AUTH --> B_TAB : 4. retorna acceso autorizado
+deactivate C_AUTH
+
+B_TAB -> C_SITES : 5. listar()
+activate C_SITES
+C_SITES -> E_SA : 6. obtenerAsignaciones()
+C_SITES -> E_SEDE : 7. cargar()
+C_SITES --> B_TAB : 8. mostrarSedes(sedes)
+deactivate C_SITES
+
+== Tablero del dia ==
+
+SUP -> B_TAB : 9. seleccionarSedeYFecha()
+B_TAB -> C_BOARD : 10. construir(sede, fecha)
+activate C_BOARD
+C_BOARD -> E_SA : 11. empleadosSupervisados()
+C_BOARD -> E_ASIG : 12. obtenerActivas()
+C_BOARD -> E_FIC : 13. delDia()
+C_BOARD -> E_AT : 14. vigente()
+C_BOARD -> E_TURNO : 15. resolver()
+C_BOARD -> E_JOR : 16. armar()
+
+loop por empleado
+  C_BOARD -> C_STATE : 17. calcular(jornada, turno)
+  activate C_STATE
+  C_STATE -> E_EST : 18. producir(estado)
+  C_STATE --> C_BOARD : 19. present|late|early_exit|…
+  deactivate C_STATE
+end
+
+C_BOARD --> B_TAB : 20. mostrarTabla(filas)
+deactivate C_BOARD
+B_TAB --> SUP : 21. muestra tabla
+
+alt sin empleados / sede fuera de alcance
+  C_BOARD --> B_TAB : mostrarError(vacio o sede fuera de alcance)
+else FA-05 — sesion invalida
+  C_AUTH -> B_LOGIN : mostrarLogin()
+  activate B_LOGIN
+  B_LOGIN --> SUP : pantalla login
+  deactivate B_LOGIN
+end
+
+deactivate B_TAB
+
+legend right
+  Mismos objetos que D-ROB-SUP-001
+  Pattern: Strategy estado
+  Includes: AUTH · alcance · sede · turno
+  Mensaje = operacion(args) de la clase que lo recibe
+endlegend
+
+@enduml

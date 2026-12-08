@@ -1,0 +1,57 @@
+@startuml d_pseq_sup_005_adapter_export
+' Secuencia del patrón Adapter (exportación de pre-liquidación) en acción (CU-SUP-005)
+' Nombres reales del código: backend/app/routers/pre_liquidations.py y backend/app/services/payroll_export.py
+' Render: plantuml -tsvg -tpng d_pseq_sup_005_adapter_export.puml
+
+title Adapter de exportación en acción — Exportar pre-liquidación (CU-SUP-005)\nSecuencia del patrón D-PAT-SUP-005
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 180
+
+actor "Supervisor / Dueño" as SUP
+participant "UI-SUP-HORAS\n<<boundary>>" as UI
+participant "ExportarPreLiquidacion\n<<control>> <<Client>>\npre_liquidations.export_pre_liquidation" as C
+participant "payroll_export\nget_payroll_exporter\n<<selector>>" as SEL
+participant "CsvPayrollExporter\n<<Adapter>>\n(Target: PayrollExportTarget)" as CSV
+participant "ArcaPayrollExporter\n<<Adapter>> stub" as ARCA
+participant "csv.DictWriter\n<<Adaptee>>\n(biblioteca estándar)" as DW
+database "PostgreSQL" as DB
+
+SUP -> UI : 1. exportar()
+UI -> C : 2. POST /pre-liquidations/{id}/export?exporter=csv|arca
+C -> DB : 3. cargar PreLiquidation y sus líneas
+
+break estado borrador o anulada (400) / sin acceso a la empresa (403)
+  C -[#red]-> UI : error HTTP; no se exporta
+end
+
+C -> C : 4. lines_from_orm(líneas)
+C -> SEL : 5. get_payroll_exporter(exporter)
+
+alt exporter = "csv" (o "default")
+  SEL --> C : 6. CsvPayrollExporter
+  C -> CSV : 7. export(pre_liquidation_id, company_id, from_date, to_date, lines)
+  CSV -> DW : 8. writeheader() y writerow(línea) por empleado
+  DW --> CSV : 9. texto CSV
+  CSV --> C : 10. (bytes utf-8-sig, "text/csv", "csv")
+  C -> DB : 11. estado = exported (exported_by, exported_at)
+  C --> UI : 12. descarga pre_liquidacion_{id}_{desde}_{hasta}.csv
+else exporter = "arca" (o "afip")
+  SEL --> C : 6. ArcaPayrollExporter
+  C -> ARCA : 7. export(...)
+  ARCA -[#red]-> C : NotImplementedError (no integrado)
+  C --> UI : HTTP 501, no cambia el estado
+else formato desconocido
+  SEL -[#red]-> C : ValueError
+  C --> UI : HTTP 400
+end
+
+legend right
+  El Client solo conoce el Target (PayrollExportTarget.export);
+  el layout del archivo queda dentro de cada Adapter.
+  Agregar ARCA = completar ArcaPayrollExporter, sin tocar el router.
+  export-with-template usa services/custom_export.py y queda fuera del patrón.
+endlegend
+@enduml

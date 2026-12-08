@@ -1,0 +1,111 @@
+@startuml d_sec_sup_006_revisar_inconsistencias
+' D-SEC-SUP-006 — CU-SUP-006 Revisar inconsistencias y corregir fichadas
+' Deriva de D-ROB-SUP-006 · mismos objetos
+' Render: plantuml -tsvg -tpng d_sec_sup_006_revisar_inconsistencias.puml
+
+title D-SEC-SUP-006 — Revisar inconsistencias y corregir fichadas\nDiagrama de secuencia — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+
+actor "Supervisor" as SUP
+
+participant "UI-SUP-INCONSISTENCIAS\n<<boundary>>" as B
+participant "UI-SUP-HORAS\n<<boundary>>" as B_H
+participant "UI-LOGIN\n<<boundary>>" as B_LOGIN
+
+participant "ValidarSesion\n<<control>>\n(CU-AUTH-001)" as C_AUTH
+participant "DetectarInconsistencias\n<<control>>" as C_DET
+participant "CalcularSemaforoHistorial\n<<control>>" as C_HIST
+participant "EnriquecerAnomaliaIA\n<<control>>" as C_AI
+participant "AplicarCorreccionFichada\n<<control>>\n<<Command>>" as C_CMD
+
+database "Usuario\n<<entity>>" as E_USER
+database "Sede\n<<entity>>" as E_SEDE
+database "AsignacionSede\n<<entity>>" as E_ASIG
+database "Contrato\n<<entity>>" as E_CTR
+database "Fichada\n<<entity>>" as E_FIC
+database "CorreccionFichada\n<<entity>>" as E_AUD
+database "Novedad\n<<entity>>" as E_NOV
+
+== Sesion ==
+
+SUP -> B : 1a. abrir()
+SUP -> B_H : 1b. editarDia()
+activate B
+activate B_H
+B -> C_AUTH : 2. validarSesion()
+B_H -> C_AUTH : 2b. validarSesion()
+activate C_AUTH
+C_AUTH -> E_USER : 3. tieneRol(supervisor|owner)
+C_AUTH --> B : 4. retorna acceso autorizado
+deactivate C_AUTH
+
+alt desde Anomalias
+  SUP -> B : 5. filtrar()
+  B -> C_DET : 6. clasificar(periodo, filtros)
+  activate C_DET
+  C_DET -> E_ASIG : 7. empleadosEnAlcance()
+  C_DET -> E_SEDE : 8. obtener()
+  C_DET -> E_FIC : 9. delPeriodo()
+  C_DET -> E_NOV : 10. delDia()
+  C_DET -> E_CTR : 11. reglas()
+  B -> C_HIST : 12. calcular(empleados, 90d)
+  activate C_HIST
+  C_HIST -> E_AUD : 13. historial()
+  C_HIST --> B : % / semaforo
+  deactivate C_HIST
+  C_DET --> B : 14. mostrarLista(lista, doc, porcentaje)
+  deactivate C_DET
+  B --> SUP : 15. muestra tabla / historial
+
+  opt Analizar con IA
+    SUP -> B : 16. analizarConIA()
+    B -> C_AI : 17. enriquecer(anomalias)
+    activate C_AI
+    C_AI -> E_NOV : 18. leerArchivo()
+    C_AI --> B : 19. retorna (aiScore, analisis)
+    deactivate C_AI
+  end
+
+  SUP -> B : 20. confirmarCorreccion()
+  B -> C_CMD : 21. execute(set_checkout|adjust)
+  activate C_CMD
+end
+
+alt desde Horas (detalle)
+  SUP -> B_H : 20b. confirmarCorreccion()
+  B_H -> C_CMD : 21b. execute(adjust|set_checkout)
+  activate C_CMD
+end
+
+C_CMD -> E_FIC : 22. mutar()
+C_CMD -> E_AUD : 23. persistir()
+C_CMD --> B : 24. mostrarLista(lista, doc, porcentaje)
+C_CMD --> B_H : 24b. refrescarHoras()
+deactivate C_CMD
+
+alt motivo invalido / sin permiso / IA error
+  C_CMD --> B : mostrarError(FA)
+else FA-08 — sesion invalida
+  C_AUTH -> B_LOGIN : mostrarLogin()
+  activate B_LOGIN
+  B_LOGIN --> SUP : pantalla login
+  deactivate B_LOGIN
+end
+
+deactivate B
+deactivate B_H
+
+legend right
+  Mismos objetos que D-ROB-SUP-006
+  Pattern: Command
+  DOM: CorreccionFichada · Novedad
+  Entradas: Anomalias | Editar en Horas
+  Mensaje = operacion(args) de la clase que lo recibe
+endlegend
+
+@enduml

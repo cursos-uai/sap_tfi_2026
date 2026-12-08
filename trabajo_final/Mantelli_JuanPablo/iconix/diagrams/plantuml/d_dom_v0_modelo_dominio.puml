@@ -1,0 +1,83 @@
+@startuml d_dom_v0_modelo_dominio
+' SiCheck — Modelo de dominio conceptual v0 (ICONIX M1)
+' Mismo estilo que los dominios por CU CORE: solo nombres + flechas en un solo sentido.
+' Sin atributos · sin operaciones · sin cardinalidad · sin rombos.
+' El significado de cada concepto está en el Glosario (modelo_dominio_v0.md).
+' Render: plantuml -tsvg -tpng d_dom_v0_modelo_dominio.puml
+
+title Modelo de dominio v0 — SiCheck\n(solo conceptos del mundo real)
+
+hide members
+hide circle
+skinparam shadowing false
+skinparam classFontSize 13
+left to right direction
+skinparam nodesep 40
+skinparam ranksep 70
+
+class Empresa
+class Sede
+class Contrato
+class Turno
+class DispositivoKiosco
+
+class Usuario
+class Legajo
+class AsignacionSede
+class AsignacionTurno
+class SupervisorAsignacion
+
+class Fichada
+class Jornada
+class EstadoAsistencia
+class PreLiquidacion
+class PreLiquidacionLinea
+class CorreccionFichada
+class Novedad
+class AuditoriaCheckOutForzado
+
+class MensajeDirecto
+class DispositivoConfianza
+
+' --- Relaciones (dueño → parte / referencia) ---
+Empresa --> Sede : tiene
+Empresa --> Contrato : tiene
+Contrato --> Turno : define
+Empresa --> Legajo : emplea
+Sede --> DispositivoKiosco : tiene
+
+Legajo --> Usuario : pertenece a
+Legajo --> Contrato : bajo
+Legajo --> AsignacionSede : asignado en
+AsignacionSede --> Sede : referencia
+AsignacionSede --> AsignacionTurno : turnos
+AsignacionTurno --> Turno : usa
+SupervisorAsignacion --> Usuario : supervisor
+SupervisorAsignacion --> Usuario : empleado
+SupervisorAsignacion --> Sede : en
+
+AsignacionSede --> Fichada : registra
+Jornada --> Fichada : compuesta por
+Jornada --> EstadoAsistencia : evalúa
+CorreccionFichada --> Fichada : corrige
+CorreccionFichada --> Usuario : corregidoPor
+CorreccionFichada --> Usuario : empleado
+CorreccionFichada --> Novedad : asociada a
+Novedad --> Usuario : empleado
+Novedad --> Usuario : creadaPor
+Novedad --> Sede : en
+AuditoriaCheckOutForzado --> Fichada : cierra
+AuditoriaCheckOutForzado --> Usuario : forzadoPor
+AuditoriaCheckOutForzado --> Usuario : empleado
+AuditoriaCheckOutForzado --> Sede : en
+
+Empresa --> PreLiquidacion : cierra
+PreLiquidacion --> PreLiquidacionLinea : detalla
+PreLiquidacionLinea --> Usuario : empleado
+
+MensajeDirecto --> Usuario : remitente
+MensajeDirecto --> Usuario : destinatario
+MensajeDirecto --> Sede : contexto
+DispositivoConfianza --> Usuario : de
+
+@enduml

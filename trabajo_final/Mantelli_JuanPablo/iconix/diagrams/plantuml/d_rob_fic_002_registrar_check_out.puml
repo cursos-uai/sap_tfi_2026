@@ -1,0 +1,64 @@
+@startuml d_rob_fic_002_registrar_check_out
+' D-ROB-FIC-002 — CU-FIC-002 Registrar check-out
+' Criterio oral: frontera = pantallas prototipo · control = verbos CU · entity = DOM
+' Render: plantuml -tsvg -tpng d_rob_fic_002_registrar_check_out.puml
+
+title D-ROB-FIC-002 — Registrar check-out (CU-FIC-002)\nAnálisis de robustez — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam backgroundColor white
+
+
+' Robustez (ICONIX): objetos conectados SIN orden temporal. El orden de los pasos va en el .md y en D-SEC.
+left to right direction
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 70
+
+actor "Empleado" as EMP
+boundary "UI-FIC-FICHADA\n(PantallaFichada)" as B_FIC
+boundary "UI-FIC-CHECKOUT\n(JornadaEnCurso)" as B_OUT
+boundary "UI-FIC-ERROR-RADIO\n(MensajeErrorGeocerca)" as B_ERR #white;line:red;line.bold;text:red
+boundary "UI-LOGIN\n(PantallaLogin)" as B_LOGIN #white;line:red;line.bold;text:red
+control "ValidarSesion\n(CU-AUTH-001)" as C_AUTH
+control "RegistrarCheckOut" as C_OUT
+control "ValidarUbicacionGPS\n(CU-GPS-001)" as C_GPS
+entity "Usuario" as E_USER
+entity "AsignacionSede" as E_ASIG
+entity "Sede" as E_SEDE
+entity "Fichada" as E_FIC
+entity "Jornada" as E_JOR
+
+EMP -- B_FIC
+EMP -- B_OUT
+EMP -[#red,bold]- B_ERR : <color:red>EX-02</color>
+EMP -[#red,bold]- B_LOGIN : <color:red>EX-03</color>
+B_FIC -- C_AUTH
+B_OUT -- C_OUT
+B_FIC -- C_OUT
+B_ERR -[#red,bold]- C_OUT : <color:red>EX-02</color>
+B_LOGIN -[#red,bold]- C_AUTH : <color:red>EX-03</color>
+C_OUT -- C_AUTH
+C_OUT -- C_GPS
+C_AUTH -- E_USER
+C_OUT -- E_USER
+C_OUT -- E_ASIG
+C_OUT -- E_SEDE
+C_OUT -- E_FIC
+C_OUT -- E_JOR
+C_GPS -- E_SEDE
+
+C_OUT -[#red,bold]- B_FIC : <color:red>EX-01 · EX-04</color>
+
+legend right
+  frontera = pantallas prototipo
+  control = verbos del CU
+  entity = DOM (FIC-002)
+  Includes: AUTH · GPS
+  Sin facial
+  <color:red>rojo = camino alternativo (EX-xx)</color>
+endlegend
+
+@enduml

@@ -1,0 +1,81 @@
+@startuml d_rob_sup_005_consultar_horas_equipo
+' D-ROB-SUP-005 — CU-SUP-005 Consultar horas del equipo
+' Criterio oral: frontera = pantallas prototipo · control = verbos CU · entity = DOM
+' Render: plantuml -tsvg -tpng d_rob_sup_005_consultar_horas_equipo.puml
+
+title D-ROB-SUP-005 — Consultar horas del equipo (CU-SUP-005)\nAnálisis de robustez — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam backgroundColor white
+
+
+' Robustez (ICONIX): objetos conectados SIN orden temporal. El orden de los pasos va en el .md y en D-SEC.
+left to right direction
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 70
+
+actor "Supervisor" as SUP
+boundary "UI-SUP-HORAS\n(SolapaHoras / Pre-liq)" as B_H
+boundary "UI-LOGIN\n(PantallaLogin)" as B_LOGIN #white;line:red;line.bold;text:red
+control "ValidarSesion\n(CU-AUTH-001)" as C_AUTH
+control "ConsultarHorasEquipo" as C_HP
+control "CalcularHorasLiquidacion\n(política OvertimePolicy)" as C_LIQ
+control "CerrarPreLiquidacion" as C_PL
+control "MarcarPreLiquidacionRevisada" as C_REV
+control "ExportarPreLiquidacion\n<<Adapter>>" as C_EXP
+entity "Empresa" as E_EMP
+entity "Contrato" as E_CTR
+entity "Usuario" as E_USER
+entity "Sede" as E_SEDE
+entity "AsignacionSede" as E_ASIG
+entity "Turno" as E_TURNO
+entity "Fichada" as E_FIC
+entity "Jornada" as E_JOR
+entity "PreLiquidacion" as E_PL
+entity "PreLiquidacionLinea" as E_PLL
+
+SUP -- B_H
+SUP -[#red,bold]- B_LOGIN : <color:red>FA-07</color>
+B_H -- C_AUTH
+B_H -- C_HP
+B_H -- C_PL
+B_H -- C_REV
+B_H -- C_EXP
+B_LOGIN -[#red,bold]- C_AUTH : <color:red>FA-07</color>
+C_HP -- C_LIQ
+C_AUTH -- E_USER
+C_HP -- E_EMP
+C_HP -- E_ASIG
+C_HP -- E_SEDE
+C_HP -- E_FIC
+C_HP -- E_TURNO
+C_HP -- E_JOR
+C_HP -- E_CTR
+C_PL -- E_PL
+C_PL -- E_PLL
+C_REV -- E_PL
+C_EXP -- E_PL
+C_EXP -- E_PLL
+
+C_HP -[#red,bold]- B_H : <color:red>FA-01 · FA-02 · FA-03</color>
+C_EXP -[#red,bold]- B_H : <color:red>FA-04 · FA-05</color>
+
+note right of B_H #FFE5E5
+<color:red>FA-06 · extend CU-SUP-006</color>
+<color:red>Command → recalcula preview</color>
+end note
+
+legend right
+  frontera = pantallas prototipo
+  control = verbos del CU
+  entity = DOM (SUP-005)
+  Horas: política parametrizable (OvertimePolicy), no es Strategy
+  Pattern: Adapter export (D-PAT-SUP-005)
+  extend Editar → SUP-006
+  <color:red>rojo = camino alternativo (FA-xx)</color>
+endlegend
+
+@enduml

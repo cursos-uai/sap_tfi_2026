@@ -1,0 +1,247 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-7.4.3, pluggy-1.6.0 -- /Applications/Xcode.app/Contents/Developer/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: backend
+plugins: cov-7.1.0, asyncio-0.21.1, mock-3.12.0, anyio-3.7.1
+asyncio: mode=strict
+collecting ... collected 165 items
+
+tests/test_anomaly_ai.py::test_extract_json_plain PASSED                 [  0%]
+tests/test_anomaly_ai.py::test_extract_json_fenced PASSED                [  1%]
+tests/test_anomaly_ai.py::test_extract_json_empty PASSED                 [  1%]
+tests/test_anomaly_ai.py::test_normalize_includes_novedad PASSED         [  2%]
+tests/test_anomaly_ai.py::test_prepare_document_image PASSED             [  3%]
+tests/test_anomaly_ai.py::test_prepare_thin_pdf_renders_page PASSED      [  3%]
+tests/test_attendance_status.py::test_completion_none_without_in PASSED  [  4%]
+tests/test_attendance_status.py::test_completion_complete PASSED         [  4%]
+tests/test_attendance_status.py::test_completion_in_progress_today PASSED [  5%]
+tests/test_attendance_status.py::test_completion_incomplete_past PASSED  [  6%]
+tests/test_attendance_status.py::test_status_no_shift PASSED             [  6%]
+tests/test_attendance_status.py::test_status_absent_past_day PASSED      [  7%]
+tests/test_attendance_status.py::test_status_scheduled_future PASSED     [  7%]
+tests/test_attendance_status.py::test_status_late_and_present PASSED     [  8%]
+tests/test_attendance_status.py::test_status_early_exit PASSED           [  9%]
+tests/test_attendance_status.py::test_is_late_after_grace_boundary PASSED [  9%]
+tests/test_attendance_status.py::test_select_estrategia_diurno_vs_nocturno PASSED [ 10%]
+tests/test_attendance_status.py::test_overnight_strategy_skips_early_exit PASSED [ 10%]
+tests/test_attendance_status.py::test_to_utc_naive_and_late_minutes_rounding PASSED [ 11%]
+tests/test_attendance_status.py::test_resolve_day_completion_from_punches PASSED [ 12%]
+tests/test_attendance_status.py::test_status_sin_turno_con_check_in_present PASSED [ 12%]
+tests/test_attendance_status.py::test_status_hoy_dentro_de_gracia_scheduled PASSED [ 13%]
+tests/test_attendance_status.py::test_status_hoy_sin_check_in_gracia_vencida_absent PASSED [ 13%]
+tests/test_attendance_status.py::test_status_salida_poco_antes_no_es_early_exit PASSED [ 14%]
+tests/test_attendance_status.py::test_status_salida_justo_en_el_umbral_es_early_exit PASSED [ 15%]
+tests/test_employee_anomaly_history.py::test_level_thresholds PASSED     [ 15%]
+tests/test_employee_anomaly_history.py::test_points_for_kind_baseline PASSED [ 16%]
+tests/test_employee_anomaly_history.py::test_score_from_events_sums_and_caps PASSED [ 16%]
+tests/test_employee_anomaly_history.py::test_empty_events_green PASSED   [ 17%]
+tests/test_face_consent.py::test_consent_true_pasa PASSED                [ 18%]
+tests/test_face_consent.py::test_consent_distinto_de_true_se_rechaza[False] PASSED [ 18%]
+tests/test_face_consent.py::test_consent_distinto_de_true_se_rechaza[None] PASSED [ 19%]
+tests/test_face_consent.py::test_consent_distinto_de_true_se_rechaza[0] PASSED [ 20%]
+tests/test_face_consent.py::test_consent_distinto_de_true_se_rechaza[1] PASSED [ 20%]
+tests/test_face_consent.py::test_consent_distinto_de_true_se_rechaza[true] PASSED [ 21%]
+tests/test_face_consent.py::test_consent_distinto_de_true_se_rechaza[on] PASSED [ 21%]
+tests/test_face_consent.py::test_version_del_aviso_definida PASSED       [ 22%]
+tests/test_face_consent.py::test_enroll_sin_aceptacion_devuelve_400_y_no_guarda PASSED [ 23%]
+tests/test_face_consent.py::test_enroll_con_aceptacion_registra_fecha_y_version PASSED [ 23%]
+tests/test_geolocation.py::test_same_point_is_valid PASSED               [ 24%]
+tests/test_geolocation.py::test_inside_radius PASSED                     [ 24%]
+tests/test_geolocation.py::test_outside_radius PASSED                    [ 25%]
+tests/test_geolocation.py::test_boundary_exactly_radius PASSED           [ 26%]
+tests/test_overtime_rules.py::test_weekday_within_shift_all_normal PASSED [ 26%]
+tests/test_overtime_rules.py::test_weekday_overtime_after_shift_50 PASSED [ 27%]
+tests/test_overtime_rules.py::test_sunday_all_100 PASSED                 [ 27%]
+tests/test_overtime_rules.py::test_holiday_all_100 PASSED                [ 28%]
+tests/test_overtime_rules.py::test_checkout_before_checkin_returns_zero PASSED [ 29%]
+tests/test_overtime_rules.py::test_no_shift_times_all_normal PASSED      [ 29%]
+tests/test_overtime_rules.py::test_round_minutes_arithmetic PASSED       [ 30%]
+tests/test_overtime_rules.py::test_normalize_pct_invalid PASSED          [ 30%]
+tests/test_overtime_rules.py::test_break_minutes_deducts_from_normal_first PASSED [ 31%]
+tests/test_overtime_rules.py::test_break_minutes_spills_into_overtime PASSED [ 32%]
+tests/test_overtime_rules.py::test_overtime_cap_moves_excess_to_normal PASSED [ 32%]
+tests/test_overtime_rules.py::test_policy_from_source_reads_and_normalizes PASSED [ 33%]
+tests/test_overtime_rules.py::test_policy_from_contract_or_company_prefers_contract PASSED [ 33%]
+tests/test_overtime_rules.py::test_normalize_nonneg_minutes_invalid_values PASSED [ 34%]
+tests/test_overtime_rules.py::test_round_step_and_buckets PASSED         [ 35%]
+tests/test_overtime_rules.py::test_no_shift_times_invalid_format_all_normal PASSED [ 35%]
+tests/test_overtime_rules.py::test_naive_datetimes_are_taken_as_utc PASSED [ 36%]
+tests/test_overtime_rules.py::test_after_shift_without_premium_counts_as_normal PASSED [ 36%]
+tests/test_overtime_rules.py::test_after_shift_all_100 PASSED            [ 37%]
+tests/test_overtime_rules.py::test_zero_minutes_worked_returns_zero PASSED [ 38%]
+tests/test_overtime_rules.py::test_saturday_all_premium PASSED           [ 38%]
+tests/test_overtime_rules.py::test_overnight_shift_extends_to_next_day PASSED [ 39%]
+tests/test_overtime_rules.py::test_break_zero_minutes_no_deduction PASSED [ 40%]
+tests/test_overtime_rules.py::test_overtime_cap_disabled_when_zero PASSED [ 40%]
+tests/test_overtime_rules.py::test_overtime_within_cap_unchanged PASSED  [ 41%]
+tests/test_overtime_rules.py::test_finalize_without_break_still_caps PASSED [ 41%]
+tests/test_overtime_rules.py::test_finalize_break_without_cap PASSED     [ 42%]
+tests/test_overtime_rules.py::test_finalize_extras_within_cap PASSED     [ 43%]
+tests/test_overtime_rules.py::test_finalize_break_then_cap PASSED        [ 43%]
+tests/test_person_rows.py::test_shift_window_overnight_and_invalid PASSED [ 44%]
+tests/test_person_rows.py::test_windows_overlap_edges PASSED             [ 44%]
+tests/test_person_rows.py::test_attended_site_covers_overlapping_absences PASSED [ 45%]
+tests/test_person_rows.py::test_attended_in_one_site_is_not_absent_elsewhere PASSED [ 46%]
+tests/test_person_rows.py::test_non_overlapping_shifts_are_kept PASSED   [ 46%]
+tests/test_person_rows.py::test_nobody_attended_counts_the_day_once PASSED [ 47%]
+tests/test_person_rows.py::test_other_people_and_days_are_not_affected PASSED [ 47%]
+tests/test_person_rows.py::test_collapse_does_not_change_attended_rows_or_mutate_input PASSED [ 48%]
+tests/test_person_rows.py::test_row_without_shift_window_is_kept PASSED  [ 49%]
+tests/test_person_rows.py::test_group_by_person_counts_people_not_assignments PASSED [ 49%]
+tests/test_person_rows.py::test_group_by_person_prefers_attended_site PASSED [ 50%]
+tests/test_person_rows.py::test_group_by_person_prefers_open_session_then_latest_check_in PASSED [ 50%]
+tests/test_person_rows.py::test_group_by_person_unattended_picks_earliest_shift_and_skips_no_shift PASSED [ 51%]
+tests/test_person_rows.py::test_group_by_person_keeps_first_appearance_order PASSED [ 52%]
+tests/test_pre_liquidation_controls.py::test_revisar_borrador_lo_pasa_a_revisado_y_registra_quien PASSED [ 52%]
+tests/test_pre_liquidation_controls.py::test_revisar_solo_acepta_borrador[reviewed] PASSED [ 53%]
+tests/test_pre_liquidation_controls.py::test_revisar_solo_acepta_borrador[exported] PASSED [ 53%]
+tests/test_pre_liquidation_controls.py::test_revisar_solo_acepta_borrador[voided] PASSED [ 54%]
+tests/test_pre_liquidation_controls.py::test_revisar_rechaza_rol_sin_permiso PASSED [ 55%]
+tests/test_pre_liquidation_controls.py::test_revisar_rechaza_empresa_ajena PASSED [ 55%]
+tests/test_pre_liquidation_controls.py::test_revisar_id_inexistente_devuelve_404 PASSED [ 56%]
+tests/test_pre_liquidation_controls.py::test_exportar_bloquea_si_no_fue_revisada PASSED [ 56%]
+tests/test_pre_liquidation_controls.py::test_exportar_bloquea_anulada PASSED [ 57%]
+tests/test_pre_liquidation_controls.py::test_exportar_csv_entrega_snapshot_y_marca_exportada PASSED [ 58%]
+tests/test_pre_liquidation_controls.py::test_reexportar_no_pisa_la_auditoria_de_la_primera_exportacion PASSED [ 58%]
+tests/test_pre_liquidation_controls.py::test_exportar_formato_desconocido_devuelve_400_sin_cambiar_estado PASSED [ 59%]
+tests/test_pre_liquidation_controls.py::test_exportar_arca_stub_devuelve_501_y_no_marca_exportada PASSED [ 60%]
+tests/test_pre_liquidation_controls.py::test_exportar_rechaza_rol_sin_permiso PASSED [ 60%]
+tests/test_pre_liquidation_controls.py::test_exportar_rechaza_empresa_ajena PASSED [ 61%]
+tests/test_pre_liquidation_controls.py::test_exportar_con_plantilla_respeta_columnas_y_marca_exportada PASSED [ 61%]
+tests/test_pre_liquidation_controls.py::test_exportar_con_plantilla_sin_encabezado PASSED [ 62%]
+tests/test_pre_liquidation_controls.py::test_exportar_con_plantilla_bloquea_borrador PASSED [ 63%]
+tests/test_pre_liquidation_controls.py::test_exportar_con_plantilla_no_disponible_devuelve_404[otra_empresa] PASSED [ 63%]
+tests/test_pre_liquidation_controls.py::test_exportar_con_plantilla_no_disponible_devuelve_404[inactiva] PASSED [ 64%]
+tests/test_pre_liquidation_controls.py::test_exportar_con_plantilla_campo_no_permitido_devuelve_400 PASSED [ 64%]
+tests/test_pre_liquidation_controls.py::test_adapter_csv_sin_lineas_devuelve_solo_encabezado PASSED [ 65%]
+tests/test_pre_liquidation_controls.py::test_adapter_csv_normaliza_valores_faltantes PASSED [ 66%]
+tests/test_pre_liquidation_controls.py::test_get_payroll_exporter_resuelve_alias[csv-CsvPayrollExporter] PASSED [ 66%]
+tests/test_pre_liquidation_controls.py::test_get_payroll_exporter_resuelve_alias[ CSV -CsvPayrollExporter] PASSED [ 67%]
+tests/test_pre_liquidation_controls.py::test_get_payroll_exporter_resuelve_alias[default-CsvPayrollExporter] PASSED [ 67%]
+tests/test_pre_liquidation_controls.py::test_get_payroll_exporter_resuelve_alias[arca-ArcaPayrollExporter] PASSED [ 68%]
+tests/test_pre_liquidation_controls.py::test_get_payroll_exporter_resuelve_alias[AFIP-ArcaPayrollExporter] PASSED [ 69%]
+tests/test_pre_liquidation_controls.py::test_get_payroll_exporter_desconocido_lanza_valueerror PASSED [ 69%]
+tests/test_punch_corrections.py::test_set_checkout_rejects_out_before_in PASSED [ 70%]
+tests/test_punch_inconsistencies.py::test_classify_missing_checkout_past_day PASSED [ 70%]
+tests/test_punch_inconsistencies.py::test_classify_long_open_today PASSED [ 71%]
+tests/test_punch_inconsistencies.py::test_classify_in_progress_not_anomaly PASSED [ 72%]
+tests/test_punch_inconsistencies.py::test_inconsistencies_from_open_session PASSED [ 72%]
+tests/test_punch_inconsistencies.py::test_orphan_checkout PASSED         [ 73%]
+tests/test_punch_inconsistencies.py::test_concurrent_open PASSED         [ 73%]
+tests/test_punch_inconsistencies.py::test_late_and_early_vs_shift PASSED [ 74%]
+tests/test_punch_inconsistencies.py::test_concurrent_open_ignored_when_previous_outside_period PASSED [ 75%]
+tests/test_punch_inconsistencies.py::test_orphan_checkout_outside_period_is_ignored PASSED [ 75%]
+tests/test_punch_inconsistencies.py::test_session_entry_outside_period_is_ignored PASSED [ 76%]
+tests/test_punch_inconsistencies.py::test_open_session_in_progress_not_reported PASSED [ 76%]
+tests/test_punch_inconsistencies.py::test_closed_session_without_shifts_is_not_evaluated PASSED [ 77%]
+tests/test_punch_inconsistencies.py::test_closed_session_without_shift_that_day PASSED [ 78%]
+tests/test_punch_inconsistencies.py::test_closed_session_on_time_has_no_anomaly PASSED [ 78%]
+tests/test_punch_inconsistencies.py::test_only_early_checkout_when_on_time_in PASSED [ 79%]
+tests/test_punch_inconsistencies.py::test_overnight_session_has_no_early_checkout PASSED [ 80%]
+tests/test_punch_rules.py::test_check_in_allowed_when_no_punch PASSED    [ 80%]
+tests/test_punch_rules.py::test_check_in_allowed_after_checkout PASSED   [ 81%]
+tests/test_punch_rules.py::test_check_in_rejected_when_open PASSED       [ 81%]
+tests/test_punch_rules.py::test_check_out_allowed_only_with_open_in PASSED [ 82%]
+tests/test_punch_rules.py::test_check_out_rejected_without_open_in PASSED [ 83%]
+tests/test_punch_validation_chain.py::test_checkout_chain_order PASSED   [ 83%]
+tests/test_punch_validation_chain.py::test_checkin_chain_order_with_face PASSED [ 84%]
+tests/test_punch_validation_chain.py::test_checkin_chain_without_face_and_without_persist PASSED [ 84%]
+tests/test_punch_validation_chain.py::test_checkout_chain_without_persist PASSED [ 85%]
+tests/test_punch_validation_chain.py::test_exigir_check_in_abierto_aborts PASSED [ 86%]
+tests/test_punch_validation_chain.py::test_exigir_check_in_abierto_ok PASSED [ 86%]
+tests/test_punch_validation_chain.py::test_exigir_sin_entrada_abierta_aborts_when_open PASSED [ 87%]
+tests/test_punch_validation_chain.py::test_validar_gps_aborts_outside_radius PASSED [ 87%]
+tests/test_punch_validation_chain.py::test_validar_gps_ok_inside PASSED  [ 88%]
+tests/test_punch_validation_chain.py::test_face_handler_requires_aws PASSED [ 89%]
+tests/test_punch_validation_chain.py::test_face_handler_rejects_bad_token PASSED [ 89%]
+tests/test_punch_validation_chain.py::test_face_handler_skips_on_checkout PASSED [ 90%]
+tests/test_punch_validation_chain.py::test_chain_stops_before_persist_on_abort PASSED [ 90%]
+tests/test_punch_validation_chain.py::test_link_handlers_empty PASSED    [ 91%]
+tests/test_punch_validation_chain.py::test_validar_asignacion_sede_inexistente_404 PASSED [ 92%]
+tests/test_punch_validation_chain.py::test_validar_asignacion_sin_asignacion_403 PASSED [ 92%]
+tests/test_punch_validation_chain.py::test_validar_asignacion_ok_carga_contexto PASSED [ 93%]
+tests/test_punch_validation_chain.py::test_face_handler_accepts_valid_token PASSED [ 93%]
+tests/test_punch_validation_chain.py::test_face_handler_rejects_missing_token PASSED [ 94%]
+tests/test_punch_validation_chain.py::test_exigir_sin_entrada_abierta_ok PASSED [ 95%]
+tests/test_punch_validation_chain.py::test_persistir_punch_handler_crea_fichada_y_confirma PASSED [ 95%]
+tests/test_punch_validation_chain.py::test_checkin_chain_completa_persiste_fichada PASSED [ 96%]
+tests/test_punch_validation_chain.py::test_checkout_chain_completa_persiste_fichada PASSED [ 96%]
+tests/test_punch_validation_chain.py::test_run_chain_sin_persistir_falla_500 PASSED [ 97%]
+tests/test_schedule_calendar.py::test_parse_schedule_range_explicit PASSED [ 98%]
+tests/test_schedule_calendar.py::test_parse_schedule_range_rejects_inverted PASSED [ 98%]
+tests/test_schedule_calendar.py::test_parse_schedule_range_rejects_too_long PASSED [ 99%]
+tests/test_schedule_calendar.py::test_schedule_entries_empty_meta PASSED [100%]
+
+=============================== warnings summary ===============================
+app/models.py:7
+  backend/app/models.py:7: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+app/database.py:18
+  backend/app/database.py:18: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+../../../Library/Python/3.9/lib/python/site-packages/pydantic/_internal/_config.py:268: 12 warnings
+  /Users/juanpablo/Library/Python/3.9/lib/python/site-packages/pydantic/_internal/_config.py:268: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_anomaly_ai.py::test_prepare_thin_pdf_renders_page
+tests/test_anomaly_ai.py::test_prepare_thin_pdf_renders_page
+  <frozen importlib._bootstrap>:228: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_anomaly_ai.py::test_prepare_thin_pdf_renders_page
+tests/test_anomaly_ai.py::test_prepare_thin_pdf_renders_page
+  <frozen importlib._bootstrap>:228: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_anomaly_ai.py::test_prepare_thin_pdf_renders_page
+  <frozen importlib._bootstrap>:228: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.9.6-final-0 ________________
+
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+app/services/attendance_status.py           88      0     34      0   100%
+app/services/geolocation.py                 15      0      0      0   100%
+app/services/overtime_rules.py             175      2     50      2    98%   255, 257
+app/services/payroll_export.py              34      0      8      0   100%
+app/services/punch_inconsistencies.py       93      3     38      4    95%   145->121, 170, 173, 221
+app/services/punch_rules.py                 14      0      4      0   100%
+app/services/punch_validation_chain.py     127      0     30      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                      546      5    164      6    98%
+Coverage HTML written to dir iconix/docs/06_vv/evidence/htmlcov
+Coverage JSON written to file /var/folders/jb/gj4jnlq95j3c_zpz1r_ryc_80000gn/T/tmpa6irx5s8/cov7.json
+======================= 165 passed, 19 warnings in 2.50s =======================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+
+================ RESUMEN LINEAS / RAMAS (7 modulos de control) ================
+modulo                         sent.  cub.  lineas  ramas  cub.  ramas%
+attendance_status.py              88    88    100%     34    34    100%
+geolocation.py                    15    15    100%      0     0       —
+overtime_rules.py                175   173     99%     50    48     96%
+payroll_export.py                 34    34    100%      8     8    100%
+punch_inconsistencies.py          93    90     97%     38    34     89%
+punch_rules.py                    14    14    100%      4     4    100%
+punch_validation_chain.py        127   127    100%     30    30    100%
+TOTAL                            546   541     99%    164   158     96%
+Criterio declarado: RAMAS (coverage.py --cov-branch). Alcance: estos 7 modulos; ver evidence/README.md.
+
+Ramas sin cubrir y su justificacion:
+  overtime_rules.py:254->255  No alcanzable (codigo defensivo): 'posteriores' nunca es negativo
+  overtime_rules.py:256->257  No alcanzable (codigo defensivo): 'posteriores' nunca supera los minutos trabajados
+  punch_inconsistencies.py:145->121  No alcanzable (codigo defensivo): una fichada solo puede ser check_in o check_out
+  punch_inconsistencies.py:169->170  No alcanzable (codigo defensivo): build_sessions_from_punches siempre asigna una entrada a cada sesion
+  punch_inconsistencies.py:172->173  Alcanzada por un test, pero coverage.py no la registra en Python 3.9 (la sentencia continue se optimiza) (test_session_entry_outside_period_is_ignored)
+  punch_inconsistencies.py:220->221  Alcanzada por un test, pero coverage.py no la registra en Python 3.9 (la sentencia continue se optimiza) (test_closed_session_without_shifts_is_not_evaluated)
+(La columna Cover de pytest-cov arriba combina lineas y ramas.)
+
+====== INFORMATIVO: router pre_liquidations.py (fuera del total de arriba) ======
+Se prueban review y export (SUP-005). Crear, listar, refrescar y anular quedan fuera del alcance CORE.
+Archivo completo: lineas 138/265 = 52% | ramas 31/96 = 32%
+Comando: pytest tests/ --cov=app.routers.pre_liquidations --cov-branch --cov-report=term-missing
+
+UTC 2026-11-28T00:35Z
+Python 3.9.6

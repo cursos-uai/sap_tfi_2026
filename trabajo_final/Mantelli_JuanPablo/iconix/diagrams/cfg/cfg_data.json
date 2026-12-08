@@ -1,0 +1,1204 @@
+[
+ {
+  "id": "fic001",
+  "cu": "CU-FIC-001",
+  "title": "Cadena de validación de check-in",
+  "unit": "punch_validation_chain.py — cadena de check-in (Asignación → Face → Entrada abierta → GPS → Persistir)",
+  "png": "cfg_fic001_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: se invoca la cadena"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿La sede existe?"
+   ],
+   [
+    3,
+    "Aborto (error)",
+    "Aborta 404: sede inexistente"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿Empleado asignado y activo en la sede?"
+   ],
+   [
+    5,
+    "Aborto (error)",
+    "Aborta 403: sin asignación"
+   ],
+   [
+    6,
+    "Decisión",
+    "¿La fichada es check_in?"
+   ],
+   [
+    7,
+    "Decisión",
+    "¿Reconocimiento facial configurado?"
+   ],
+   [
+    8,
+    "Aborto (error)",
+    "Aborta 503: facial no configurado"
+   ],
+   [
+    9,
+    "Decisión",
+    "¿Token facial válido?"
+   ],
+   [
+    10,
+    "Aborto (error)",
+    "Aborta 400: verificación facial inválida"
+   ],
+   [
+    11,
+    "Decisión",
+    "¿Hay una entrada abierta?"
+   ],
+   [
+    12,
+    "Aborto (error)",
+    "Aborta 400: doble entrada"
+   ],
+   [
+    13,
+    "Decisión",
+    "¿Dentro del radio de la sede?"
+   ],
+   [
+    14,
+    "Aborto (error)",
+    "Aborta 400: fuera de la geocerca"
+   ],
+   [
+    15,
+    "Sentencia",
+    "Persiste la Fichada"
+   ],
+   [
+    16,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 8,
+  "P": 7,
+  "N": 16,
+  "E": 22,
+  "br_cov": 14,
+  "br_total": 14,
+  "br_nf": 0,
+  "paths": [
+   [
+    "C1",
+    "1–2–4–6–7–9–11–13–15–16",
+    "Éxito: check-in persistido",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–16",
+    "404 sede inexistente",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–5–16",
+    "403 sin asignación",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–4–6–11–13–15–16",
+    "Check-out: no exige facial",
+    "Todas con test"
+   ],
+   [
+    "C5",
+    "1–2–4–6–7–8–16",
+    "503 facial no configurado",
+    "Todas con test"
+   ],
+   [
+    "C6",
+    "1–2–4–6–7–9–10–16",
+    "400 token facial inválido",
+    "Todas con test"
+   ],
+   [
+    "C7",
+    "1–2–4–6–7–9–11–12–16",
+    "400 doble entrada",
+    "Todas con test"
+   ],
+   [
+    "C8",
+    "1–2–4–6–7–9–11–13–14–16",
+    "400 fuera de la geocerca",
+    "Todas con test"
+   ]
+  ]
+ },
+ {
+  "id": "fic002",
+  "cu": "CU-FIC-002",
+  "title": "Cadena de validación de check-out",
+  "unit": "punch_validation_chain.py — cadena de check-out (Asignación → Entrada abierta → GPS → Persistir)",
+  "png": "cfg_fic002_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: se invoca la cadena"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿La sede existe?"
+   ],
+   [
+    3,
+    "Aborto (error)",
+    "Aborta 404: sede inexistente"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿Empleado asignado y activo en la sede?"
+   ],
+   [
+    5,
+    "Aborto (error)",
+    "Aborta 403: sin asignación"
+   ],
+   [
+    6,
+    "Decisión",
+    "¿Hay una entrada abierta?"
+   ],
+   [
+    7,
+    "Aborto (error)",
+    "Aborta 400: sin entrada abierta"
+   ],
+   [
+    8,
+    "Decisión",
+    "¿Dentro del radio de la sede?"
+   ],
+   [
+    9,
+    "Aborto (error)",
+    "Aborta 400: fuera de la geocerca"
+   ],
+   [
+    10,
+    "Sentencia",
+    "Persiste la Fichada"
+   ],
+   [
+    11,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 5,
+  "P": 4,
+  "N": 11,
+  "E": 14,
+  "br_cov": 8,
+  "br_total": 8,
+  "br_nf": 0,
+  "paths": [
+   [
+    "C1",
+    "1–2–4–6–8–10–11",
+    "Éxito: check-out persistido",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–11",
+    "404 sede inexistente",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–5–11",
+    "403 sin asignación",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–4–6–7–11",
+    "400 sin entrada abierta",
+    "Todas con test"
+   ],
+   [
+    "C5",
+    "1–2–4–6–8–9–11",
+    "400 fuera de la geocerca",
+    "Todas con test"
+   ]
+  ]
+ },
+ {
+  "id": "sup001a",
+  "cu": "CU-SUP-001",
+  "title": "Estado de asistencia del día (Strategy)",
+  "unit": "attendance_status.py — resolve_attendance_status (selección de estrategia + cálculo del estado)",
+  "png": "cfg_sup001a_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: resolve_attendance_status"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿Turno nocturno?"
+   ],
+   [
+    3,
+    "Sentencia",
+    "Estrategia nocturna (sin alerta de salida anticipada)"
+   ],
+   [
+    4,
+    "Sentencia",
+    "Estrategia estándar (con alerta de salida anticipada)"
+   ],
+   [
+    5,
+    "Decisión",
+    "¿Hay turno asignado?"
+   ],
+   [
+    6,
+    "Decisión",
+    "¿Hay check-in? (sin turno)"
+   ],
+   [
+    7,
+    "Resultado",
+    "present"
+   ],
+   [
+    8,
+    "Resultado",
+    "no_shift"
+   ],
+   [
+    9,
+    "Decisión",
+    "¿Hay check-in? (con turno)"
+   ],
+   [
+    10,
+    "Decisión",
+    "¿El día es anterior a hoy?"
+   ],
+   [
+    11,
+    "Resultado",
+    "absent"
+   ],
+   [
+    12,
+    "Decisión",
+    "¿El día es posterior a hoy?"
+   ],
+   [
+    13,
+    "Resultado",
+    "scheduled"
+   ],
+   [
+    14,
+    "Decisión",
+    "¿Ahora dentro de la gracia del turno?"
+   ],
+   [
+    15,
+    "Resultado",
+    "scheduled (en gracia)"
+   ],
+   [
+    16,
+    "Resultado",
+    "absent (gracia vencida)"
+   ],
+   [
+    17,
+    "Decisión",
+    "¿Aplica salida anticipada y hay check-out?"
+   ],
+   [
+    18,
+    "Decisión",
+    "¿Salió ≥ umbral antes del fin de turno?"
+   ],
+   [
+    19,
+    "Resultado",
+    "early_exit"
+   ],
+   [
+    20,
+    "Decisión",
+    "¿Llegó tarde?"
+   ],
+   [
+    21,
+    "Resultado",
+    "late"
+   ],
+   [
+    22,
+    "Resultado",
+    "present"
+   ],
+   [
+    23,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 11,
+  "P": 10,
+  "N": 23,
+  "E": 32,
+  "br_cov": 20,
+  "br_total": 20,
+  "br_nf": 0,
+  "paths": [
+   [
+    "C1",
+    "1–2–4–5–9–17–20–22–23",
+    "present (turno diurno)",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–5–9–17–20–22–23",
+    "present (turno nocturno)",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–5–6–8–23",
+    "no_shift",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–4–5–6–7–23",
+    "present (sin turno, con check-in)",
+    "Todas con test"
+   ],
+   [
+    "C5",
+    "1–2–4–5–9–10–11–23",
+    "absent (día pasado)",
+    "Todas con test"
+   ],
+   [
+    "C6",
+    "1–2–4–5–9–10–12–13–23",
+    "scheduled (día futuro)",
+    "Todas con test"
+   ],
+   [
+    "C7",
+    "1–2–4–5–9–10–12–14–15–23",
+    "scheduled (hoy, en gracia)",
+    "Todas con test"
+   ],
+   [
+    "C8",
+    "1–2–4–5–9–10–12–14–16–23",
+    "absent (hoy, gracia vencida)",
+    "Todas con test"
+   ],
+   [
+    "C9",
+    "1–2–4–5–9–17–18–19–23",
+    "early_exit",
+    "Todas con test"
+   ],
+   [
+    "C10",
+    "1–2–4–5–9–17–18–20–22–23",
+    "present (salida sin alerta)",
+    "Todas con test"
+   ],
+   [
+    "C11",
+    "1–2–4–5–9–17–20–21–23",
+    "late",
+    "Todas con test"
+   ]
+  ]
+ },
+ {
+  "id": "sup001b",
+  "cu": "CU-SUP-001",
+  "title": "Estado de completitud de la jornada",
+  "unit": "attendance_status.py — resolve_day_completion",
+  "png": "cfg_sup001b_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: resolve_day_completion"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿Hay check-in?"
+   ],
+   [
+    3,
+    "Resultado",
+    "none"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿Hay check-out?"
+   ],
+   [
+    5,
+    "Resultado",
+    "complete"
+   ],
+   [
+    6,
+    "Decisión",
+    "¿El día es hoy o futuro?"
+   ],
+   [
+    7,
+    "Resultado",
+    "in_progress"
+   ],
+   [
+    8,
+    "Resultado",
+    "incomplete"
+   ],
+   [
+    9,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 4,
+  "P": 3,
+  "N": 9,
+  "E": 11,
+  "br_cov": 6,
+  "br_total": 6,
+  "br_nf": 0,
+  "paths": [
+   [
+    "C1",
+    "1–2–4–5–9",
+    "complete",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–9",
+    "none",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–6–7–9",
+    "in_progress",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–4–6–8–9",
+    "incomplete",
+    "Todas con test"
+   ]
+  ]
+ },
+ {
+  "id": "sup005a",
+  "cu": "CU-SUP-005",
+  "title": "Reparto de minutos trabajados (normal / 50 % / 100 %)",
+  "unit": "overtime_rules.py — split_worked_minutes (incluye _day_premium_pct en línea)",
+  "png": "cfg_sup005a_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: split_worked_minutes"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿Salida anterior a la entrada?"
+   ],
+   [
+    3,
+    "Resultado",
+    "Retorna (0, 0, 0)"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿Minutos trabajados ≤ 0?"
+   ],
+   [
+    5,
+    "Resultado",
+    "Retorna (0, 0, 0)"
+   ],
+   [
+    6,
+    "Decisión",
+    "¿Feriado con recargo 50/100?"
+   ],
+   [
+    7,
+    "Resultado",
+    "Todo el día al recargo del feriado"
+   ],
+   [
+    8,
+    "Decisión",
+    "¿Domingo con recargo 50/100?"
+   ],
+   [
+    9,
+    "Resultado",
+    "Todo el día al recargo del domingo"
+   ],
+   [
+    10,
+    "Decisión",
+    "¿Sábado con recargo 50/100?"
+   ],
+   [
+    11,
+    "Resultado",
+    "Todo el día al recargo del sábado"
+   ],
+   [
+    12,
+    "Decisión",
+    "¿El turno no tiene horario definido?"
+   ],
+   [
+    13,
+    "Resultado",
+    "Todo normal"
+   ],
+   [
+    14,
+    "Decisión",
+    "¿Turno nocturno (fin ≤ inicio)?"
+   ],
+   [
+    15,
+    "Sentencia",
+    "Fin de turno = día siguiente"
+   ],
+   [
+    16,
+    "Sentencia",
+    "Calcula minutos posteriores al fin de turno"
+   ],
+   [
+    17,
+    "Decisión",
+    "¿Posteriores < 0?"
+   ],
+   [
+    18,
+    "Sentencia",
+    "Posteriores = 0"
+   ],
+   [
+    19,
+    "Decisión",
+    "¿Posteriores > trabajados?"
+   ],
+   [
+    20,
+    "Sentencia",
+    "Posteriores = trabajados"
+   ],
+   [
+    21,
+    "Sentencia",
+    "Reparte: dentro del turno + extras según política"
+   ],
+   [
+    22,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 10,
+  "P": 9,
+  "N": 22,
+  "E": 30,
+  "br_cov": 16,
+  "br_total": 16,
+  "br_nf": 2,
+  "paths": [
+   [
+    "C1",
+    "1–2–4–6–8–10–12–14–16–17–19–21–22",
+    "Lun–vie: dentro del turno y extras posteriores",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–22",
+    "Salida anterior a la entrada: ceros",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–5–22",
+    "Cero minutos trabajados: ceros",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–4–6–7–22",
+    "Feriado: todo al recargo",
+    "Todas con test"
+   ],
+   [
+    "C5",
+    "1–2–4–6–8–9–22",
+    "Domingo: todo al recargo",
+    "Todas con test"
+   ],
+   [
+    "C6",
+    "1–2–4–6–8–10–11–22",
+    "Sábado: todo al recargo",
+    "Todas con test"
+   ],
+   [
+    "C7",
+    "1–2–4–6–8–10–12–13–22",
+    "Sin horario de turno: todo normal",
+    "Todas con test"
+   ],
+   [
+    "C8",
+    "1–2–4–6–8–10–12–14–15–16–17–19–21–22",
+    "Turno nocturno",
+    "Todas con test"
+   ],
+   [
+    "C9",
+    "1–2–4–6–8–10–12–14–16–17–18–19–21–22",
+    "Ajuste «posteriores < 0» (defensivo)",
+    "No alcanzable (17 sí)"
+   ],
+   [
+    "C10",
+    "1–2–4–6–8–10–12–14–16–17–19–20–21–22",
+    "Ajuste «posteriores > trabajados» (defensivo)",
+    "No alcanzable (19 sí)"
+   ]
+  ]
+ },
+ {
+  "id": "sup005b",
+  "cu": "CU-SUP-005",
+  "title": "Refrigerio y tope diario de extras",
+  "unit": "overtime_rules.py — finalize_hour_buckets (apply_break_minutes + apply_overtime_daily_cap)",
+  "png": "cfg_sup005b_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: finalize_hour_buckets"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿Refrigerio ≤ 0?"
+   ],
+   [
+    3,
+    "Sentencia",
+    "Sin descuento de refrigerio"
+   ],
+   [
+    4,
+    "Sentencia",
+    "Descuenta refrigerio: normal → 50 % → 100 %"
+   ],
+   [
+    5,
+    "Decisión",
+    "¿Tope diario ≤ 0?"
+   ],
+   [
+    6,
+    "Sentencia",
+    "Sin tope de extras"
+   ],
+   [
+    7,
+    "Decisión",
+    "¿Extras ≤ tope?"
+   ],
+   [
+    8,
+    "Sentencia",
+    "Extras dentro del tope"
+   ],
+   [
+    9,
+    "Sentencia",
+    "Recorta extras al tope; el excedente vuelve a normal"
+   ],
+   [
+    10,
+    "Resultado",
+    "Retorna los buckets"
+   ],
+   [
+    11,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 4,
+  "P": 3,
+  "N": 11,
+  "E": 13,
+  "br_cov": 6,
+  "br_total": 6,
+  "br_nf": 0,
+  "paths": [
+   [
+    "C1",
+    "1–2–4–5–7–9–10–11",
+    "Descuenta refrigerio y recorta extras",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–5–7–9–10–11",
+    "Sin refrigerio; recorta extras",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–5–6–10–11",
+    "Con refrigerio; sin tope",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–4–5–7–8–10–11",
+    "Con refrigerio; extras dentro del tope",
+    "Todas con test"
+   ]
+  ]
+ },
+ {
+  "id": "sup006a",
+  "cu": "CU-SUP-006",
+  "title": "Anomalías por recorrido de fichadas (concurrent_open / orphan_checkout)",
+  "unit": "punch_inconsistencies.py — inconsistencies_from_punches, primer recorrido (pila de entradas abiertas)",
+  "png": "cfg_sup006a_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: recorrido lineal de fichadas"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿Quedan fichadas por recorrer?"
+   ],
+   [
+    3,
+    "Decisión",
+    "¿Es check_in?"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿Hay una entrada abierta apilada?"
+   ],
+   [
+    5,
+    "Decisión",
+    "¿El día de la entrada previa está en el período?"
+   ],
+   [
+    6,
+    "Sentencia",
+    "Registra concurrent_open"
+   ],
+   [
+    7,
+    "Sentencia",
+    "Apila la entrada"
+   ],
+   [
+    8,
+    "Decisión",
+    "¿Es check_out?"
+   ],
+   [
+    9,
+    "Decisión",
+    "¿Hay una entrada abierta apilada? (check_out)"
+   ],
+   [
+    10,
+    "Sentencia",
+    "Desapila (cierra la jornada)"
+   ],
+   [
+    11,
+    "Decisión",
+    "¿El día de la salida está en el período?"
+   ],
+   [
+    12,
+    "Sentencia",
+    "Registra orphan_checkout"
+   ],
+   [
+    13,
+    "Fin",
+    "Fin del recorrido"
+   ]
+  ],
+  "V": 8,
+  "P": 7,
+  "N": 13,
+  "E": 19,
+  "br_cov": 13,
+  "br_total": 13,
+  "br_nf": 1,
+  "paths": [
+   [
+    "C1",
+    "1–2–13",
+    "Sin fichadas",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–4–7–2–13",
+    "Entrada sin jornada previa abierta",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–3–4–5–6–7–2–13",
+    "concurrent_open",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–3–4–5–7–2–13",
+    "Entrada previa fuera del período",
+    "Todas con test"
+   ],
+   [
+    "C5",
+    "1–2–3–8–9–10–2–13",
+    "Salida que cierra su entrada",
+    "Todas con test"
+   ],
+   [
+    "C6",
+    "1–2–3–8–9–11–12–2–13",
+    "orphan_checkout",
+    "Todas con test"
+   ],
+   [
+    "C7",
+    "1–2–3–8–9–11–2–13",
+    "Salida huérfana fuera del período",
+    "Todas con test"
+   ],
+   [
+    "C8",
+    "1–2–3–8–2–13",
+    "Fichada de otro tipo (defensivo)",
+    "No alcanzable (8 no)"
+   ]
+  ]
+ },
+ {
+  "id": "sup006b",
+  "cu": "CU-SUP-006",
+  "title": "Anomalías por sesión (missing_checkout / long_open / late / early)",
+  "unit": "punch_inconsistencies.py — inconsistencies_from_punches, segundo recorrido (sesiones entrada–salida)",
+  "png": "cfg_sup006b_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: recorrido de sesiones"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿Quedan sesiones por recorrer?"
+   ],
+   [
+    3,
+    "Decisión",
+    "¿La sesión no tiene entrada?"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿La entrada está fuera del período?"
+   ],
+   [
+    5,
+    "Decisión",
+    "¿La sesión está abierta (sin salida)?"
+   ],
+   [
+    6,
+    "Sentencia",
+    "Clasifica con classify_open_session"
+   ],
+   [
+    7,
+    "Decisión",
+    "¿No es anomalía (clasificación vacía)?"
+   ],
+   [
+    8,
+    "Decisión",
+    "¿Ya hay concurrent_open sobre esa entrada?"
+   ],
+   [
+    9,
+    "Sentencia",
+    "Sin efecto (se reporta igual)"
+   ],
+   [
+    10,
+    "Sentencia",
+    "Registra missing_checkout / long_open"
+   ],
+   [
+    11,
+    "Decisión",
+    "¿Sin turnos asignados o sin zona horaria?"
+   ],
+   [
+    12,
+    "Decisión",
+    "¿Sin turno ese día?"
+   ],
+   [
+    13,
+    "Decisión",
+    "¿Entró tarde (pasada la gracia)?"
+   ],
+   [
+    14,
+    "Sentencia",
+    "Registra late_checkin"
+   ],
+   [
+    15,
+    "Decisión",
+    "¿Hay salida y el turno es diurno?"
+   ],
+   [
+    16,
+    "Decisión",
+    "¿Salió ≥ umbral antes del fin de turno?"
+   ],
+   [
+    17,
+    "Sentencia",
+    "Registra early_checkout"
+   ],
+   [
+    18,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 12,
+  "P": 11,
+  "N": 18,
+  "E": 28,
+  "br_cov": 21,
+  "br_total": 21,
+  "br_nf": 1,
+  "paths": [
+   [
+    "C1",
+    "1–2–18",
+    "Sin sesiones",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–3–2–18",
+    "Sesión sin entrada (se ignora)",
+    "No alcanzable (3 sí)"
+   ],
+   [
+    "C3",
+    "1–2–3–4–2–18",
+    "Entrada fuera del período (se ignora)",
+    "Todas con test"
+   ],
+   [
+    "C4",
+    "1–2–3–4–5–6–7–2–18",
+    "Abierta sin anomalía todavía",
+    "Todas con test"
+   ],
+   [
+    "C5",
+    "1–2–3–4–5–6–7–8–10–2–18",
+    "missing_checkout / long_open",
+    "Todas con test"
+   ],
+   [
+    "C6",
+    "1–2–3–4–5–6–7–8–9–10–2–18",
+    "Abierta con concurrent_open previo",
+    "Todas con test"
+   ],
+   [
+    "C7",
+    "1–2–3–4–5–11–2–18",
+    "Sesión cerrada sin turnos o sin zona horaria",
+    "Todas con test"
+   ],
+   [
+    "C8",
+    "1–2–3–4–5–11–12–2–18",
+    "Sesión cerrada sin turno ese día",
+    "Todas con test"
+   ],
+   [
+    "C9",
+    "1–2–3–4–5–11–12–13–14–15–16–17–2–18",
+    "late_checkin y early_checkout",
+    "Todas con test"
+   ],
+   [
+    "C10",
+    "1–2–3–4–5–11–12–13–15–16–17–2–18",
+    "Solo early_checkout",
+    "Todas con test"
+   ],
+   [
+    "C11",
+    "1–2–3–4–5–11–12–13–15–2–18",
+    "Sin salida evaluable (turno nocturno)",
+    "Todas con test"
+   ],
+   [
+    "C12",
+    "1–2–3–4–5–11–12–13–15–16–2–18",
+    "Salida dentro de lo esperado",
+    "Todas con test"
+   ]
+  ]
+ },
+ {
+  "id": "sup006c",
+  "cu": "CU-SUP-006",
+  "title": "Clasificación de una sesión abierta",
+  "unit": "punch_inconsistencies.py — classify_open_session",
+  "png": "cfg_sup006c_compacto.png",
+  "legend": [
+   [
+    1,
+    "Inicio",
+    "Inicio: classify_open_session"
+   ],
+   [
+    2,
+    "Decisión",
+    "¿El día de trabajo es anterior a hoy?"
+   ],
+   [
+    3,
+    "Resultado",
+    "missing_checkout"
+   ],
+   [
+    4,
+    "Decisión",
+    "¿Antigüedad ≥ umbral de jornada larga?"
+   ],
+   [
+    5,
+    "Resultado",
+    "long_open"
+   ],
+   [
+    6,
+    "Resultado",
+    "None (no es anomalía aún)"
+   ],
+   [
+    7,
+    "Fin",
+    "Fin"
+   ]
+  ],
+  "V": 3,
+  "P": 2,
+  "N": 7,
+  "E": 8,
+  "br_cov": 4,
+  "br_total": 4,
+  "br_nf": 0,
+  "paths": [
+   [
+    "C1",
+    "1–2–3–7",
+    "missing_checkout",
+    "Todas con test"
+   ],
+   [
+    "C2",
+    "1–2–4–5–7",
+    "long_open",
+    "Todas con test"
+   ],
+   [
+    "C3",
+    "1–2–4–6–7",
+    "None (en curso)",
+    "Todas con test"
+   ]
+  ]
+ }
+]

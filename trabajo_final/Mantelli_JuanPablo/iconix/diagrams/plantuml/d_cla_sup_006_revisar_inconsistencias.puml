@@ -1,0 +1,122 @@
+@startuml d_cla_sup_006_revisar_inconsistencias
+' D-CLA-SUP-006 — CU-SUP-006 Revisar inconsistencias y corregir fichadas
+' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Render: plantuml -tsvg -tpng d_cla_sup_006_revisar_inconsistencias.puml
+
+title D-CLA-SUP-006 — Revisar inconsistencias y corregir fichadas\nDiagrama de clases de diseño — SiCheck
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 40
+
+legend right
+  <<boundary>> prototipo
+  <<control>> verbos CU
+  <<entity>> DOM SUP-006
+  Sin atributos
+  Command → D-PAT-SUP-006
+  Módulo = archivo del código (backend/app · frontend/src)
+  <<entity>>: también la clase del código
+  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+endlegend
+
+package "Boundaries" <<Rectangle>> {
+  class "UI-SUP-INCONSISTENCIAS\n<size:9><color:#555555>módulo: components/Inconsistencias.js</color></size>" as B <<boundary>> {
+    + abrir() : void
+    + filtrar() : void
+    + mostrarLista(lista, doc, porcentaje) : void
+    + analizarConIA() : void
+    + confirmarCorreccion() : void
+    + mostrarError(mensaje) : void
+  }
+  class "UI-SUP-HORAS\n<size:9><color:#555555>módulo: components/HoursPreview.js</color></size>" as B_H <<boundary>> {
+    + editarDia() : void
+    + confirmarCorreccion() : void
+    + refrescarHoras() : void
+  }
+  class "UI-LOGIN\n<size:9><color:#555555>módulo: components/Login.js</color></size>" as B_LOGIN <<boundary>> {
+    + mostrarLogin() : void
+  }
+}
+
+package "Controls" <<Rectangle>> {
+  class "ValidarSesion\n<size:9><color:#555555>módulo: auth.py</color></size>" as C_AUTH <<control>> {
+    + validarSesion() : accesoAutorizado
+  }
+  class "DetectarInconsistencias\n<size:9><color:#555555>módulo: routers/punch_corrections.py</color></size>" as C_DET <<control>> {
+    + clasificar(periodo, filtros) : (Lista, Documento)
+  }
+  class "CalcularSemaforoHistorial\n<size:9><color:#555555>módulo: services/employee_anomaly_history.py</color></size>" as C_HIST <<control>> {
+    + calcular(empleados, ventana) : porcentaje
+  }
+  class "EnriquecerAnomaliaIA\n<size:9><color:#555555>módulo: services/anomaly_ai.py</color></size>" as C_AI <<control>> {
+    + enriquecer(anomalias) : (Decimal, Texto)
+  }
+  class "AplicarCorreccionFichada\n<size:9><color:#555555>módulo: services/punch_corrections.py</color></size>" as C_CMD <<control>> {
+    + execute(accion) : CorreccionFichada
+  }
+}
+
+package "Entities" <<Rectangle>> {
+  class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    + tieneRol(rol) : boolean
+  }
+  class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    + obtener() : Sede
+  }
+  class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    + empleadosEnAlcance() : empleados
+  }
+  class "Contrato\n<size:9><color:#555555>módulo: models.py · clase: Contract</color></size>" as Contrato <<entity>> {
+    + reglas() : reglas
+  }
+  class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    + delPeriodo() : Fichada[*]
+    + mutar() : void
+  }
+  class "CorreccionFichada\n<size:9><color:#555555>módulo: models.py · clase: PunchCorrection</color></size>" as CorreccionFichada <<entity>> {
+    + persistir() : void
+    + historial() : CorreccionFichada[*]
+  }
+  class "Novedad\n<size:9><color:#555555>módulo: models.py · clase: DayNotice</color></size>" as Novedad <<entity>> {
+    + delDia() : Novedad[*]
+    + leerArchivo() : archivo
+  }
+}
+
+B ..> C_AUTH : usa
+B_H ..> C_AUTH : usa
+B ..> C_DET : usa
+B ..> C_HIST : usa
+B ..> C_AI : usa
+B ..> C_CMD : usa
+B_H ..> C_CMD : usa
+C_AUTH ..> B_LOGIN : sesion invalida
+
+C_AUTH ..> Usuario
+C_DET ..> AsignacionSede
+C_DET ..> Sede
+C_DET ..> Fichada
+C_DET ..> Novedad
+C_DET ..> Contrato
+C_HIST ..> CorreccionFichada
+C_AI ..> Novedad
+C_CMD ..> Fichada
+C_CMD ..> CorreccionFichada
+
+CorreccionFichada --> Fichada : corrige
+Novedad --> Sede
+Novedad --> Usuario
+
+note right of C_CMD
+  <<Command>>
+  set_checkout |
+  adjust_punch
+  (D-PAT-SUP-006)
+end note
+
+@enduml

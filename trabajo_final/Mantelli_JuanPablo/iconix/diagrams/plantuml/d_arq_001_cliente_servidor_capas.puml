@@ -1,0 +1,70 @@
+@startuml d_arq_001_cliente_servidor_capas
+' D-ARQ-001 — Arquitectura SiCheck
+' Estilo (Cristiá §8): Cliente–Servidor de Tres Capas (n capas lógicas)
+' Componentes + conectores · flechas entre capas = relación cliente → servidor
+
+title D-ARQ-001 — Arquitectura SiCheck\nEstilo: Cliente–Servidor de Tres Capas (Cristiá)
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+left to right direction
+
+legend right
+  Estilo: Cliente–Servidor · 3 capas
+  Cuadrados = componentes
+  Flechas finas = conector (pedido →)
+  Flechas gruesas = capa cliente → capa servidor
+  Invariante: cada capa solo llama a la adyacente
+endlegend
+
+package "Capa de presentación (clientes)" as CAPA_CLI {
+  component "Web\n(Dueño / Supervisor)" as WEB
+  component "Móvil\n(Empleado)" as MOV
+  component "Kiosco\n(tablet sede)" as KIO
+  component "Claude + MCP\n(solo lectura)" as MCP
+}
+
+package "Capa de aplicación (servidor de negocio)" as CAPA_APP {
+  component "API SiCheck\n(FastAPI · routers + services)" as API
+}
+
+package "Capa de datos y servicios externos" as CAPA_DAT {
+  component "Acceso a datos\n(SQLAlchemy · models)" as LPD
+  database "PostgreSQL" as DB
+  component "Object Storage Neon\n(documentos de novedades)" as STO
+  component "AWS Rekognition + S3\n(identidad facial y\nfoto de enrolamiento)" as FACE
+  component "OpenAI\n(IA anomalías, opc.)" as AI
+  component "Google Maps\n(direcciones de sedes, opc.)" as GMAP
+}
+
+' Conectores de componentes (pedido sincrónico, el cliente inicia)
+WEB --> API : HTTPS / REST
+MOV --> API : HTTPS / REST
+KIO --> API : HTTPS / REST
+MCP --> API : HTTPS / MCP + OAuth
+
+API --> LPD : llamada de servicio
+LPD --> DB : SQL
+API --> STO : HTTPS / API S3 (boto3)
+API --> FACE : HTTPS / SDK
+API --> AI : HTTPS / API
+WEB ..> GMAP : HTTPS / script del navegador\n(excepción: el dueño llama directo)
+
+' Jerarquía entre capas (quién es cliente de quién)
+CAPA_CLI ==> CAPA_APP : cliente de\n(servicios de negocio)
+CAPA_APP ==> CAPA_DAT : cliente de\n(SQL / SDK / HTTPS)
+
+note bottom of CAPA_APP
+  Comunicación asimétrica:
+  el cliente inicia; el servidor responde.
+  Conector típico: HTTP sincrónico (REST).
+  La capa de aplicación no es cliente de la capa de presentación.
+end note
+
+note bottom of CAPA_DAT
+  Datos: solo responde a la capa de aplicación.
+  No conoce a los clientes.
+end note
+
+@enduml

@@ -1,0 +1,63 @@
+digraph G {
+  rankdir=TB; nodesep=0.25; ranksep=0.18;
+  node [fontname="Helvetica", fontsize=10, style=filled, color="#555555", margin="0.08,0.04"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+  n1 [label="1", shape="circle", fillcolor="#E2E3E5", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n2 [label="2", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n3 [label="3", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n4 [label="4", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n5 [label="5", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n6 [label="6", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n7 [label="7", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n8 [label="8", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n9 [label="9", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n10 [label="10", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n11 [label="11", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n12 [label="12", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n13 [label="13", shape="circle", style="filled", fillcolor="#D4EDDA", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n14 [label="14", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n15 [label="15", shape="circle", style="filled", fillcolor="#DCE9F9", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n16 [label="16", shape="circle", style="filled", fillcolor="#DCE9F9", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n17 [label="17", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n18 [label="18", shape="circle", style="filled", fillcolor="#DCE9F9", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n19 [label="19", shape="circle", fillcolor="#FFF3CD", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n20 [label="20", shape="circle", style="filled", fillcolor="#DCE9F9", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n21 [label="21", shape="circle", style="filled", fillcolor="#DCE9F9", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n22 [label="22", shape="circle", fillcolor="#E2E3E5", peripheries="2", style="filled", fixedsize="true", width="0.4", height="0.4", margin="0", fontsize="11"];
+  n1 -> n2;
+  n2 -> n3 [label="sí"];
+  n2 -> n4 [label="no"];
+  n3 -> n22;
+  n4 -> n5 [label="sí"];
+  n4 -> n6 [label="no"];
+  n5 -> n22;
+  n6 -> n7 [label="sí"];
+  n6 -> n8 [label="no"];
+  n7 -> n22;
+  n8 -> n9 [label="sí"];
+  n8 -> n10 [label="no"];
+  n9 -> n22;
+  n10 -> n11 [label="sí"];
+  n10 -> n12 [label="no"];
+  n11 -> n22;
+  n12 -> n13 [label="sí"];
+  n12 -> n14 [label="no"];
+  n13 -> n22;
+  n14 -> n15 [label="sí"];
+  n14 -> n16 [label="no"];
+  n15 -> n16;
+  n16 -> n17;
+  n17 -> n18 [label="sí"];
+  n17 -> n19 [label="no"];
+  n18 -> n19;
+  n19 -> n20 [label="sí"];
+  n19 -> n21 [label="no"];
+  n20 -> n21;
+  n21 -> n22;
+  {rank=same; n2; n3;}
+  {rank=same; n4; n5;}
+  {rank=same; n6; n7;}
+  {rank=same; n8; n9;}
+  {rank=same; n10; n11;}
+  {rank=same; n12; n13;}
+}
