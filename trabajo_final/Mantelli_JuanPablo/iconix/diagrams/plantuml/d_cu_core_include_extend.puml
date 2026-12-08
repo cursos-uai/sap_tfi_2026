@@ -1,0 +1,154 @@
+@startuml d_cu_core_include_extend
+' SiCheck — CORE: ≥5 <<include>> (Validar…) + ≥5 <<extend>> (menú)
+' Criterio oral profe. Satélites: docs/03_casos_uso/cu_satelites_core_include_extend.md
+
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+title D-CU-CORE-001 — Include / Extend de los 5 CORE\n(include = Validar… · extend = menú / opcional)
+
+actor "Empleado" as EMP
+actor "Supervisor" as SUP
+actor "Dueño" as OWN
+
+' ========== FIC-001 ==========
+rectangle "CORE CU-FIC-001 Registrar check-in" as R1 {
+  usecase "CU-FIC-001\nRegistrar check-in" as FIC001
+  usecase "CU-AUTH-001\nValidar sesión" as I1A
+  usecase "CU-GPS-001\nValidar GPS" as I1B
+  usecase "CU-FACE-001\nValidar face" as I1C
+  usecase "CU-FIC-010\nValidar asignación sede" as I1D
+  usecase "CU-FIC-011\nValidar transición entrada" as I1E
+  usecase "CU-FIC-003\nConsultar estado jornada" as E1A
+  usecase "CU-FIC-012\nGestionar fuera de radio" as E1B
+  usecase "CU-FIC-013\nReintentar face" as E1C
+  usecase "CU-FIC-014\nCompletar enrolamiento" as E1D
+  usecase "CU-FIC-015\nCambiar sede fichada" as E1E
+}
+EMP --> FIC001
+FIC001 ..> I1A : <<include>>
+FIC001 ..> I1B : <<include>>
+FIC001 ..> I1C : <<include>>
+FIC001 ..> I1D : <<include>>
+FIC001 ..> I1E : <<include>>
+E1A ..> FIC001 : <<extend>>
+E1B ..> FIC001 : <<extend>>
+E1C ..> FIC001 : <<extend>>
+E1D ..> FIC001 : <<extend>>
+E1E ..> FIC001 : <<extend>>
+
+' ========== FIC-002 ==========
+rectangle "CORE CU-FIC-002 Registrar check-out" as R2 {
+  usecase "CU-FIC-002\nRegistrar check-out" as FIC002
+  usecase "CU-AUTH-001\nValidar sesión" as I2A
+  usecase "CU-GPS-001\nValidar GPS" as I2B
+  usecase "CU-FIC-010\nValidar asignación sede" as I2C
+  usecase "CU-FIC-016\nValidar jornada abierta" as I2D
+  usecase "CU-FIC-017\nValidar rol empleado" as I2E
+  usecase "CU-FIC-003\nConsultar estado jornada" as E2A
+  usecase "CU-FIC-012\nGestionar fuera de radio" as E2B
+  usecase "CU-FIC-015\nCambiar sede" as E2C
+  usecase "CU-FIC-018\nConfirmar salida temprana" as E2D
+  usecase "CU-FIC-019\nHistorial reciente" as E2E
+}
+EMP --> FIC002
+FIC002 ..> I2A : <<include>>
+FIC002 ..> I2B : <<include>>
+FIC002 ..> I2C : <<include>>
+FIC002 ..> I2D : <<include>>
+FIC002 ..> I2E : <<include>>
+E2A ..> FIC002 : <<extend>>
+E2B ..> FIC002 : <<extend>>
+E2C ..> FIC002 : <<extend>>
+E2D ..> FIC002 : <<extend>>
+E2E ..> FIC002 : <<extend>>
+
+' ========== SUP-001 ==========
+rectangle "CORE CU-SUP-001 Ver tablero del día" as R3 {
+  usecase "CU-SUP-001\nVer tablero del día" as SUP001
+  usecase "CU-AUTH-001\nValidar sesión" as I3A
+  usecase "CU-SUP-010\nValidar alcance supervisión" as I3B
+  usecase "CU-SUP-011\nValidar sede y fecha" as I3C
+  usecase "CU-SUP-012\nValidar equipo asignado" as I3D
+  usecase "CU-SUP-013\nValidar turno vigente" as I3E
+  usecase "CU-SUP-004\nForzar check-out" as E3A
+  usecase "CU-SUP-002\nExportar reportes" as E3B
+  usecase "CU-SUP-003\nConsultar dispositivos" as E3C
+  usecase "CU-SUP-005\nConsultar horas" as E3D
+  usecase "CU-SUP-006\nAnomalías / corregir" as E3E
+}
+SUP --> SUP001
+OWN --> SUP001
+SUP001 ..> I3A : <<include>>
+SUP001 ..> I3B : <<include>>
+SUP001 ..> I3C : <<include>>
+SUP001 ..> I3D : <<include>>
+SUP001 ..> I3E : <<include>>
+E3A ..> SUP001 : <<extend>>
+E3B ..> SUP001 : <<extend>>
+E3C ..> SUP001 : <<extend>>
+E3D ..> SUP001 : <<extend>>
+E3E ..> SUP001 : <<extend>>
+
+' ========== SUP-005 ==========
+rectangle "CORE CU-SUP-005 Horas / Pre-liq" as R4 {
+  usecase "CU-SUP-005\nConsultar horas / Pre-liq" as SUP005
+  usecase "CU-AUTH-001\nValidar sesión" as I4A
+  usecase "CU-SUP-010\nValidar alcance supervisión" as I4B
+  usecase "CU-SUP-014\nValidar período" as I4C
+  usecase "CU-SUP-015\nValidar política contrato" as I4D
+  usecase "CU-SUP-016\nValidar filtros" as I4E
+  usecase "CU-SUP-006\nEditar / Anomalías" as E4A
+  usecase "CU-SUP-017\nGenerar pre-liquidación" as E4B
+  usecase "CU-SUP-018\nExportar pre-liq" as E4C
+  usecase "CU-SUP-019\nMarcar pre-liq revisada" as E4D
+  usecase "CU-SUP-025\nFiltrar / detalle diario" as E4E
+}
+SUP --> SUP005
+OWN --> SUP005
+SUP005 ..> I4A : <<include>>
+SUP005 ..> I4B : <<include>>
+SUP005 ..> I4C : <<include>>
+SUP005 ..> I4D : <<include>>
+SUP005 ..> I4E : <<include>>
+E4A ..> SUP005 : <<extend>>
+E4B ..> SUP005 : <<extend>>
+E4C ..> SUP005 : <<extend>>
+E4D ..> SUP005 : <<extend>>
+E4E ..> SUP005 : <<extend>>
+
+' ========== SUP-006 ==========
+rectangle "CORE CU-SUP-006 Anomalías / corregir" as R5 {
+  usecase "CU-SUP-006\nRevisar inconsistencias\ny corregir" as SUP006
+  usecase "CU-AUTH-001\nValidar sesión" as I5A
+  usecase "CU-SUP-010\nValidar alcance supervisión" as I5B
+  usecase "CU-SUP-014\nValidar período" as I5C
+  usecase "CU-SUP-021\nValidar corrección\n(motivo+horario)" as I5D
+  usecase "CU-SUP-022\nValidar coherencia fichada" as I5E
+  usecase "CU-SUP-023\nAnalizar con IA" as E5A
+  usecase "CU-SUP-024\nAbrir documento novedad" as E5B
+  usecase "CU-SUP-025\nFiltrar / historial" as E5C
+  usecase "CU-NOV-002\nResolver novedad" as E5D
+  usecase "CU-MSG-001\nMensaje al empleado" as E5E
+}
+SUP --> SUP006
+OWN --> SUP006
+SUP006 ..> I5A : <<include>>
+SUP006 ..> I5B : <<include>>
+SUP006 ..> I5C : <<include>>
+SUP006 ..> I5D : <<include>>
+SUP006 ..> I5E : <<include>>
+E5A ..> SUP006 : <<extend>>
+E5B ..> SUP006 : <<extend>>
+E5C ..> SUP006 : <<extend>>
+E5D ..> SUP006 : <<extend>>
+E5E ..> SUP006 : <<extend>>
+
+legend right
+  <<include>> = Validar… (obligatorio)
+  <<extend>> = menú / flujo opcional
+  Entre CORE: un solo sentido (p. ej. Horas←Anomalías,\n  Tablero←Horas/Anomalías). "Ir al tablero" / "Volver a…" = UI, no <<extend>>.
+  Detalle: cu_satelites_core_include_extend.md
+endlegend
+@enduml

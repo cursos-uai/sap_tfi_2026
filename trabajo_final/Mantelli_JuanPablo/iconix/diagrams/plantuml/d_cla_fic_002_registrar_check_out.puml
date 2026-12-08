@@ -1,0 +1,104 @@
+@startuml d_cla_fic_002_registrar_check_out
+' D-CLA-FIC-002 — CU-FIC-002 Registrar check-out
+' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Render: plantuml -tsvg -tpng d_cla_fic_002_registrar_check_out.puml
+
+title D-CLA-FIC-002 — Registrar check-out (CU-FIC-002)\nDiagrama de clases de diseño — SiCheck
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 40
+
+legend right
+  <<boundary>> prototipo
+  <<control>> verbos CU
+  <<entity>> DOM FIC-002
+  Sin atributos
+  Chain detalle → D-PAT-FIC-002
+  Módulo = archivo del código (backend/app · frontend/src)
+  <<entity>>: también la clase del código
+  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+endlegend
+
+package "Boundaries" <<Rectangle>> {
+  class "UI-FIC-FICHADA\n<size:9><color:#555555>módulo: components/FactoryAttendance.js</color></size>" as B_FIC <<boundary>> {
+    + abrir() : void
+    + mostrarSinJornada() : void
+  }
+  class "UI-FIC-CHECKOUT\n<size:9><color:#555555>módulo: components/FactoryAttendance.js</color></size>" as B_OUT <<boundary>> {
+    + presionarCheckOut() : void
+    + mostrarError(mensaje) : void
+  }
+  class "UI-FIC-ERROR-RADIO\n<size:9><color:#555555>módulo: components/FactoryAttendance.js</color></size>" as B_ERR <<boundary>> {
+    + mostrarFueraDeRadio(distancia, radio) : void
+  }
+  class "UI-LOGIN\n<size:9><color:#555555>módulo: components/Login.js</color></size>" as B_LOGIN <<boundary>> {
+    + mostrarLogin() : void
+  }
+}
+
+package "Controls" <<Rectangle>> {
+  class "ValidarSesion\n<size:9><color:#555555>módulo: auth.py</color></size>" as C_AUTH <<control>> {
+    + validarSesion() : accesoAutorizado
+  }
+  class "RegistrarCheckOut\n<size:9><color:#555555>módulo: routers/attendance.py</color></size>" as C_OUT <<control>> {
+    + registrar(sede, GPS) : Fichada
+  }
+  class "ValidarUbicacionGPS\n<size:9><color:#555555>módulo: services/geolocation.py</color></size>" as C_GPS <<control>> {
+    + validar(GPS, sede) : (Booleano, Decimal)
+  }
+}
+
+package "Entities" <<Rectangle>> {
+  class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    + tieneRol(rol) : boolean
+  }
+  class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    + buscarActiva(sede) : AsignacionSede
+  }
+  class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    + cargar() : Sede
+    + leerGeocerca() : geocerca
+  }
+  class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    + ultimaFichada() : Fichada
+    + crear(tipo) : Fichada
+  }
+  class "Jornada\n<size:9><color:#555555>módulo: schemas.py · clase: PunchSessionOut, derivada de TimePunch</color></size>" as Jornada <<entity>> {
+    + estaAbierta() : boolean
+    + cerrar() : void
+  }
+}
+
+B_FIC ..> C_AUTH : usa
+B_OUT ..> C_OUT : usa
+C_OUT ..> C_AUTH : include
+C_OUT ..> C_GPS : include
+C_OUT ..> B_ERR : error geocerca
+C_AUTH ..> B_LOGIN : sesion invalida
+
+C_AUTH ..> Usuario
+C_OUT ..> Usuario
+C_OUT ..> AsignacionSede
+C_OUT ..> Sede
+C_OUT ..> Fichada
+C_OUT ..> Jornada
+C_GPS ..> Sede
+
+AsignacionSede "0..*" --> "1" Usuario : del empleado
+AsignacionSede "0..*" --> "1" Sede : en
+AsignacionSede "1" *-- "0..*" Fichada : registra
+Jornada "1" o-- "1..2" Fichada : compuesta por
+
+note right of C_OUT
+  Las validaciones las ejecuta la cadena de
+  validacion (Chain, ver D-PAT-FIC-002);
+  este control solo la arma y la invoca.
+  Sin facial
+end note
+
+@enduml

@@ -1,0 +1,58 @@
+@startuml d_pseq_sup_001_strategy_estado
+' Secuencia del patrón Strategy (estado de asistencia) en acción (CU-SUP-001)
+' Nombres reales del código: backend/app/routers/attendance.py y backend/app/services/attendance_status.py
+' Render: plantuml -tsvg -tpng d_pseq_sup_001_strategy_estado.puml
+
+title Strategy en acción — Estado de asistencia en el tablero del día (CU-SUP-001)\nSecuencia del patrón D-PAT-SUP-001
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 180
+
+actor "Supervisor" as SUP
+participant "UI-SUP-TABLERO\n<<boundary>>" as UI
+participant "ConstruirTableroDia\n<<control>>\nattendance.supervisor_today" as T
+participant "attendance_status\n<<Context>>\nresolve_attendance_status" as CTX
+participant "attendance_status\nselect_estrategia_estado" as SEL
+participant "EstadoVsTurnoEstandar\n<<ConcreteStrategy>>" as S1
+participant "EstadoTurnoNocturno\n<<ConcreteStrategy>>" as S2
+
+SUP -> UI : 1. abrir tablero del día
+UI -> T : 2. GET /attendance/supervisor/today(sede, día)
+
+loop por cada empleado de la sede
+  T -> T : 3. _supervisor_today_item_from_punches(empleado, día, turno, fichadas)
+  T -> CTX : 4. resolve_attendance_status(turno, día, hay_in, hay_out, hora_out, tarde, hoy, ahora, tz)
+  CTX -> SEL : 5. select_estrategia_estado(turno)
+  SEL --> CTX : 6. estrategia (según is_overnight_shift)
+
+  alt turno nocturno (fin ≤ inicio)
+    CTX -> S2 : 7. calcular(...)
+    note right of S2
+      apply_early_exit = False:
+      no marca early_exit
+    end note
+    S2 --> CTX : 8. (estado, ausente)
+  else turno diurno o sin turno
+    CTX -> S1 : 7. calcular(...)
+    note right of S1
+      apply_early_exit = True
+      sin check-in → _status_without_check_in
+      con check-in → _status_after_check_in
+    end note
+    S1 --> CTX : 8. (estado, ausente)
+  end
+
+  CTX --> T : 9. (estado, ausente)
+end
+
+T --> UI : 10. lista de empleados con su estado
+UI --> SUP : 11. tablero con present / late / early_exit / absent / scheduled / no_shift
+
+legend right
+  El Context no conoce las reglas de cada variante: pide calcular(...)
+  a la estrategia que eligió select_estrategia_estado.
+  Interfaz: EstrategiaEstado (Protocol) con calcular(...).
+endlegend
+@enduml

@@ -1,0 +1,51 @@
+@startuml d_pat_fic_001_adaptador_identidad_facial
+' D-PAT-FIC-001 — Adapter · identidad facial (CU-FIC-001 / CU-FACE-001)
+' Roles GoF con los nombres reales del código (módulos, no clases)
+' Render: plantuml -tsvg -tpng d_pat_fic_001_adaptador_identidad_facial.puml
+
+title D-PAT-FIC-001 — AdaptadorIdentidadFacial\nbased on: Adapter (GoF)
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+
+class "VerificarIdentidadFacial\n<<control>>\n<<Client>>\n<size:9><color:#555555>módulo: routers/face.py</color></size>" as Client {
+  + verificarOEnrolar() : tokenFacial
+}
+
+interface "Contrato facial del dominio\n<<Target>> (implícito)\n<size:9><color:#555555>no es una clase: funciones públicas</color></size>" as Target {
+  + upload_enrollment()
+  + compare_with_enrollment()
+}
+
+class "face_rekognition\n<<Adapter>>\n<size:9><color:#555555>módulo: services/face_rekognition.py</color></size>" as Adapter {
+  + decode_image_payload()
+  + upload_enrollment()
+  + compare_with_enrollment()
+  + assert_single_frontal_face()
+}
+
+class "AWS Rekognition + S3 (boto3)\n<<Adaptee>>" as Adaptee {
+  + compare_faces()
+  + detect_faces()
+  + put_object()
+}
+
+Client --> Target : usa
+Adapter ..|> Target : cumple el contrato
+Adapter --> Adaptee : traduce
+
+note right of Client
+  pattern: AdaptadorIdentidadFacial
+  based on: Adapter
+  because: aislar el SDK biométrico
+  where:
+  Client  = VerificarIdentidadFacial (routers/face.py)
+  Target  = contrato implícito del módulo
+  Adapter = face_rekognition (módulo)
+  Adaptee = AWS Rekognition + S3 (boto3)
+  VerificarFaceHandler (Chain) no usa el Adapter:
+  solo verifica el token que emite face.py.
+end note
+
+@enduml

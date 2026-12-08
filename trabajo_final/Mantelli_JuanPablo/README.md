@@ -1,0 +1,32 @@
+# Trabajo Final — Mantelli, Juan Pablo
+
+- **Alumno:** Mantelli, Juan Pablo
+- **Carrera:** Ingeniería en Sistemas Informáticos — UAI
+- **Comisión:** Turno Noche (TN) — SAP-TFI-2026
+- **Proyecto:** SiCheck (Sicorp S.R.L.) — control de asistencia con geocerca GPS y verificación facial
+
+## Documento
+
+- [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf): plan completo (capítulos 1–10), negocios y solución tecnológica. Versión enviada el 1/12/2026 (198 páginas).
+
+## Pack técnico ICONIX
+
+- [iconix/](iconix/): documentación y diagramas usados en el capítulo 10 y en el Atlas.
+  - `docs/` — requerimientos, modelo de dominio, casos de uso, CDR, V&V, arquitectura, prototipos.
+  - `diagrams/plantuml/` — fuentes PlantUML (robustez, secuencia, clases, arquitectura, patrones).
+  - `diagrams/cfg/` — grafos de flujo de control (caja blanca) y generador.
+
+No se incluye el código de producción ni credenciales. El material de cátedra (apunte ICONIX) tampoco se redistribuye aquí.
+
+## Enlaces
+
+- **Atlas ICONIX (navegable):** https://sicheck.sicorpsrl.com.ar/atlas/
+- **Aplicación:** https://sicheck.sicorpsrl.com.ar/
+
+## Descripción de la versión
+
+Primera entrega por pull request. Corresponde al documento completo del TFI/seminario de SiCheck:
+
+- Capítulos 1–9: plan de negocios (oportunidad, mercado, marketing, operaciones, finanzas).
+- Capítulo 10: solución tecnológica con metodología ICONIX (requerimientos, 5 CU core, robustez, secuencia, clases, patrones, arquitectura, V&V).
+- Prototipo GUI y evidencia de pruebas referenciados desde el Atlas.

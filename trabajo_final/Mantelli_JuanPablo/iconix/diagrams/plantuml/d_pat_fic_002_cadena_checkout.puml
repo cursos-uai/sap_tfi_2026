@@ -1,0 +1,63 @@
+@startuml d_pat_fic_002_cadena_checkout
+' D-PAT-FIC-002 — Chain of Responsibility · check-out (showcase)
+' Handlers viven aquí (no en CLA) · sin atributos
+' Render: plantuml -tsvg -tpng d_pat_fic_002_cadena_checkout.puml
+
+title D-PAT-FIC-002 — CadenaValidacionCheckOut\nbased on: Chain of Responsibility
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+
+class "RegistrarCheckOut\n<<control>>\n<<Client>>" as Client {
+  + registrar(sede, GPS) : Fichada
+  + build_checkout_chain()
+}
+
+interface "Handler\n<<Handler>>" as Handler {
+  + set_next()
+  + handle()
+  + process()
+}
+
+class ValidarAsignacionHandler <<ConcreteHandler>> {
+  + process()
+}
+class ExigirCheckInAbiertoHandler <<ConcreteHandler>> {
+  + process()
+}
+class ValidarGPSHandler <<ConcreteHandler>> {
+  + process()
+}
+class PersistirPunchHandler <<ConcreteHandler>> {
+  + process()
+}
+
+Handler <|.. ValidarAsignacionHandler
+Handler <|.. ExigirCheckInAbiertoHandler
+Handler <|.. ValidarGPSHandler
+Handler <|.. PersistirPunchHandler
+
+ValidarAsignacionHandler --> ExigirCheckInAbiertoHandler : next
+ExigirCheckInAbiertoHandler --> ValidarGPSHandler : next
+ValidarGPSHandler --> PersistirPunchHandler : next
+Client --> ValidarAsignacionHandler : build_checkout_chain()
+
+note right of Client
+  pattern: CadenaValidacionCheckOut
+  based on: Chain of Responsibility
+  because: cada eslabón puede
+  abortar (PunchChainAbort)
+  where:
+  Client = RegistrarCheckOut
+  Pre = ValidarSesion (AUTH)
+  Handlers = asig → abierta → GPS → persist
+  Code: punch_validation_chain.py
+  El control arma e invoca la cadena; las decisiones
+  las toman los handlers; las entidades solo informan.
+  ---
+  Par check-in (FIC-001):
+  asig → Face → sin abierta → GPS → persist
+end note
+
+@enduml

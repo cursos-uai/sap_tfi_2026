@@ -1,0 +1,82 @@
+@startuml d_pseq_fic_002_chain_checkout
+' Secuencia del patrón Chain of Responsibility en acción (CU-FIC-002)
+' Nombres reales del código: backend/app/routers/attendance.py y backend/app/services/punch_validation_chain.py
+' Render: plantuml -tsvg -tpng d_pseq_fic_002_chain_checkout.puml
+
+title Chain of Responsibility en acción — Registrar check-out (CU-FIC-002)\nSecuencia del patrón D-PAT-FIC-002
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 180
+
+actor "Empleado" as EMP
+participant "RegistrarCheckOut\n<<control>> <<Client>>\nattendance.check_out_v2" as C
+participant "punch_validation_chain\n<<módulo>>\nbuild_checkout_chain · run_chain" as M
+participant "ValidarAsignacionHandler\n<<ConcreteHandler>>" as H1
+participant "ExigirCheckInAbiertoHandler\n<<ConcreteHandler>>" as H2
+participant "ValidarGPSHandler\n<<ConcreteHandler>>" as H3
+participant "PersistirPunchHandler\n<<ConcreteHandler>>" as H4
+database "PostgreSQL" as DB
+
+EMP -> C : 1. POST /attendance/punch/check-out(sede, lat, lng)
+C -> C : 2. ctx = PunchChainContext(user_id, factory_id, lat, lng, "check_out")
+C -> M : 3. build_checkout_chain()
+note right of M
+  link_handlers enlaza los eslabones con set_next:
+  H1 → H2 → H3 → H4 (cada uno guarda su sucesor en _next)
+end note
+M --> C : 4. cabeza = ValidarAsignacionHandler
+C -> M : 5. run_chain(cabeza, ctx)
+M -> H1 : 6. handle(ctx)
+
+group Eslabón 1 — asignación
+  H1 -> H1 : 7. process(ctx)
+  H1 -> DB : 8. sede, asignación activa y última fichada
+  break sede inexistente (404) o empleado no asignado (403)
+    H1 -[#red]-> C : PunchChainAbort(404 | 403)
+    C --> EMP : error HTTP; los demás eslabones no se ejecutan
+  end
+end
+
+H1 -> H2 : 9. handle(ctx)
+group Eslabón 2 — jornada abierta
+  H2 -> H2 : 10. process(ctx)
+  note right of H2
+    check_out_rejection_reason(última fichada)
+  end note
+  break la última fichada no es un check_in (400)
+    H2 -[#red]-> C : PunchChainAbort(400)
+    C --> EMP : error HTTP
+  end
+end
+
+H2 -> H3 : 11. handle(ctx)
+group Eslabón 3 — geocerca
+  H3 -> H3 : 12. process(ctx)
+  note right of H3
+    validate_location(sede, lat, lng, radio)
+    guarda distance_meters en ctx
+  end note
+  break fuera del radio de la sede (400)
+    H3 -[#red]-> C : PunchChainAbort(400)
+    C --> EMP : error HTTP con la distancia
+  end
+end
+
+H3 -> H4 : 13. handle(ctx)
+group Eslabón 4 — persistir
+  H4 -> H4 : 14. process(ctx)
+  H4 -> DB : 15. INSERT TimePunch(check_out) y commit
+  H4 --> M : 16. ctx.result_punch = fichada
+end
+
+M --> C : 17. TimePunch
+C --> EMP : 18. 200 PunchOut (fichada registrada)
+
+legend right
+  Un eslabón que no cumple lanza PunchChainAbort y la cadena se corta.
+  Check-in usa la misma cadena (build_checkin_chain) con dos eslabones más:
+  VerificarFaceHandler y ExigirSinEntradaAbiertaHandler.
+endlegend
+@enduml

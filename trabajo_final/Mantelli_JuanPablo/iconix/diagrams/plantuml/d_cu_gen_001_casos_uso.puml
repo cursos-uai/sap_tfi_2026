@@ -1,0 +1,185 @@
+@startuml d_cu_gen_001_casos_uso
+' SiCheck — Diagrama general de casos de uso (ICONIX M1)
+' Render: plantuml -tsvg -tpng -tpdf d_cu_gen_001_casos_uso.puml
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title D-CU-GEN-001 — Casos de uso SiCheck\n(Paquetes · overview M1)\nDetalle CORE 5+5 → D-CU-CORE-001
+
+actor "Empleado" as EMP
+actor "Supervisor" as SUP
+actor "Dueño" as OWN
+actor "Asistente Claude" as CLAUDE
+
+rectangle "SiCheck" {
+
+  package "Autenticación" as PKG_AUTH {
+    usecase "CU-AUTH-001\nValidar sesión" as CU_AUTH
+    usecase "CU-AUTH-002\nIniciar sesión" as CU_LOGIN
+    usecase "CU-AUTH-003\nCerrar sesión" as CU_LOGOUT
+  }
+
+  package "Fichada" as PKG_FIC {
+    usecase "CU-FIC-001\nRegistrar check-in" as CU_CHECKIN
+    usecase "CU-FIC-002\nRegistrar check-out" as CU_CHECKOUT
+    usecase "CU-FIC-003\nConsultar estado\njornada" as CU_STATUS
+    usecase "CU-GPS-001\nValidar ubicación GPS" as CU_GPS
+    usecase "CU-FACE-001\nVerificar identidad facial" as CU_FACE
+  }
+
+  package "Kiosco" as PKG_KIO {
+    usecase "CU-KIO-001\nAdministrar kiosco" as CU_KIO_ADM
+    usecase "CU-KIO-002\nFichar en kiosco" as CU_KIO_PUNCH
+  }
+
+  package "Configuración\n(Dueño)" as PKG_CFG {
+    usecase "CU-CFG-001\nAdministrar empresas" as CU_EMP
+    usecase "CU-CFG-002\nAdministrar sedes" as CU_SEDE
+    usecase "CU-CFG-003\nAdministrar contratos\ny turnos" as CU_TURNO
+    usecase "CU-CFG-004\nAdministrar empleados" as CU_PERS
+    usecase "CU-CFG-005\nAsignar sedes y turnos" as CU_ASIG
+    usecase "CU-CFG-006\nAsignar supervisores" as CU_SUPASIG
+  }
+
+  package "Supervisión" as PKG_SUP {
+    usecase "CU-SUP-001\nVer tablero del día" as CU_BOARD
+    usecase "CU-SUP-002\nExportar reportes" as CU_REP
+    usecase "CU-SUP-003\nConsultar dispositivos" as CU_DEV
+    usecase "CU-SUP-004\nForzar check-out\nde empleado" as CU_FORCE_OUT
+    usecase "CU-SUP-005\nConsultar horas\ndel equipo" as CU_HOURS
+    usecase "CU-SUP-006\nRevisar inconsistencias\ny corregir fichadas" as CU_ANOM
+  }
+
+  package "Novedades" as PKG_NOV {
+    usecase "CU-NOV-001\nCargar novedad" as CU_NOV1
+    usecase "CU-NOV-002\nResolver novedad" as CU_NOV2
+  }
+
+  package "Mensajería" as PKG_MSG {
+    usecase "CU-MSG-001\nEnviar mensaje directo" as CU_DM
+    usecase "CU-MSG-002\nEnviar comunicado" as CU_BC
+  }
+
+  package "MCP / Asistente" as PKG_MCP {
+    usecase "CU-MCP-001\nAutorizar conector Claude" as CU_MCP_AUTH
+    usecase "CU-MCP-002\nConsultar asistencia\nvía asistente" as CU_MCP_Q
+  }
+}
+
+' --- Actores principales ---
+EMP --> CU_LOGIN
+EMP --> CU_LOGOUT
+EMP --> CU_CHECKIN
+EMP --> CU_CHECKOUT
+EMP --> CU_STATUS
+EMP --> CU_DM
+EMP --> CU_FACE
+EMP --> CU_KIO_PUNCH
+
+SUP --> CU_LOGIN
+SUP --> CU_LOGOUT
+SUP --> CU_BOARD
+SUP --> CU_REP
+SUP --> CU_DEV
+SUP --> CU_FORCE_OUT
+SUP --> CU_HOURS
+SUP --> CU_ANOM
+SUP --> CU_DM
+SUP --> CU_BC
+SUP --> CU_NOV2
+
+OWN --> CU_LOGIN
+OWN --> CU_LOGOUT
+OWN --> CU_EMP
+OWN --> CU_SEDE
+OWN --> CU_TURNO
+OWN --> CU_PERS
+OWN --> CU_ASIG
+OWN --> CU_SUPASIG
+OWN --> CU_KIO_ADM
+OWN --> CU_BOARD
+OWN --> CU_REP
+OWN --> CU_FORCE_OUT
+OWN --> CU_HOURS
+OWN --> CU_ANOM
+OWN --> CU_DM
+OWN --> CU_BC
+OWN --> CU_NOV1
+OWN --> CU_NOV2
+OWN --> CU_MCP_AUTH
+OWN --> CU_MCP_Q
+
+SUP --> CU_MCP_AUTH
+SUP --> CU_MCP_Q
+
+CLAUDE --> CU_MCP_AUTH
+CLAUDE --> CU_MCP_Q
+
+' --- Include (comportamiento común obligatorio) ---
+CU_CHECKIN ..> CU_AUTH : <<include>>
+CU_CHECKOUT ..> CU_AUTH : <<include>>
+CU_BOARD ..> CU_AUTH : <<include>>
+CU_FORCE_OUT ..> CU_AUTH : <<include>>
+CU_REP ..> CU_AUTH : <<include>>
+CU_HOURS ..> CU_AUTH : <<include>>
+CU_ANOM ..> CU_AUTH : <<include>>
+CU_EMP ..> CU_AUTH : <<include>>
+CU_SEDE ..> CU_AUTH : <<include>>
+CU_PERS ..> CU_AUTH : <<include>>
+CU_KIO_ADM ..> CU_AUTH : <<include>>
+CU_MCP_AUTH ..> CU_LOGIN : <<include>>
+CU_MCP_Q ..> CU_MCP_AUTH : <<precedes>>
+
+CU_CHECKIN ..> CU_GPS : <<include>>
+CU_CHECKOUT ..> CU_GPS : <<include>>
+CU_KIO_PUNCH ..> CU_GPS : <<include>>
+
+CU_CHECKIN ..> CU_FACE : <<include>>
+CU_KIO_PUNCH ..> CU_FACE : <<include>>
+CU_LOGIN ..> CU_FACE : <<extend>>
+
+CU_ANOM ..> CU_HOURS : <<extend>>
+note right of CU_ANOM
+  CORE · <<extend>> desde Horas (Editar)
+  y desde Tablero (menú). Un solo sentido;
+  "volver" = UI, no extend inverso.
+  Grafo 5+5: D-CU-CORE-001
+end note
+
+note right of CU_FACE
+  REQ-FUN-070 verify en check-in
+  (móvil/kiosco). REQ-FUN-071
+  enrol en primer login (extend AUTH-002).
+  Kiosco no enrola.
+end note
+
+note bottom of CU_KIO_PUNCH
+  REQ-FUN-072/073 — producto
+  (fuera de CORE CDR).
+  Misma jornada que FIC-001/002.
+end note
+
+note bottom of CU_MCP_Q
+  REQ-FUN-080…083 — producto
+  (fuera de CORE CDR).
+  Solo lectura; reutiliza
+  SUP-001 / SUP-005.
+end note
+
+CU_FORCE_OUT ..> CU_BOARD : <<extend>>
+note right of CU_FORCE_OUT
+  REQ-FUN-045 — sin GPS/facial;
+  motivo + auditoría obligatorios.
+  (menú del tablero · CORE SUP-001)
+end note
+
+note bottom of PKG_SUP
+  Include/extend completos de los 5 CORE
+  (Validar… / menú): ver diagrama
+  D-CU-CORE-001
+  d_cu_core_include_extend.puml
+end note
+
+@enduml

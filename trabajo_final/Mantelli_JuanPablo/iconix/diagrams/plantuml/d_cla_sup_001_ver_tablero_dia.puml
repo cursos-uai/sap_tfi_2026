@@ -1,0 +1,116 @@
+@startuml d_cla_sup_001_ver_tablero_dia
+' D-CLA-SUP-001 — CU-SUP-001 Ver tablero del día
+' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Render: plantuml -tsvg -tpng d_cla_sup_001_ver_tablero_dia.puml
+
+title D-CLA-SUP-001 — Ver tablero del día (CU-SUP-001)\nDiagrama de clases de diseño — SiCheck
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 40
+
+legend right
+  <<boundary>> prototipo
+  <<control>> verbos CU
+  <<entity>> DOM SUP-001
+  Sin atributos
+  Strategy detalle → D-PAT-SUP-001
+  Módulo = archivo del código (backend/app · frontend/src)
+  <<entity>>: también la clase del código
+  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+endlegend
+
+package "Boundaries" <<Rectangle>> {
+  class "UI-SUP-TABLERO\n<size:9><color:#555555>módulo: components/SupervisorDashboard.js</color></size>" as B_TAB <<boundary>> {
+    + abrir() : void
+    + seleccionarSedeYFecha() : void
+    + mostrarSedes(sedes) : void
+    + mostrarTabla(filas) : void
+    + mostrarError(mensaje) : void
+  }
+  class "UI-LOGIN\n<size:9><color:#555555>módulo: components/Login.js</color></size>" as B_LOGIN <<boundary>> {
+    + mostrarLogin() : void
+  }
+}
+
+package "Controls" <<Rectangle>> {
+  class "ValidarSesion\n<size:9><color:#555555>módulo: auth.py</color></size>" as C_AUTH <<control>> {
+    + validarSesion() : accesoAutorizado
+  }
+  class "ListarSedesSupervision\n<size:9><color:#555555>módulo: routers/attendance.py</color></size>" as C_SITES <<control>> {
+    + listar() : sedes
+  }
+  class "ConstruirTableroDia\n<size:9><color:#555555>módulo: routers/attendance.py</color></size>" as C_BOARD <<control>> {
+    + construir(sede, fecha) : filas
+  }
+  class "CalcularEstadoAsistencia\n<size:9><color:#555555>módulo: services/attendance_status.py</color></size>" as C_STATE <<control>> {
+    + calcular(jornada, turno) : estado
+  }
+}
+
+package "Entities" <<Rectangle>> {
+  class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    + tieneRol(rol) : boolean
+  }
+  class "SupervisorAsignacion\n<size:9><color:#555555>módulo: models.py · clase: SupervisorAssignment</color></size>" as SupervisorAsignacion <<entity>> {
+    + obtenerAsignaciones() : SupervisorAsignacion[*]
+    + empleadosSupervisados() : empleados
+  }
+  class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    + obtenerActivas() : AsignacionSede[*]
+  }
+  class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    + cargar() : Sede
+  }
+  class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    + delDia() : Fichada[*]
+  }
+  class "AsignacionTurno\n<size:9><color:#555555>módulo: models.py · clase: EmployeeShift</color></size>" as AsignacionTurno <<entity>> {
+    + vigente() : AsignacionTurno
+  }
+  class "Turno\n<size:9><color:#555555>módulo: models.py · clase: Shift</color></size>" as Turno <<entity>> {
+    + resolver() : Turno
+  }
+  class "Jornada\n<size:9><color:#555555>módulo: schemas.py · clase: PunchSessionOut, derivada de TimePunch</color></size>" as Jornada <<entity>> {
+    + armar() : Jornada[*]
+  }
+  class "EstadoAsistencia\n<size:9><color:#555555>módulo: services/attendance_status.py · clase: sin clase propia, valor de EstrategiaEstado</color></size>" as EstadoAsistencia <<entity>> {
+    + producir(estado) : EstadoAsistencia
+  }
+}
+
+B_TAB ..> C_AUTH : usa
+B_TAB ..> C_SITES : usa
+B_TAB ..> C_BOARD : usa
+C_BOARD ..> C_STATE : usa
+C_AUTH ..> B_LOGIN : sesion invalida
+
+C_AUTH ..> Usuario
+C_SITES ..> SupervisorAsignacion
+C_SITES ..> Sede
+C_BOARD ..> SupervisorAsignacion
+C_BOARD ..> AsignacionSede
+C_BOARD ..> Fichada
+C_BOARD ..> AsignacionTurno
+C_BOARD ..> Turno
+C_BOARD ..> Jornada
+C_STATE ..> EstadoAsistencia
+
+SupervisorAsignacion --> Usuario
+SupervisorAsignacion --> Sede
+AsignacionSede "0..*" --> "1" Sede : en
+AsignacionTurno "0..*" --> "1" Turno : usa
+AsignacionSede "1" *-- "0..*" Fichada : registra
+Jornada --> EstadoAsistencia
+
+note right of C_STATE
+  <<Strategy>>
+  Estandar | Nocturno
+  (D-PAT-SUP-001)
+end note
+
+@enduml
