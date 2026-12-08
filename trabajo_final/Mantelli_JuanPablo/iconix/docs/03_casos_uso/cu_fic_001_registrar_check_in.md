@@ -155,7 +155,7 @@ El caso de uso comienza cuando el **Empleado** selecciona una **Sede** y presion
 |-----------|-----|
 | Requerimientos | REQ-FUN-020, 021, 022, 023, 025, 027, 070 |
 | Boundary | UI-FIC-FICHADA, UI-FIC-CHECKIN, UI-FIC-ERROR-RADIO, UI-FIC-FACE |
-| Prototipo | [`prototipo-sicheck.html`](../../../prototipo-sicheck.html) → rol Empleado → Fichada — Entrada |
+| Prototipo | [prototipo HTML](https://sicheck.sicorpsrl.com.ar/prototipo-sicheck.html) → rol Empleado → Fichada — Entrada · también pestaña **Prototipo GUI** del [Atlas](https://sicheck.sicorpsrl.com.ar/atlas/) |
 | Dominio | `D-DOM-FIC-001` ✅ [`d_dom_fic_001_registrar_check_in.puml`](../../diagrams/plantuml/d_dom_fic_001_registrar_check_in.puml) |
 | Diagrama robustez | `D-ROB-FIC-001` ✅ [`d_rob_fic_001_registrar_check_in.puml`](../../diagrams/plantuml/d_rob_fic_001_registrar_check_in.puml) |
 | Diagrama secuencia | `D-SEC-FIC-001` ✅ [`d_sec_fic_001_registrar_check_in.puml`](../../diagrams/plantuml/d_sec_fic_001_registrar_check_in.puml) |

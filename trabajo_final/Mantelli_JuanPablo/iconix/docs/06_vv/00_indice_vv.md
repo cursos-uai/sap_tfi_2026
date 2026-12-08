@@ -53,6 +53,8 @@ Módulos del total: `punch_rules`, `geolocation`, `attendance_status`, `overtime
 
 ## Cómo re-ejecutar
 
+> **Nota:** estos comandos se ejecutan desde el repositorio de la aplicación (raíz del monorepo con `backend/` y `deploy/iconix/`), no desde el paquete de entrega académica.
+
 Todo junto (pytest + resumen + justificación de ramas sin cubrir → `pytest_last_run.txt`):
 
 ```bash

@@ -9,7 +9,7 @@
 
 | Campo | Valor |
 |-------|-------|
-| Archivo | [`../../../prototipo-sicheck.html`](../../../prototipo-sicheck.html) · también pestaña **Prototipo GUI** del Atlas |
+| Archivo | [prototipo HTML publicado](https://sicheck.sicorpsrl.com.ar/prototipo-sicheck.html) · también pestaña **Prototipo GUI** del [Atlas](https://sicheck.sicorpsrl.com.ar/atlas/) |
 | Tipo | Prototipo HTML estático navegable |
 | Alcance | Demo comercial / Milestone 1 — **no es la app en producción** |
 

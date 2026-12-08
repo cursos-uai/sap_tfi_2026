@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.9.6, pytest-7.4.3, pluggy-1.6.0 -- /Applications/Xcode.app/Contents/Developer/usr/bin/python3
 cachedir: .pytest_cache
-rootdir: /Users/juanpablo/Documents/houses_management/backend
+rootdir: backend
 plugins: cov-7.1.0, asyncio-0.21.1, mock-3.12.0, anyio-3.7.1
 asyncio: mode=strict
 collecting ... collected 165 items
@@ -174,11 +174,11 @@ tests/test_schedule_calendar.py::test_schedule_entries_empty_meta PASSED [100%]
 
 =============================== warnings summary ===============================
 app/models.py:7
-  /Users/juanpablo/Documents/houses_management/backend/app/models.py:7: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  backend/app/models.py:7: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
     Base = declarative_base()
 
 app/database.py:18
-  /Users/juanpablo/Documents/houses_management/backend/app/database.py:18: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  backend/app/database.py:18: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
     Base = declarative_base()
 
 ../../../Library/Python/3.9/lib/python/site-packages/pydantic/_internal/_config.py:268: 12 warnings
@@ -211,7 +211,7 @@ app/services/punch_rules.py                 14      0      4      0   100%
 app/services/punch_validation_chain.py     127      0     30      0   100%
 ------------------------------------------------------------------------------------
 TOTAL                                      546      5    164      6    98%
-Coverage HTML written to dir /Users/juanpablo/Documents/houses_management/deploy/iconix/docs/06_vv/evidence/htmlcov
+Coverage HTML written to dir iconix/docs/06_vv/evidence/htmlcov
 Coverage JSON written to file /var/folders/jb/gj4jnlq95j3c_zpz1r_ryc_80000gn/T/tmpa6irx5s8/cov7.json
 ======================= 165 passed, 19 warnings in 2.50s =======================
 sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

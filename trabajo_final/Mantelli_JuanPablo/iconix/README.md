@@ -29,7 +29,7 @@
 ## Estructura de la documentación
 
 ```
-deploy/iconix/
+iconix/
 ├── README.md                          ← este archivo
 ├── docs/
 │   ├── 00_core_tp.md                  ← lista oficial CORE (5 CU)

@@ -71,7 +71,7 @@ Solo **GPS OK + identidad confirmada + Chain OK** crea la **Fichada**.
 | D-ROB-FIC-001 | D-SEC-FIC-001 |
 | CU-FIC-001 + D-DOM-FIC-001 | D-SEC-FIC-001 |
 | D-SEC-FIC-001 | [D-CLA-FIC-001](./d_cla_fic_001_registrar_check_in.md) ✅ |
-| D-SEC-FIC-001 | TEST-FIC-001 ⏳ |
+| D-SEC-FIC-001 | TEST-FIC-001 ✅ |
 
 ---
 

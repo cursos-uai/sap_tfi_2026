@@ -69,6 +69,6 @@ Estático del diseño del check-in: mismas clases que el SEC/ROB.
 - [x] Estereotipos boundary / control / entity
 - [x] Firmas = `operación(parámetros) : retorno`: los parámetros se copian de los mensajes del D-SEC (en la SEC van los valores reales; en la CLA, el nombre formal, p. ej. `tieneRol(employee)` → `tieneRol(rol)`)
 - [ ] Revisión Milestone 3
-- [ ] TEST-FIC-001
+- [x] TEST-FIC-001
 
 **Cadena:** `CU-FIC-001 → DOM → UI → ROB → SEC → CLA → PAT → TEST`
