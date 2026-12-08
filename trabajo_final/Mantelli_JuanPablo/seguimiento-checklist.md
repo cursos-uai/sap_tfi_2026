@@ -16,9 +16,9 @@ El Atlas ICONIX (https://sicheck.sicorpsrl.com.ar/atlas/) y la carpeta [`iconix/
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ✅ Cumple | Funcionales identificados, numerados y sin decisiones de implementación | Tabla | 10.4.2, págs. 74–78: REQ-FUN-001 a REQ-FUN-086, agrupados en RF-AUT, RF-ORG, RF-FIC, RF-SUP, RF-NOV, RF-MSG y RF-MCP; cada uno expresa una capacidad observable ("el sistema debe…", "el supervisor debe poder…"). |
+| ✅ Cumple | Funcionales identificados, numerados y sin decisiones de implementación | Tabla | 10.4.2, págs. 74–79: REQ-FUN-001 a REQ-FUN-086, agrupados en RF-AUT, RF-ORG, RF-FIC, RF-SUP, RF-NOV, RF-MSG y RF-MCP; cada uno expresa una capacidad observable ("el sistema debe…", "el supervisor debe poder…"). |
 | ✅ Cumple | No funcionales clasificados | Tabla | 10.4.2, págs. 79–81: REQ-NFUN por categoría: Seguridad (001–007), Usabilidad y accesibilidad móvil (010–012), Rendimiento y disponibilidad (020–022), Persistencia y auditoría (030–033), Integración y despliegue (040–041) y Mantenibilidad (050–051). |
-| ✅ Cumple | Alcance, actores y glosario acordados | Sección | Actores: 10.4.2, pág. 74. Alcance dentro y fuera, con motivo: 10.4.3, pág. 81. Glosario del dominio: 10.4.4, pág. 82; los mismos términos se usan en los CU, los diagramas y el Atlas (terminología unificada en la versión 1.0, 10.3, págs. 72–73). |
+| ✅ Cumple | Alcance, actores y glosario acordados | Sección | Actores: 10.4.2, pág. 74. Alcance dentro y fuera, con motivo: 10.4.3, pág. 82. Glosario del dominio: 10.4.4, pág. 82; los mismos términos se usan en los CU, los diagramas y el Atlas (terminología unificada en la versión 1.0, 10.3, págs. 72–73). |
 | ✅ Cumple | Cada requisito se vincula con casos de uso | Tabla | Trazabilidad REQ → CU CORE → UI → diseño → TEST: 10.4.2, pág. 81. Matriz completa REQ ↔ CU de todos los requerimientos: [`iconix/docs/01_requerimientos/05_matriz_trazabilidad_req_cu.md`](iconix/docs/01_requerimientos/05_matriz_trazabilidad_req_cu.md). |
 | ✅ Cumple | Al menos un criterio de aceptación por requisito | Tabla | Columna «Criterio de aceptación» en todas las tablas de 10.4.2, págs. 74–81 (funcionales y no funcionales), con un resultado comprobable (código de respuesta, estado o dato esperado). |
 
@@ -47,11 +47,11 @@ El Atlas ICONIX (https://sicheck.sicorpsrl.com.ar/atlas/) y la carpeta [`iconix/
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ✅ Cumple | Pantallas y estados relevantes representados | Figura o diagrama | 10.5.1, págs. 85–99, Ilustraciones 39 a 58: login, aviso y enrolamiento facial, fichada, verificación, jornada en curso, error de geocerca (Ilustración 45), tablero, horas, anomalías, corrección, pre-liquidación, kiosco y MCP. |
-| ✅ Cumple | Cada pantalla se vincula con casos y actores | Tabla | 10.5.1, págs. 85–87: tabla «Pantallas (Boundaries) identificadas» con ID UI-*, rol y CU relacionados. |
+| ✅ Cumple | Pantallas y estados relevantes representados | Figura o diagrama | 10.5.1, págs. 86–99 (tabla de boundaries en 86–87; Ilustraciones 39 a 58 en págs. 88–99): login, aviso y enrolamiento facial, fichada, verificación, jornada en curso, error de geocerca (Ilustración 45), tablero, horas, anomalías, corrección, pre-liquidación, kiosco y MCP. |
+| ✅ Cumple | Cada pantalla se vincula con casos y actores | Tabla | 10.5.1, págs. 86–87: tabla «Pantallas (Boundaries) identificadas» con ID UI-*, rol y CU relacionados. |
 | ✅ Cumple | Controles y datos coinciden con las especificaciones | Sección | Cada CU CORE (10.5.3.1 a 10.5.3.5) lista sus boundaries con los mismos IDs del prototipo (por ejemplo, UI-FIC-FICHADA, UI-FIC-FACE y UI-FIC-ERROR-RADIO en CU-FIC-001), y los pasos citan los botones de la pantalla (Check-in, Check-out, Corregir, Analizar con IA). |
 | ✅ Cumple | Prototipo revisado con usuarios | Tabla | 10.4.2, pág. 81: minuta M1 de revisión del prototipo navegable con un recorrido guiado por perfil (dueño, supervisor, empleado), con observaciones y decisiones (radio de geocerca, IA que lee documentos, guía de inicio). |
-| ✅ Cumple | Se usa como especificación, no como producto final | Párrafo | 10.5.1, pág. 85: los requerimientos de comportamiento se capturan con narrativa + secuencia de pantallas (GUI storyboard de ICONIX), y las fronteras UI-* del storyboard son las mismas que usan la robustez y la secuencia de los CU CORE (criterio en 10.5.3, pág. 101). |
+| ✅ Cumple | Se usa como especificación, no como producto final | Párrafo | 10.5.1, págs. 86–87: los requerimientos de comportamiento se capturan con narrativa + secuencia de pantallas (GUI storyboard de ICONIX), y las fronteras UI-* del storyboard son las mismas que usan la robustez y la secuencia de los CU CORE (criterio en 10.5.3, pág. 101). |
 
 ## Arquitectura
 
@@ -60,7 +60,7 @@ El Atlas ICONIX (https://sicheck.sicorpsrl.com.ar/atlas/) y la carpeta [`iconix/
 | ✅ Cumple | Vistas funcional, de datos y del sistema separadas | Sección | Funcional: casos de uso y mapa de navegación (10.5.1 y 10.5.2, Ilustraciones 59 y 60). Datos: modelo de dominio global (10.5.5, Ilustración 88) y capa de datos (10.5.4, pág. 155). Sistema: estructura y flujo cliente–servidor (10.5.4, Ilustraciones 86 y 87) y despliegue (10.5.6, Ilustración 89). |
 | ✅ Cumple | Componentes, capas, responsabilidades e interfaces visibles | Tabla | 10.5.4, págs. 153–158: estilo Cliente–Servidor de Tres Capas (Cristiá), asignación de cada módulo a su capa con justificación (pág. 155) y protocolos por conector; Ilustraciones 86 y 87. |
 | ✅ Cumple | Despliegue, nodos y tecnologías documentados | Figura o diagrama | 10.5.6, págs. 161–163, Ilustración 89 (D-ARQ-002): navegadores, VPS con Nginx y contenedor Docker de la API, PostgreSQL y almacenamiento en Neon, AWS Rekognition y S3, OpenAI y Google Maps (opcionales). |
-| ✅ Cumple | Decisiones justificadas por requerimientos | Tabla | 10.4.7, págs. 83–84: tabla Componente / Decisión / Alternativa considerada / Motivo, con referencia a los REQ-NFUN que la justifican (por ejemplo, PWA por REQ-NFUN-011). |
+| ✅ Cumple | Decisiones justificadas por requerimientos | Tabla | 10.4.7, pág. 84: tabla Componente / Decisión / Alternativa considerada / Motivo, con referencia a los REQ-NFUN que la justifican (por ejemplo, PWA por REQ-NFUN-011). |
 | ✅ Cumple | Calidad y testing considerados | Sección | Estrategia de seguridad, red, despliegue y continuidad: 10.4.8, págs. 84–85. Requerimientos de calidad: 10.4.2, págs. 79–81. Pruebas y cobertura: 10.5.7, págs. 163–181. |
 
 ## Diagramas de robustez
@@ -70,7 +70,7 @@ El Atlas ICONIX (https://sicheck.sicorpsrl.com.ar/atlas/) y la carpeta [`iconix/
 | ✅ Cumple | Un diagrama por caso de uso diseñado | Figura o diagrama | Ilustraciones 62 (pág. 106), 67 (pág. 115), 72 (pág. 124), 77 (pág. 133) y 82 (pág. 147), una por CU CORE. |
 | ✅ Cumple | Actor, Boundary, Control y Entity diferenciados | Figura o diagrama | Mismas ilustraciones: boundaries = pantallas UI-*, controles = verbos del CU, entidades = conceptos del dominio (criterio en 10.5.3, pág. 101). |
 | ✅ Cumple | Reglas de comunicación respetadas | Figura o diagrama | Ilustraciones 62, 67, 72, 77 y 82: roles diferenciados (boundary / control / entity) según el criterio de 10.5.3; el actor se conecta con boundaries y las entidades solo con controles. Los includes (AUTH, GPS, FACE) aparecen como controles que colaboran entre sí. |
-| ✅ Cumple | Una frontera clara por pantalla o interfaz | Figura o diagrama | Cada boundary de la robustez lleva el ID de la pantalla del prototipo (10.5.1, págs. 85–87) y del CU (por ejemplo, UI-SUP-TABLERO en la Ilustración 72). |
+| ✅ Cumple | Una frontera clara por pantalla o interfaz | Figura o diagrama | Cada boundary de la robustez lleva el ID de la pantalla del prototipo (10.5.1, págs. 86–87) y del CU (por ejemplo, UI-SUP-TABLERO en la Ilustración 72). |
 | ✅ Cumple | Entidades consistentes con el dominio | Figura o diagrama | Las entidades de cada robustez son las de su vista de dominio (Ilustraciones 61, 66, 71, 76 y 81) y del modelo global (Ilustración 88). |
 | ✅ Cumple | Controles cubren cursos básicos y alternativos | Figura o diagrama | Los caminos alternativos y de excepción se dibujan en rojo y cada conexión lleva el ID del FA/EX (criterio en 10.5.3, pág. 101; Ilustraciones 62, 67, 72, 77 y 82). Sin métodos ni algoritmos. |
 | ✅ Cumple | Hito PDR aprobado | Tabla | 10.4.2, pág. 81, tabla «Revisión de hitos PDR y CDR»: el martes 17/11/2026 el profesor Alejandro Sartorio revisó la robustez de los cinco CU CORE junto con su texto, el dominio y la arquitectura. Las observaciones y su resolución se incorporaron en la versión 1.0 (10.3, págs. 72–73). |
@@ -125,7 +125,7 @@ El Atlas ICONIX (https://sicheck.sicorpsrl.com.ar/atlas/) y la carpeta [`iconix/
 
 - **Fork creado:** Sí
 - **Carpeta de entrega:** `trabajo_final/Mantelli_JuanPablo/`
-- **Pull request:** versión 3 (este pull request); versión 2: [#26](https://github.com/cursos-uai/sap_tfi_2026/pull/26); versión 1: [#25](https://github.com/cursos-uai/sap_tfi_2026/pull/25)
+- **Pull request:** versión 4 (este pull request); versión 3: [#27](https://github.com/cursos-uai/sap_tfi_2026/pull/27); versión 2: [#26](https://github.com/cursos-uai/sap_tfi_2026/pull/26); versión 1: [#25](https://github.com/cursos-uai/sap_tfi_2026/pull/25)
 - **Política de actualización:** abrir un nuevo pull request por cada actualización de la entrega.
 
 ---

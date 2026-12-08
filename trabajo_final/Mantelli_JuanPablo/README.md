@@ -26,7 +26,7 @@ No se incluye el código de producción ni credenciales. El material de cátedra
 
 ## Descripción de la versión
 
-Versión 3 de la entrega (este pull request). Documento completo del TFI/seminario de SiCheck (198 páginas), con revisión PDR/CDR integrada en el capítulo 10:
+Versión 4 de la entrega (este pull request). Checklist actualizado para alinear citas de páginas al PDF de 198 páginas; el documento PDF no cambia respecto de la versión 3:
 
 - Capítulos 1–9: plan de negocios (oportunidad, mercado, marketing, operaciones, finanzas).
 - Capítulo 10: solución tecnológica con metodología ICONIX (requerimientos, 5 CU core, robustez, secuencia, clases, patrones, arquitectura, V&V).
