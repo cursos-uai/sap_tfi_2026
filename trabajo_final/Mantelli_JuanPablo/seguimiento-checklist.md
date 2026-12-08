@@ -2,7 +2,7 @@
 
 - **Alumno/a o equipo:** Mantelli, Juan Pablo
 - **Comisión:** 5-A — Turno Noche
-- **Documento borrador:** [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf) (versión 1.0, 199 páginas; la solución tecnológica es el capítulo 10, págs. 70 a 189)
+- **Documento borrador:** [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf) (versión 1.0, 198 páginas; la solución tecnológica es el capítulo 10, págs. 70 a 189)
 - **Fecha de generación:** 8/12/2026
 - **Avance referenciado:** 59/59 criterios
 
@@ -125,7 +125,7 @@ El Atlas ICONIX (https://sicheck.sicorpsrl.com.ar/atlas/) y la carpeta [`iconix/
 
 - **Fork creado:** Sí
 - **Carpeta de entrega:** `trabajo_final/Mantelli_JuanPablo/`
-- **Pull request:** versión 2 (este pull request); versión 1: [#25](https://github.com/cursos-uai/sap_tfi_2026/pull/25)
+- **Pull request:** versión 3 (este pull request); versión 2: [#26](https://github.com/cursos-uai/sap_tfi_2026/pull/26); versión 1: [#25](https://github.com/cursos-uai/sap_tfi_2026/pull/25)
 - **Política de actualización:** abrir un nuevo pull request por cada actualización de la entrega.
 
 ---
