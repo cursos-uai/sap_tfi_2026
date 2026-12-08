@@ -2,7 +2,7 @@
 
 - **Alumno/a o equipo:** Mantelli, Juan Pablo
 - **Comisión:** 5-A — Turno Noche
-- **Documento borrador:** [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf) (versión 1.0, 198 páginas; la solución tecnológica es el capítulo 10, págs. 70 a 189)
+- **Documento borrador:** [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf) (versión 1.0, 199 páginas; la solución tecnológica es el capítulo 10, págs. 70 a 189)
 - **Fecha de generación:** 8/12/2026
 - **Avance referenciado:** 59/59 criterios
 
