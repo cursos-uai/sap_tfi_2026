@@ -8,14 +8,22 @@
 
 ## Documento
 
-- [Franco_Pignatelli_E3_02.02.pdf](Franco_Pignatelli_E3_02.02.pdf): documento final, versión 02.02 (378 páginas).
-- [Franco_Pignatelli_E3_02.02.docx](Franco_Pignatelli_E3_02.02.docx): el mismo documento en formato editable.
+- [Franco_Pignatelli_E3_02.03.pdf](Franco_Pignatelli_E3_02.03.pdf): documento final, versión 02.03 (380 páginas).
+- [Franco_Pignatelli_E3_02.03.docx](Franco_Pignatelli_E3_02.03.docx): el mismo documento en formato editable.
 - [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
 - [diagramas/](diagramas/): fuentes PlantUML de los diagramas del documento (casos de uso, dominio, robustez, actividad, entidad relación, secuencia, clases, patrones, arquitectura, bocetos y mapa de navegación) y el grafo de flujo de control de la prueba de caja blanca (`caja-blanca-cfg.dot`). Todos usan el estilo común `estilo.iuml`.
 
 ## Descripción de la versión
 
-Primera entrega por pull request. Corresponde a la versión 02.02 del documento. La 02.00 reorganizó la solución tecnológica (capítulo 10) según la guía vigente y el método ICONIX:
+Segunda entrega por pull request. Corresponde a la versión 02.03 del documento, que revisa el plan de negocios:
+
+- Resumen Ejecutivo reescrito con los doce ítems que pide la guía (concepto, visión, enfoque estratégico, mercado, ventajas competitivas, recursos clave, fundamentos operacionales, modelo de ingresos, punto de equilibrio, rentabilidad, propuesta asociativa y requerimientos) y con sus cifras.
+- Plan financiero rehecho sobre un único modelo: precios anclados al costo de una hora de vuelo de instrucción, gratuidades del video del Anexo II, cliente ancla con pago anticipado, monotributo vigente y sin endeudamiento. Incluye gráficos de caja acumulada, punto de equilibrio y escenarios; los cuatro escenarios (base, optimista y dos pesimistas) dan VAN positivo.
+- Cinco fuerzas competitivas, síntesis del macroentorno (PESTEL), ranking de competidores y embudo de mercado (2.1.6, 2.1.7, 2.2.1 y 4.3).
+- Factibilidades revisadas (9.1 a 9.4): datos de salud del certificado médico, régimen tributario vigente, encuadre del producto como apoyo a la decisión y coherencia con las piezas audiovisuales.
+- Citas de los modelos utilizados, con su bibliografía en el Anexo III, y estado del producto actualizado (en producción desde el 10/11/2026).
+
+La versión 1 correspondía a la 02.02. La 02.00 reorganizó la solución tecnológica (capítulo 10) según la guía vigente y el método ICONIX:
 
 - Requerimientos en cinco tipos, con criterio de aceptación y matriz de trazabilidad REQ → CU → TEST.
 - Cuatro casos de uso core con IA, especificados en 17 sub-casos: evaluación pre-vuelo (CU-001), planificación de navegación (CU-002), monitoreo del cumplimiento operativo como lazo MAPE-K (CU-003) y registro de certificaciones por lectura automática de documentos (CU-004).

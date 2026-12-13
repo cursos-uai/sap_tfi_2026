@@ -1,6 +1,6 @@
-# Seguimiento del checklist — Aeromentor (documento 02.02)
+# Seguimiento del checklist — Aeromentor (documento 02.03)
 
-Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.io/sap_tfi_2026/checklist.html) sobre el documento [Franco_Pignatelli_E3_02.02.pdf](Franco_Pignatelli_E3_02.02.pdf). Cada ítem cita la sección y la figura donde se cumple. Un ítem se tilda solo si el documento lo muestra; lo que no se cumple, o se cumple en parte, queda sin tildar y con su motivo.
+Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.io/sap_tfi_2026/checklist.html) sobre el documento [Franco_Pignatelli_E3_02.03.pdf](Franco_Pignatelli_E3_02.03.pdf). Cada ítem cita la sección y la figura donde se cumple. Un ítem se tilda solo si el documento lo muestra; lo que no se cumple, o se cumple en parte, queda sin tildar y con su motivo.
 
 **Resumen:** los 59 ítems cumplidos. Los hitos de revisión (ui-3, cu-5, rob-6 y class-6) se registran en la tabla «Revisiones» de la «Ficha de Seguimiento y Revisión».
 
