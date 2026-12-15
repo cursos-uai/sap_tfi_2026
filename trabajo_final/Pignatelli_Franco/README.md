@@ -8,14 +8,21 @@
 
 ## Documento
 
-- [Franco_Pignatelli_E3_02.03.pdf](Franco_Pignatelli_E3_02.03.pdf): documento final, versión 02.03 (380 páginas).
-- [Franco_Pignatelli_E3_02.03.docx](Franco_Pignatelli_E3_02.03.docx): el mismo documento en formato editable.
+- [Franco_Pignatelli_E3_02.04.pdf](Franco_Pignatelli_E3_02.04.pdf): documento final, versión 02.04 (388 páginas).
+- [Franco_Pignatelli_E3_02.04.docx](Franco_Pignatelli_E3_02.04.docx): el mismo documento en formato editable.
 - [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
 - [diagramas/](diagramas/): fuentes PlantUML de los diagramas del documento (casos de uso, dominio, robustez, actividad, entidad relación, secuencia, clases, patrones, arquitectura, bocetos y mapa de navegación) y el grafo de flujo de control de la prueba de caja blanca (`caja-blanca-cfg.dot`). Todos usan el estilo común `estilo.iuml`.
 
 ## Descripción de la versión
 
-Segunda entrega por pull request. Corresponde a la versión 02.03 del documento, que revisa el plan de negocios:
+Tercera entrega por pull request. Corresponde a la versión 02.04 del documento, que profundiza el análisis del plan de negocios:
+
+- Nueve modelos de análisis adaptados de Saporosi (2013) como diagramas propios, cada uno con la ubicación de Aeromentor: cultura del negocio y del producto (1.9), matriz de Yip (1.12), sistema global de riqueza (2.1), modelo competitivo de red (2.1.6), filtros de mercado (4.3), mapa vincular (6.3), niveles del producto (6.4.3), matriz de estrategias de precio (6.5.2) y escenario de alianzas (6.7.5).
+- Alcance de la competencia precisado: se reconocen los sistemas de gestión existentes y se define el diferencial como la combinación de gestión, inteligencia artificial y criterios de las RAAC (2.1.6, 2.2.1 y 9.2).
+- Contexto económico (2.1.6 y 2.1.7), alcance de la federación y convenios académicos (6.7.5) corregidos.
+- Gráficos de negocio numerados del 1 al 13 y bibliografía actualizada. Las cifras del plan financiero y el capítulo 10 no cambian.
+
+La versión 2 correspondía a la 02.03, que revisó el plan de negocios:
 
 - Resumen Ejecutivo reescrito con los doce ítems que pide la guía (concepto, visión, enfoque estratégico, mercado, ventajas competitivas, recursos clave, fundamentos operacionales, modelo de ingresos, punto de equilibrio, rentabilidad, propuesta asociativa y requerimientos) y con sus cifras.
 - Plan financiero rehecho sobre un único modelo: precios anclados al costo de una hora de vuelo de instrucción, gratuidades del video del Anexo II, cliente ancla con pago anticipado, monotributo vigente y sin endeudamiento. Incluye gráficos de caja acumulada, punto de equilibrio y escenarios; los cuatro escenarios (base, optimista y dos pesimistas) dan VAN positivo.
