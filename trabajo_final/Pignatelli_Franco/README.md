@@ -8,19 +8,36 @@
 
 ## Documento
 
-- [Franco_Pignatelli_E3_02.04.pdf](Franco_Pignatelli_E3_02.04.pdf): documento final, versión 02.04 (388 páginas).
-- [Franco_Pignatelli_E3_02.04.docx](Franco_Pignatelli_E3_02.04.docx): el mismo documento en formato editable.
+- [Franco_Pignatelli_E3_02.06.pdf](Franco_Pignatelli_E3_02.06.pdf): documento final, versión 02.06 (396 páginas).
+- [Franco_Pignatelli_E3_02.06.docx](Franco_Pignatelli_E3_02.06.docx): el mismo documento en formato editable.
 - [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
-- [diagramas/](diagramas/): fuentes PlantUML de los diagramas del documento (casos de uso, dominio, robustez, actividad, entidad relación, secuencia, clases, patrones, arquitectura, bocetos y mapa de navegación) y el grafo de flujo de control de la prueba de caja blanca (`caja-blanca-cfg.dot`). Todos usan el estilo común `estilo.iuml`.
+- [diagramas/](diagramas/): fuentes PlantUML de los diagramas del documento (casos de uso, dominio, robustez, actividad, entidad relación, secuencia, clases, patrones, bocetos y mapa de navegación), las figuras de arquitectura en SVG y el grafo de flujo de control de la prueba de caja blanca (`caja-blanca-cfg.dot`). Todos usan el estilo común `estilo.iuml`.
 
 ## Descripción de la versión
 
-Tercera entrega por pull request. Corresponde a la versión 02.04 del documento, que profundiza el análisis del plan de negocios:
+Cuarta entrega por pull request. Corresponde a la versión 02.06 del documento. Respecto de la versión 3, cambian el plan de negocios y la arquitectura.
+
+Plan de negocios (02.06):
+
+- Resumen Ejecutivo en una carilla, en prosa y sin subtítulos, con los doce ítems de la guía.
+- Cómo se llega a la meta de clientes de cada año (6.2), con zonas, equipo, presupuesto y el detalle del tercer año, y sus hitos (5.4).
+- Estrategias que surgen del FODA (3.2), con el cuadro en una sola página (3.1).
+- Altas del escenario optimista explicadas respecto del mercado factible (8.10), y alcance de la competencia, escuelas privadas y organización de la venta precisados.
+- Citas de los modelos en 3.1, 3.2, 4.1, 4.4, 6.6.1, 6.7.3 y 6.7.6. Las cifras del plan no cambian.
+
+Arquitectura de la solución (02.05), sección 10.5.6 rehecha según el catálogo de estilos arquitectónicos de Cristiá (2025):
+
+- Arquitectura general (Fig. 94) como estructura física: el cliente, el servidor y sus capas lógicas, con los cuatro casos de uso core y el lazo MAPE-K integrado como componente del servidor.
+- Un diagrama por estilo, con la notación del catálogo y su cuadro de referencias: invocación implícita (Fig. 95) y control de procesos, que es el lazo MAPE-K (Fig. 96). La vista del sistema (Fig. 97) usa los mismos nombres.
+- Correspondencia de cada figura con el código, criterio de qué muestra la figura general y qué queda en otra vista, invariantes del estilo con sus deformaciones, distribución elegida y alternativas descartadas.
+- Referencias a la arquitectura y al entorno unificadas en 5.1.1, 5.2.1, 6.4.1, 9.1, 10.4.3, 10.4.5 y 10.5.7, y Cristiá (2025) en la bibliografía. No cambia la numeración de las figuras ni las cifras del plan.
+
+La versión 3 correspondía a la 02.04, que profundizó el análisis del plan de negocios:
 
 - Nueve modelos de análisis adaptados de Saporosi (2013) como diagramas propios, cada uno con la ubicación de Aeromentor: cultura del negocio y del producto (1.9), matriz de Yip (1.12), sistema global de riqueza (2.1), modelo competitivo de red (2.1.6), filtros de mercado (4.3), mapa vincular (6.3), niveles del producto (6.4.3), matriz de estrategias de precio (6.5.2) y escenario de alianzas (6.7.5).
 - Alcance de la competencia precisado: se reconocen los sistemas de gestión existentes y se define el diferencial como la combinación de gestión, inteligencia artificial y criterios de las RAAC (2.1.6, 2.2.1 y 9.2).
 - Contexto económico (2.1.6 y 2.1.7), alcance de la federación y convenios académicos (6.7.5) corregidos.
-- Gráficos de negocio numerados del 1 al 13 y bibliografía actualizada. Las cifras del plan financiero y el capítulo 10 no cambian.
+- Gráficos de negocio numerados del 1 al 13 y bibliografía actualizada. Las cifras del plan financiero no cambiaron.
 
 La versión 2 correspondía a la 02.03, que revisó el plan de negocios:
 

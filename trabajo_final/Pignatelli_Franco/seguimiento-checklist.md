@@ -1,6 +1,6 @@
-# Seguimiento del checklist — Aeromentor (documento 02.04)
+# Seguimiento del checklist — Aeromentor (documento 02.06)
 
-Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.io/sap_tfi_2026/checklist.html) sobre el documento [Franco_Pignatelli_E3_02.04.pdf](Franco_Pignatelli_E3_02.04.pdf). Cada ítem cita la sección y la figura donde se cumple. Un ítem se tilda solo si el documento lo muestra; lo que no se cumple, o se cumple en parte, queda sin tildar y con su motivo.
+Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.io/sap_tfi_2026/checklist.html) sobre el documento [Franco_Pignatelli_E3_02.06.pdf](Franco_Pignatelli_E3_02.06.pdf). Cada ítem cita la sección y la figura donde se cumple. Un ítem se tilda solo si el documento lo muestra; lo que no se cumple, o se cumple en parte, queda sin tildar y con su motivo.
 
 **Resumen:** los 59 ítems cumplidos. Los hitos de revisión (ui-3, cu-5, rob-6 y class-6) se registran en la tabla «Revisiones» de la «Ficha de Seguimiento y Revisión».
 
@@ -39,10 +39,10 @@ Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.i
 
 ## Arquitectura
 
-- [x] **arch-0. Vistas funcional, de datos y del sistema separadas.** 10.5.6: vista funcional (Figs. 94 y 95), vista de datos (Fig. 96) y vista del sistema (Fig. 97), cada una con su texto.
-- [x] **arch-1. Componentes, capas, responsabilidades e interfaces visibles.** 10.5.6, «Estilo arquitectónico»: estilo Cliente–Servidor de tres capas con el subestilo de invocación implícita, y desvíos del estilo puro declarados. Conectores con protocolo y mensaje (Fig. 94), tabla de eventos con quién los anuncia y quién los escucha, y tabla «Qué provee cada componente» con la capa y la justificación de los 28 componentes.
-- [x] **arch-2. Despliegue, nodos y tecnologías documentados.** Vista del sistema (Fig. 97): servidor, contenedores, base de datos PostgreSQL, Redis, proceso de jobs e integraciones externas (Gemini, aviationweather.gov, Open-Meteo, OpenAIP). Entorno y producción en 10.4.5.
-- [x] **arch-3. Decisiones justificadas por requerimientos.** 10.5.6, «Pros y contras»: cada ventaja y cada costo aceptado se liga a su requerimiento (RNF-01, RNF-03, RNF-05, RNF-06, RF-01, RF-07, RE-05 y RE-06).
+- [x] **arch-0. Vistas funcional, de datos y del sistema separadas.** 10.5.6: vistas funcionales (Fig. 94, arquitectura general; Fig. 95, invocación implícita; Fig. 96, control de procesos), vista de datos (apartado propio, con dónde reside cada dato, y DER de las Figs. 108 a 110 en 10.5.8) y vista del sistema (Fig. 97), cada una con su texto y su cuadro de referencias.
+- [x] **arch-1. Componentes, capas, responsabilidades e interfaces visibles.** 10.5.6, «Estilo arquitectónico»: Cliente–Servidor de Tres Capas según Cristiá (2025), con el cliente, el servidor y sus capas en la Fig. 94, y otros dos estilos dentro del servidor: invocación implícita (Fig. 95) y control de procesos, que es el lazo MAPE-K (Fig. 96). Invariantes del estilo con sus deformaciones, correspondencia de cada figura con el código, conectores con protocolo y mensaje, tabla de eventos y tabla «Qué provee cada componente».
+- [x] **arch-2. Despliegue, nodos y tecnologías documentados.** Vista del sistema (Fig. 97): cliente, servidor, contenedores, base de datos PostgreSQL, Redis, proceso de jobs, copia diaria, mecanismo de despliegue y servicios externos. Entorno y producción en 10.4.5.
+- [x] **arch-3. Decisiones justificadas por requerimientos.** 10.5.6, «Pros y contras»: cada ventaja y cada costo aceptado se liga a su requerimiento (RNF-01, RNF-02, RNF-03, RNF-05, RNF-06, RNF-08, RF-07, RF-08, RE-05 y RE-06). También se justifican la distribución elegida y los estilos y alternativas descartados.
 - [x] **arch-4. Calidad y testing considerados.** 10.5.6, «Pros y contras»: cambio (presentación independiente de la lógica de negocio), seguridad (autorización centralizada y aislamiento entre aeroclubes) y rendimiento (llamadas sincrónicas al modelo de IA y su tiempo de espera). Comprobabilidad: casos de prueba y caja blanca en 10.5.10; prácticas de calidad y auditoría de seguridad en 11.1.
 
 ## Diagramas de robustez
