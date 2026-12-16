@@ -1,8 +1,8 @@
-# Seguimiento del checklist — AeroMentor (documento 02.07)
+# Seguimiento del checklist — AeroMentor
 
-Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.io/sap_tfi_2026/checklist.html) sobre el documento [Franco_Pignatelli_E3_02.07.pdf](Franco_Pignatelli_E3_02.07.pdf). Cada ítem cita la sección y la figura donde se cumple. Un ítem se tilda solo si el documento lo muestra; lo que no se cumple, o se cumple en parte, queda sin tildar y con su motivo.
+Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.io/sap_tfi_2026/checklist.html) sobre el documento [ISIROS-TN-TFI-FrancoPignatelli.pdf](ISIROS-TN-TFI-FrancoPignatelli.pdf). Cada ítem cita la sección y la figura donde se cumple. Un ítem se tilda solo si el documento lo muestra; lo que no se cumple, o se cumple en parte, queda sin tildar y con su motivo.
 
-**Resumen:** los 59 ítems cumplidos. Los hitos de revisión (ui-3, cu-5, rob-6 y class-6) se registran en la tabla «Revisiones» de la «Ficha de Seguimiento y Revisión».
+**Resumen:** los 59 ítems cumplidos. Los hitos de revisión (ui-3, cu-5, rob-6 y class-6) se registran en el Anexo IV.
 
 ## Requerimientos
 
@@ -19,7 +19,7 @@ Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.i
 - [x] **cu-2. Una especificación por caso relevante.** 10.5.3.1: 17 fichas de sub-casos (CU-001: 4, CU-002: 4, CU-003: 5, CU-004: 4) con objetivo, identificador, descripción, precondiciones y poscondiciones, actores primarios y secundarios, eventos disparadores, extensiones, escenario principal, caminos alternativos y prototipo.
 - [x] **cu-3. Curso básico escrito en voz activa.** Escenario principal de éxito de cada ficha (10.5.3.1), en pasos numerados donde el actor o el Sistema realiza la acción.
 - [x] **cu-4. Alternativos, excepciones y reglas documentados.** Sección «Caminos alternativos» de cada ficha (10.5.3.1): cada desvío se numera por el paso de origen (por ejemplo, 7.a) y tiene condición, respuesta del Sistema y cierre.
-- [x] **cu-5. Hito RRR revisado con interesados.** «Ficha de Seguimiento y Revisión», tabla «Revisiones»: el 26/11/2026, Antonio Panarisi, Jefe de Instructores del Círculo de Aviación, revisó los casos de uso, los requerimientos y el prototipo de la versión 02.01 y consideró que cubren las necesidades del aeroclub para un producto mínimo viable. Aprobada sin observaciones. El dominio se revisó en el hito PDR (rob-6).
+- [x] **cu-5. Hito RRR revisado con interesados.** Anexo IV, hito RRR (citado en 6.4.4): el 26/11/2026, Antonio Panarisi, Jefe de Instructores del Círculo de Aviación, revisó el prototipo, los casos de uso y los requerimientos. Aprobado sin observaciones.
 
 ## Modelo de dominio
 
@@ -34,7 +34,7 @@ Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.i
 - [x] **ui-0. Pantallas y estados relevantes representados.** 13 bocetos y 40 capturas en el «Prototipo de la interfaz Gráfica» de cada caso de uso (10.5.3.1): CU-001, bocetos en las Figs. 17 a 19 y capturas en las 20 a 26; CU-002, Figs. 31 a 33 y 34 a 43; CU-003, Figs. 49 a 52 y 53 a 61; CU-004, Figs. 67 a 69 y 70 a 76. Estados de error, confirmación y aviso: Figs. 18, 19, 25, 37, 42, 52, 54, 56, 68, 73, 74 y 75. Pantallas generales en 10.5 (Figs. 2 a 8).
 - [x] **ui-1. Cada pantalla se vincula con casos y actores.** Cada boceto lleva su leyenda con caso de uso, actor, pantalla y estados, y cada ficha cita su boceto y sus capturas por número de figura. El mapa de navegación (10.5.1.1, Fig. 9) muestra las rutas del sistema con las pantallas de los casos de uso resaltadas.
 - [x] **ui-2. Controles y datos coinciden con las especificaciones.** Los bocetos usan los nombres de pantalla y los controles de las fichas (por ejemplo, el botón «Correr monitoreo ahora», Figs. 49 y 53, y el aviso «Monitoreo terminado», Fig. 54, citados en CU-003.001); las capturas son del sistema desplegado.
-- [x] **ui-3. Prototipo revisado con usuarios.** «Ficha de Seguimiento y Revisión», tabla «Revisiones»: el 26/11/2026, Antonio Panarisi, Jefe de Instructores del Círculo de Aviación, revisó el prototipo (bocetos y sistema) de la versión 02.01. Aprobado sin observaciones.
+- [x] **ui-3. Prototipo revisado con usuarios.** Anexo IV, hito RRR (citado en 6.4.4): el 26/11/2026, Antonio Panarisi, Jefe de Instructores del Círculo de Aviación, revisó el prototipo. Aprobado sin observaciones.
 - [x] **ui-4. Se usa como especificación, no como producto final.** Los bocetos (Figs. 17 a 19, 31 a 33, 49 a 52 y 67 a 69) son simbólicos, sin el estilo del producto, y van en cada ficha antes que las capturas. Los nombres de las pantallas de los bocetos son las fronteras de la robustez y de la secuencia.
 
 ## Arquitectura
@@ -53,7 +53,7 @@ Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.i
 - [x] **rob-3. Una frontera clara por pantalla o interfaz.** Cada frontera es una pantalla con el mismo nombre que en el boceto, la captura y la ficha (por ejemplo, «Evaluación pre-vuelo», «Elegí una ruta», «Monitoreo», «Confirmá los datos»).
 - [x] **rob-4. Entidades consistentes con el dominio.** Toda entidad de las Figs. 27, 44, 62 y 77 está en el modelo de dominio (Figs. 11 a 15).
 - [x] **rob-5. Controles cubren cursos básicos y alternativos.** Los controles recorren el escenario principal y los caminos alternativos de cada ficha, sin asignar métodos ni algoritmos (eso queda para la secuencia y las clases).
-- [x] **rob-6. Hito PDR aprobado.** «Ficha de Seguimiento y Revisión», tabla «Revisiones»: el 26/11/2026, Pedro Bustos, Ingeniero en Sistemas, revisó la consistencia entre el texto de los casos de uso, la robustez, el dominio, el modelo de datos y la arquitectura de la versión 02.01. Aprobado sin observaciones.
+- [x] **rob-6. Hito PDR aprobado.** Anexo IV, hito PDR: el 26/11/2026, Pedro Bustos, Ingeniero en Sistemas, revisó la consistencia entre el texto de los casos de uso, la robustez, el dominio, el modelo de datos y la arquitectura. Aprobado sin observaciones.
 
 ## Diagramas de secuencia
 
@@ -72,7 +72,7 @@ Recorrido de los 59 ítems del [checklist del curso](https://cursos-uai.github.i
 - [x] **class-3. Alta cohesión y bajo acoplamiento revisados.** 10.5.7, «Ocultamiento de información»: cada módulo protege un secreto coherente, con su interfaz, su función y sus relaciones (17 módulos). Controladores delgados y servicios con una sola responsabilidad (10.5.6).
 - [x] **class-4. Interfaces aíslan decisiones que pueden cambiar.** La misma tabla de 10.5.7 lista la decisión que puede cambiar en cada módulo y la interfaz que la aísla (por ejemplo, el proveedor del modelo de IA, el servicio meteorológico o las reglas del monitoreo).
 - [x] **class-5. Consistencia con dominio, secuencias y código.** Los conceptos del dominio (Figs. 11 a 15) se corresponden con las clases; las operaciones de las secuencias están en las clases; las tablas del modelo de datos (10.5.8, Figs. 108 a 110) son las del esquema real.
-- [x] **class-6. Hito CDR aprobado.** «Ficha de Seguimiento y Revisión», tabla «Revisiones»: el 26/11/2026, Pedro Bustos, Ingeniero en Sistemas, revisó el diseño de clases, secuencias y patrones de la versión 02.01 y lo consideró completo e implementado. Aprobado sin observaciones.
+- [x] **class-6. Hito CDR aprobado.** Anexo IV, hito CDR: el 26/11/2026, Pedro Bustos, Ingeniero en Sistemas, revisó el diseño de clases, secuencias y patrones. Aprobado sin observaciones.
 
 ## Patrones de diseño
 

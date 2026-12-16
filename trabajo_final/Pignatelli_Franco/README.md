@@ -8,19 +8,25 @@
 
 ## Documento
 
-- [Franco_Pignatelli_E3_02.07.pdf](Franco_Pignatelli_E3_02.07.pdf): documento final, versión 02.07 (396 páginas).
-- [Franco_Pignatelli_E3_02.07.docx](Franco_Pignatelli_E3_02.07.docx): el mismo documento en formato editable.
+- [ISIROS-TN-TFI-FrancoPignatelli.pdf](ISIROS-TN-TFI-FrancoPignatelli.pdf): documento final (389 páginas).
+- [ISIROS-TN-TFI-FrancoPignatelli.docx](ISIROS-TN-TFI-FrancoPignatelli.docx): el mismo documento en formato editable.
 - [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
 - [diagramas/](diagramas/): fuentes PlantUML de los diagramas del documento (casos de uso, dominio, robustez, actividad, entidad relación, secuencia, clases, patrones, bocetos y mapa de navegación), las figuras de arquitectura en SVG y el grafo de flujo de control de la prueba de caja blanca (`caja-blanca-cfg.dot`). Todos usan el estilo común `estilo.iuml`.
 
 ## Descripción de la versión
 
-Quinta entrega por pull request. Corresponde a la versión 02.07 del documento, con las observaciones de la última revisión:
+Sexta entrega por pull request: versión final del documento, con las últimas correcciones de la revisión:
+
+- Sin la ficha de seguimiento ni la descripción del documento.
+- Anexo IV nuevo, con las revisiones del prototipo, los requerimientos y el diseño, citado en 6.4.4.
+- Archivo con el nombre que pide la cátedra.
+
+El contenido, las cifras, las figuras y la numeración de las secciones no cambian.
+
+La versión 5 correspondía a la 02.07:
 
 - Nombre del producto unificado como AeroMentor en todo el documento: carátula, textos, tablas, epígrafes y Gráficos 1, 2, 3, 7, 9 y 10.
-- Apellido revisado en la carátula, los encabezados y la ficha de seguimiento.
-
-El contenido, las cifras y la numeración no cambian.
+- Apellido revisado en la carátula y los encabezados.
 
 La versión 4 correspondía a la 02.06. Respecto de la versión 3, cambiaron el plan de negocios y la arquitectura.
 
@@ -61,6 +67,6 @@ La versión 1 correspondía a la 02.02. La 02.00 reorganizó la solución tecnol
 - Modelo de dominio, prototipo (bocetos y capturas), robustez, actividad, secuencia, clases con ocultamiento de información, patrones de diseño (Composite, Observer, Strategy y MAPE-K por analogía), arquitectura en componentes y conectores, y modelo de datos con su diccionario.
 - Casos de prueba de caja negra, prueba de caja blanca con cobertura medida, pruebas de los requerimientos no funcionales y de entorno, y auditoría de seguridad del backend.
 
-La 02.01 clasifica por categoría los requerimientos no funcionales y suma los de desempeño y de portabilidad, agrega las pruebas de los requerimientos no funcionales y de entorno con las que la matriz de trazabilidad queda completa, y documenta las alternativas, los beneficios y los costos de cada patrón de diseño. La 02.02 registra en la tabla «Revisiones» de la ficha de seguimiento la revisión de interesados de la 02.01: el Jefe de Instructores del Círculo de Aviación revisó el prototipo, los casos de uso y los requerimientos, y un ingeniero en sistemas revisó el diseño; los dos la aprobaron sin observaciones.
+La 02.01 clasifica por categoría los requerimientos no funcionales y suma los de desempeño y de portabilidad, agrega las pruebas de los requerimientos no funcionales y de entorno con las que la matriz de trazabilidad queda completa, y documenta las alternativas, los beneficios y los costos de cada patrón de diseño. La 02.02 registra la revisión de interesados de la 02.01, hoy en el Anexo IV: el Jefe de Instructores del Círculo de Aviación revisó el prototipo, los casos de uso y los requerimientos, y un ingeniero en sistemas revisó el diseño; los dos la aprobaron sin observaciones.
 
 El sistema está desplegado en https://aeromentor.com.ar.
