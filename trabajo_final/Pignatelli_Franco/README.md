@@ -1,4 +1,4 @@
-# Aeromentor — Trabajo Final de Ingeniería
+# AeroMentor — Trabajo Final de Ingeniería
 
 - **Alumno:** Franco Pignatelli
 - **Legajo:** B00064378-T1
@@ -8,14 +8,21 @@
 
 ## Documento
 
-- [Franco_Pignatelli_E3_02.06.pdf](Franco_Pignatelli_E3_02.06.pdf): documento final, versión 02.06 (396 páginas).
-- [Franco_Pignatelli_E3_02.06.docx](Franco_Pignatelli_E3_02.06.docx): el mismo documento en formato editable.
+- [Franco_Pignatelli_E3_02.07.pdf](Franco_Pignatelli_E3_02.07.pdf): documento final, versión 02.07 (396 páginas).
+- [Franco_Pignatelli_E3_02.07.docx](Franco_Pignatelli_E3_02.07.docx): el mismo documento en formato editable.
 - [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
 - [diagramas/](diagramas/): fuentes PlantUML de los diagramas del documento (casos de uso, dominio, robustez, actividad, entidad relación, secuencia, clases, patrones, bocetos y mapa de navegación), las figuras de arquitectura en SVG y el grafo de flujo de control de la prueba de caja blanca (`caja-blanca-cfg.dot`). Todos usan el estilo común `estilo.iuml`.
 
 ## Descripción de la versión
 
-Cuarta entrega por pull request. Corresponde a la versión 02.06 del documento. Respecto de la versión 3, cambian el plan de negocios y la arquitectura.
+Quinta entrega por pull request. Corresponde a la versión 02.07 del documento, con las observaciones de la última revisión:
+
+- Nombre del producto unificado como AeroMentor en todo el documento: carátula, textos, tablas, epígrafes y Gráficos 1, 2, 3, 7, 9 y 10.
+- Apellido revisado en la carátula, los encabezados y la ficha de seguimiento.
+
+El contenido, las cifras y la numeración no cambian.
+
+La versión 4 correspondía a la 02.06. Respecto de la versión 3, cambiaron el plan de negocios y la arquitectura.
 
 Plan de negocios (02.06):
 
@@ -34,7 +41,7 @@ Arquitectura de la solución (02.05), sección 10.5.6 rehecha según el catálog
 
 La versión 3 correspondía a la 02.04, que profundizó el análisis del plan de negocios:
 
-- Nueve modelos de análisis adaptados de Saporosi (2013) como diagramas propios, cada uno con la ubicación de Aeromentor: cultura del negocio y del producto (1.9), matriz de Yip (1.12), sistema global de riqueza (2.1), modelo competitivo de red (2.1.6), filtros de mercado (4.3), mapa vincular (6.3), niveles del producto (6.4.3), matriz de estrategias de precio (6.5.2) y escenario de alianzas (6.7.5).
+- Nueve modelos de análisis adaptados de Saporosi (2013) como diagramas propios, cada uno con la ubicación de AeroMentor: cultura del negocio y del producto (1.9), matriz de Yip (1.12), sistema global de riqueza (2.1), modelo competitivo de red (2.1.6), filtros de mercado (4.3), mapa vincular (6.3), niveles del producto (6.4.3), matriz de estrategias de precio (6.5.2) y escenario de alianzas (6.7.5).
 - Alcance de la competencia precisado: se reconocen los sistemas de gestión existentes y se define el diferencial como la combinación de gestión, inteligencia artificial y criterios de las RAAC (2.1.6, 2.2.1 y 9.2).
 - Contexto económico (2.1.6 y 2.1.7), alcance de la federación y convenios académicos (6.7.5) corregidos.
 - Gráficos de negocio numerados del 1 al 13 y bibliografía actualizada. Las cifras del plan financiero no cambiaron.
