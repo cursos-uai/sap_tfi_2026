@@ -1,7 +1,7 @@
 @startuml d_cla_fic_001_registrar_check_in
 ' D-CLA-FIC-001 — CU-FIC-001 Registrar check-in
 ' ICONIX CDR — Diagrama de clases (deriva de D-SEC-FIC-001)
-' Sin atributos · solo nombre + operaciones (= mensajes SEC) + relaciones
+' Atributos privados (-) en entidades · operaciones públicas (+) = mensajes SEC
 ' Render: plantuml -tsvg -tpng d_cla_fic_001_registrar_check_in.puml
 
 title D-CLA-FIC-001 — Registrar check-in (CU-FIC-001)\nDiagrama de clases de diseño — SiCheck
@@ -20,11 +20,12 @@ legend right
   <<boundary>> pantallas prototipo
   <<control>> verbos del CU
   <<entity>> DOM FIC-001
-  Sin atributos
-  Operaciones = mensajes D-SEC-FIC-001
+  Attrs privados (-) = dato / decisión oculta (Parnas)
+  Ops públicas (+) = interfaz (mensajes D-SEC-FIC-001)
+  Sin getters/setters
   Módulo = archivo del código (backend/app · frontend/src)
   <<entity>>: también la clase del código
-  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+  Firma: operación(parámetros) : retorno
 endlegend
 
 package "Boundaries" <<Rectangle>> {
@@ -72,22 +73,51 @@ package "Controls" <<Rectangle>> {
 
 package "Entities" <<Rectangle>> {
   class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    - id : Integer
+    - nombre : String
+    - email : String
+    - rol : UserRole
+    - faceS3Key : String
+    --
     + tieneRol(rol) : boolean
     + obtenerActual() : Usuario
     + compararOEnrolarFoto() : boolean
   }
   class "Legajo\n<size:9><color:#555555>módulo: models.py · clase: CompanyEmployee</color></size>" as Legajo <<entity>> {
+    - id : Integer
+    - codigoEmpleado : String
+    - activo : Boolean
+    --
     + obtenerActivo() : Legajo
   }
   class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    - id : Integer
+    - esSupervisor : Boolean
+    - activo : Boolean
+    --
     + obtenerActivas() : AsignacionSede[*]
     + buscarActiva(sede) : AsignacionSede
   }
   class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    - id : Integer
+    - nombre : String
+    - latitud : Decimal
+    - longitud : Decimal
+    - radioMetros : Integer
+    - activa : Boolean
+    --
     + cargar() : Sede
     + leerGeocerca() : geocerca
   }
   class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    - id : Integer
+    - tipo : String
+    - momento : DateTime
+    - latitud : Decimal
+    - longitud : Decimal
+    - distanciaMetros : Decimal
+    - origen : String
+    --
     + ultimaFichada() : Fichada
     + crear(tipo) : Fichada
   }
@@ -127,11 +157,19 @@ note right of C_CHECKIN
   Las validaciones las ejecuta la cadena de
   validacion (Chain, ver D-PAT-FIC-002);
   este control solo la arma y la invoca.
+  Oculta: orden de handlers, HTTP, SQL.
 end note
 
 note bottom of Fichada
   Solo se crea si
-  facial OK + GPS OK
+  facial OK + GPS OK.
+  Attrs (-) ocultan tabla
+  time_punches / IDs.
+end note
+
+note top of C_GPS
+  Parnas: oculta Haversine
+  y umbrales; expone validar(...)
 end note
 
 @enduml

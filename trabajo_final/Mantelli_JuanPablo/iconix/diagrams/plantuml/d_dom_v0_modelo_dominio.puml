@@ -1,11 +1,11 @@
 @startuml d_dom_v0_modelo_dominio
-' SiCheck — Modelo de dominio conceptual v0 (ICONIX M1)
+' SiCheck — Modelo de dominio conceptual (ICONIX M1)
 ' Mismo estilo que los dominios por CU CORE: solo nombres + flechas en un solo sentido.
 ' Sin atributos · sin operaciones · sin cardinalidad · sin rombos.
 ' El significado de cada concepto está en el Glosario (modelo_dominio_v0.md).
 ' Render: plantuml -tsvg -tpng d_dom_v0_modelo_dominio.puml
 
-title Modelo de dominio v0 — SiCheck\n(solo conceptos del mundo real)
+title Modelo de dominio — SiCheck\n(solo conceptos del mundo real)
 
 hide members
 hide circle

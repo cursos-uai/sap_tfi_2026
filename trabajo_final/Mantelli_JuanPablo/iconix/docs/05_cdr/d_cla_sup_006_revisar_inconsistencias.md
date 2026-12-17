@@ -3,7 +3,7 @@
 > **CU:** [CU-SUP-006](../03_casos_uso/cu_sup_006_revisar_inconsistencias_corregir_fichadas.md) · **Deriva de:** [D-SEC-SUP-006](./d_sec_sup_006_revisar_inconsistencias.md)  
 > **Diagrama:** [`d_cla_sup_006_revisar_inconsistencias.puml`](../../diagrams/plantuml/d_cla_sup_006_revisar_inconsistencias.puml)
 
-**Sin atributos.** Mismos objetos que ROB/SEC: `UI-SUP-INCONSISTENCIAS` · `UI-SUP-HORAS` · `UI-LOGIN` · ValidarSesion · DetectarInconsistencias · CalcularSemaforoHistorial · EnriquecerAnomaliaIA · AplicarCorreccionFichada · DOM (CorreccionFichada · Novedad · …).  
+**Attrs privados (-) + ops públicas (+).** Parnas: [nota](./07_nota_parnas_ocultamiento.md). Mismos objetos que ROB/SEC: `UI-SUP-INCONSISTENCIAS` · `UI-SUP-HORAS` · `UI-LOGIN` · ValidarSesion · DetectarInconsistencias · CalcularSemaforoHistorial · EnriquecerAnomaliaIA · AplicarCorreccionFichada · DOM (CorreccionFichada · Novedad · …).  
 Command concretas → [D-PAT-SUP-006](./d_pat_sup_006_comando_correccion_fichada.md).
 
 **Firmas:** cada operación se escribe `operación(parámetros) : retorno`. Los parámetros se copian de los mensajes del D-SEC (en la SEC van los valores reales; en la CLA, el nombre formal, p. ej. `tieneRol(employee)` → `tieneRol(rol)`). El retorno sale de las flechas de retorno de la SEC; `void` si la operación no devuelve nada.
@@ -30,3 +30,10 @@ Command concretas → [D-PAT-SUP-006](./d_pat_sup_006_comando_correccion_fichada
 | **CorreccionFichada** | entity | `models.py` | `PunchCorrection` |
 | **Novedad** | entity | `models.py` | `DayNotice` |
 
+## Ocultamiento (Parnas)
+
+| Clase | Secreto / decisión oculta | Interfaz visible |
+|-------|---------------------------|------------------|
+| EnriquecerAnomaliaIA | proveedor IA / prompt | `+ enriquecer(...)` |
+| AplicarCorreccionFichada | mutación + auditoría | `+ execute(accion)` |
+| CorreccionFichada | tabla punch_corrections | attrs `- accion/- motivo/...` |

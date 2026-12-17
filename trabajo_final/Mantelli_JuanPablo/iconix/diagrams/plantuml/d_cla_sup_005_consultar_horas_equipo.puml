@@ -1,6 +1,6 @@
 @startuml d_cla_sup_005_consultar_horas_equipo
 ' D-CLA-SUP-005 — CU-SUP-005 Consultar horas del equipo
-' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Atributos privados (-) en entidades · operaciones públicas (+) = mensajes SEC
 ' Render: plantuml -tsvg -tpng d_cla_sup_005_consultar_horas_equipo.puml
 
 title D-CLA-SUP-005 — Consultar horas del equipo (CU-SUP-005)\nDiagrama de clases de diseño — SiCheck
@@ -17,11 +17,13 @@ legend right
   <<boundary>> prototipo
   <<control>> verbos CU
   <<entity>> DOM SUP-005
-  Sin atributos
+  Attrs privados (-) = dato / decisión oculta (Parnas)
+  Ops públicas (+) = interfaz (mensajes SEC)
+  Sin getters/setters
   Adapter export → D-PAT-SUP-005
   Módulo = archivo del código (backend/app · frontend/src)
   <<entity>>: también la clase del código
-  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+  Firma: operación(parámetros) : retorno
 endlegend
 
 package "Boundaries" <<Rectangle>> {
@@ -69,35 +71,82 @@ package "Controls" <<Rectangle>> {
 
 package "Entities" <<Rectangle>> {
   class "Empresa\n<size:9><color:#555555>módulo: models.py · clase: Company</color></size>" as Empresa <<entity>> {
+    - id : Integer
+    - nombre : String
+    - redondeoMinutos : Integer
+    --
     + obtenerContexto() : contexto
   }
   class "Contrato\n<size:9><color:#555555>módulo: models.py · clase: Contract</color></size>" as Contrato <<entity>> {
+    - id : Integer
+    - nombre : String
+    - activo : Boolean
+    - extrasTrasTurnoPct : Integer
+    - extrasDomingoPct : Integer
+    - extrasFeriadoPct : Integer
+    - refrigerioMinutos : Integer
+    --
     + politicaLiquidacion() : politica
   }
   class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    - id : Integer
+    - nombre : String
+    - rol : UserRole
+    --
     + tieneRol(rol) : boolean
   }
   class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    - id : Integer
+    - nombre : String
+    --
     + obtener(sede) : Sede
   }
   class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    - id : Integer
+    - activo : Boolean
+    --
     + empleadosEnAlcance() : empleados
   }
   class "Turno\n<size:9><color:#555555>módulo: models.py · clase: Shift</color></size>" as Turno <<entity>> {
+    - id : Integer
+    - horaInicio : Time
+    - horaFin : Time
+    --
     + turnosPorDia() : Turno[*]
   }
   class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    - id : Integer
+    - tipo : String
+    - momento : DateTime
+    --
     + delPeriodo() : Fichada[*]
   }
   class "Jornada\n<size:9><color:#555555>módulo: schemas.py · clase: PunchSessionOut, derivada de TimePunch</color></size>" as Jornada <<entity>> {
+    - checkIn : DateTime
+    - checkOut : DateTime
+    - abierta : Boolean
+    --
     + armar() : Jornada[*]
   }
   class "PreLiquidacion\n<size:9><color:#555555>módulo: models.py · clase: PreLiquidation</color></size>" as PreLiquidacion <<entity>> {
+    - id : Integer
+    - desde : Date
+    - hasta : Date
+    - estado : String
+    - politicaJson : String
+    - totalesJson : String
+    --
     + crearDraft() : PreLiquidacion
     + estado() : estado
     + cambiarEstado(estado) : void
   }
   class "PreLiquidacionLinea\n<size:9><color:#555555>módulo: models.py · clase: PreLiquidationLine</color></size>" as PreLiquidacionLinea <<entity>> {
+    - id : Integer
+    - minutosTrabajados : Integer
+    - minutosNormales : Integer
+    - minutosExtra50 : Integer
+    - minutosExtra100 : Integer
+    --
     + persistir() : void
     + lineas() : PreLiquidacionLinea[*]
   }
@@ -134,13 +183,16 @@ Jornada "1" o-- "1..2" Fichada : compuesta por
 
 note right of C_LIQ
   Política parametrizable (OvertimePolicy)
-  N / 50% / 100%: no es Strategy
+  N / 50% / 100%: no es Strategy.
+  Parnas: oculta redondeo y topes.
 end note
 
 note right of C_EXP
   <<Adapter>> export
   PayrollExportTarget · CSV · ARCA stub
   (D-PAT-SUP-005)
+  Parnas: oculta formato
+  de salida / proveedor.
 end note
 
 note bottom of B_H

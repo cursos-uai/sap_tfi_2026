@@ -6,7 +6,7 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam actorStyle awesome
 
-title D-CU-GEN-001 — Casos de uso SiCheck\n(Paquetes · overview M1)\nDetalle CORE 5+5 → D-CU-CORE-001
+title D-CU-GEN-001 — Casos de uso SiCheck
 
 actor "Empleado" as EMP
 actor "Supervisor" as SUP
@@ -141,45 +141,11 @@ CU_KIO_PUNCH ..> CU_FACE : <<include>>
 CU_LOGIN ..> CU_FACE : <<extend>>
 
 CU_ANOM ..> CU_HOURS : <<extend>>
-note right of CU_ANOM
-  CORE · <<extend>> desde Horas (Editar)
-  y desde Tablero (menú). Un solo sentido;
-  "volver" = UI, no extend inverso.
-  Grafo 5+5: D-CU-CORE-001
-end note
-
-note right of CU_FACE
-  REQ-FUN-070 verify en check-in
-  (móvil/kiosco). REQ-FUN-071
-  enrol en primer login (extend AUTH-002).
-  Kiosco no enrola.
-end note
-
-note bottom of CU_KIO_PUNCH
-  REQ-FUN-072/073 — producto
-  (fuera de CORE CDR).
-  Misma jornada que FIC-001/002.
-end note
-
-note bottom of CU_MCP_Q
-  REQ-FUN-080…083 — producto
-  (fuera de CORE CDR).
-  Solo lectura; reutiliza
-  SUP-001 / SUP-005.
-end note
-
 CU_FORCE_OUT ..> CU_BOARD : <<extend>>
-note right of CU_FORCE_OUT
-  REQ-FUN-045 — sin GPS/facial;
-  motivo + auditoría obligatorios.
-  (menú del tablero · CORE SUP-001)
-end note
 
-note bottom of PKG_SUP
-  Include/extend completos de los 5 CORE
-  (Validar… / menú): ver diagrama
-  D-CU-CORE-001
-  d_cu_core_include_extend.puml
-end note
+legend bottom
+  Include/extend detallados de los 5 CORE → D-CU-CORE-001.
+  Kiosco y MCP: producto fuera del CDR CORE.
+endlegend
 
 @enduml

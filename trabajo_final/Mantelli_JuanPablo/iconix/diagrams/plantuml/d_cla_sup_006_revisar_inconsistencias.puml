@@ -1,6 +1,6 @@
 @startuml d_cla_sup_006_revisar_inconsistencias
 ' D-CLA-SUP-006 — CU-SUP-006 Revisar inconsistencias y corregir fichadas
-' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Atributos privados (-) en entidades · operaciones públicas (+) = mensajes SEC
 ' Render: plantuml -tsvg -tpng d_cla_sup_006_revisar_inconsistencias.puml
 
 title D-CLA-SUP-006 — Revisar inconsistencias y corregir fichadas\nDiagrama de clases de diseño — SiCheck
@@ -17,11 +17,13 @@ legend right
   <<boundary>> prototipo
   <<control>> verbos CU
   <<entity>> DOM SUP-006
-  Sin atributos
+  Attrs privados (-) = dato / decisión oculta (Parnas)
+  Ops públicas (+) = interfaz (mensajes SEC)
+  Sin getters/setters
   Command → D-PAT-SUP-006
   Módulo = archivo del código (backend/app · frontend/src)
   <<entity>>: también la clase del código
-  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+  Firma: operación(parámetros) : retorno
 endlegend
 
 package "Boundaries" <<Rectangle>> {
@@ -63,26 +65,60 @@ package "Controls" <<Rectangle>> {
 
 package "Entities" <<Rectangle>> {
   class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    - id : Integer
+    - nombre : String
+    - rol : UserRole
+    --
     + tieneRol(rol) : boolean
   }
   class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    - id : Integer
+    - nombre : String
+    --
     + obtener() : Sede
   }
   class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    - id : Integer
+    - activo : Boolean
+    --
     + empleadosEnAlcance() : empleados
   }
   class "Contrato\n<size:9><color:#555555>módulo: models.py · clase: Contract</color></size>" as Contrato <<entity>> {
+    - id : Integer
+    - nombre : String
+    - activo : Boolean
+    --
     + reglas() : reglas
   }
   class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    - id : Integer
+    - tipo : String
+    - momento : DateTime
+    --
     + delPeriodo() : Fichada[*]
     + mutar() : void
   }
   class "CorreccionFichada\n<size:9><color:#555555>módulo: models.py · clase: PunchCorrection</color></size>" as CorreccionFichada <<entity>> {
+    - id : Integer
+    - accion : String
+    - motivo : String
+    - tipoAnomalia : String
+    - fechaTrabajo : Date
+    - severidad : Integer
+    - momentoAnterior : DateTime
+    - momentoNuevo : DateTime
+    --
     + persistir() : void
     + historial() : CorreccionFichada[*]
   }
   class "Novedad\n<size:9><color:#555555>módulo: models.py · clase: DayNotice</color></size>" as Novedad <<entity>> {
+    - id : Integer
+    - fecha : Date
+    - motivo : String
+    - archivoKey : String
+    - nombreArchivo : String
+    - estado : String
+    --
     + delDia() : Novedad[*]
     + leerArchivo() : archivo
   }
@@ -117,6 +153,13 @@ note right of C_CMD
   set_checkout |
   adjust_punch
   (D-PAT-SUP-006)
+  Parnas: oculta mutación
+  de filas y auditoría.
+end note
+
+note top of C_AI
+  Parnas: oculta proveedor
+  IA / prompt / umbrales.
 end note
 
 @enduml

@@ -3,7 +3,7 @@
 > **CU:** [CU-SUP-005](../03_casos_uso/cu_sup_005_consultar_horas_equipo.md) · **Deriva de:** [D-SEC-SUP-005](./d_sec_sup_005_consultar_horas_equipo.md)  
 > **Diagrama:** [`d_cla_sup_005_consultar_horas_equipo.puml`](../../diagrams/plantuml/d_cla_sup_005_consultar_horas_equipo.puml)
 
-**Sin atributos.** Mismos objetos que ROB/SEC: `UI-SUP-HORAS` · `UI-LOGIN` · ValidarSesion · ConsultarHorasEquipo · CalcularHorasLiquidacion · CerrarPreLiquidacion · MarcarPreLiquidacionRevisada · ExportarPreLiquidacion · DOM SUP-005 (Empresa · Jornada · PreLiquidacion · PreLiquidacionLinea).  
+**Attrs privados (-) + ops públicas (+).** Parnas: [nota](./07_nota_parnas_ocultamiento.md). Mismos objetos que ROB/SEC: `UI-SUP-HORAS` · `UI-LOGIN` · ValidarSesion · ConsultarHorasEquipo · CalcularHorasLiquidacion · CerrarPreLiquidacion · MarcarPreLiquidacionRevisada · ExportarPreLiquidacion · DOM SUP-005 (Empresa · Jornada · PreLiquidacion · PreLiquidacionLinea).  
 <<extend>> Editar → SUP-006 · Adapter export → [D-PAT-SUP-005](./d_pat_sup_005_adapter_export.md).
 
 **Firmas:** cada operación se escribe `operación(parámetros) : retorno`. Los parámetros se copian de los mensajes del D-SEC (en la SEC van los valores reales; en la CLA, el nombre formal, p. ej. `tieneRol(employee)` → `tieneRol(rol)`). El retorno sale de las flechas de retorno de la SEC; `void` si la operación no devuelve nada.
@@ -33,3 +33,10 @@
 | **PreLiquidacion** | entity | `models.py` | `PreLiquidation` |
 | **PreLiquidacionLinea** | entity | `models.py` | `PreLiquidationLine` |
 
+## Ocultamiento (Parnas)
+
+| Clase | Secreto / decisión oculta | Interfaz visible |
+|-------|---------------------------|------------------|
+| CalcularHorasLiquidacion | redondeo / topes / % | `+ clasificar(...)` |
+| ExportarPreLiquidacion | formato CSV/ARCA | `+ exportar(formato)` |
+| PreLiquidacion | snapshot JSON / estados | attrs `- estado/- totalesJson` + ops de ciclo |

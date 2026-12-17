@@ -1,6 +1,6 @@
 @startuml d_cla_fic_002_registrar_check_out
 ' D-CLA-FIC-002 — CU-FIC-002 Registrar check-out
-' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Atributos privados (-) en entidades · operaciones públicas (+) = mensajes SEC
 ' Render: plantuml -tsvg -tpng d_cla_fic_002_registrar_check_out.puml
 
 title D-CLA-FIC-002 — Registrar check-out (CU-FIC-002)\nDiagrama de clases de diseño — SiCheck
@@ -17,11 +17,13 @@ legend right
   <<boundary>> prototipo
   <<control>> verbos CU
   <<entity>> DOM FIC-002
-  Sin atributos
+  Attrs privados (-) = dato / decisión oculta (Parnas)
+  Ops públicas (+) = interfaz (mensajes SEC)
+  Sin getters/setters
   Chain detalle → D-PAT-FIC-002
   Módulo = archivo del código (backend/app · frontend/src)
   <<entity>>: también la clase del código
-  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+  Firma: operación(parámetros) : retorno
 endlegend
 
 package "Boundaries" <<Rectangle>> {
@@ -55,20 +57,44 @@ package "Controls" <<Rectangle>> {
 
 package "Entities" <<Rectangle>> {
   class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    - id : Integer
+    - nombre : String
+    - rol : UserRole
+    --
     + tieneRol(rol) : boolean
   }
   class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    - id : Integer
+    - activo : Boolean
+    --
     + buscarActiva(sede) : AsignacionSede
   }
   class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    - id : Integer
+    - nombre : String
+    - latitud : Decimal
+    - longitud : Decimal
+    - radioMetros : Integer
+    --
     + cargar() : Sede
     + leerGeocerca() : geocerca
   }
   class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    - id : Integer
+    - tipo : String
+    - momento : DateTime
+    - latitud : Decimal
+    - longitud : Decimal
+    - distanciaMetros : Decimal
+    --
     + ultimaFichada() : Fichada
     + crear(tipo) : Fichada
   }
   class "Jornada\n<size:9><color:#555555>módulo: schemas.py · clase: PunchSessionOut, derivada de TimePunch</color></size>" as Jornada <<entity>> {
+    - checkIn : DateTime
+    - checkOut : DateTime
+    - abierta : Boolean
+    --
     + estaAbierta() : boolean
     + cerrar() : void
   }
@@ -98,7 +124,13 @@ note right of C_OUT
   Las validaciones las ejecuta la cadena de
   validacion (Chain, ver D-PAT-FIC-002);
   este control solo la arma y la invoca.
+  Oculta: orden de handlers, HTTP, SQL.
   Sin facial
+end note
+
+note top of C_GPS
+  Parnas: oculta Haversine
+  y umbrales; expone validar(...)
 end note
 
 @enduml

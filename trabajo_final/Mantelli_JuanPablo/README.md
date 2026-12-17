@@ -7,7 +7,7 @@
 
 ## Documento
 
-- [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf): plan completo (capítulos 1–10), negocios y solución tecnológica. Versión enviada el 1/12/2026 (198 páginas).
+- [ISI-TFI-TN-Mantelli_Juan_Pablo.pdf](ISI-TFI-TN-Mantelli_Juan_Pablo.pdf): plan completo (capítulos 1–10), negocios y solución tecnológica. Versión 1.0 entregada el 17/12/2026 (197 páginas).
 - [seguimiento-checklist.md](seguimiento-checklist.md): recorrido de los 59 ítems del checklist del curso, con la sección y la figura del documento donde se cumple cada uno.
 
 ## Pack técnico ICONIX
@@ -26,8 +26,10 @@ No se incluye el código de producción ni credenciales. El material de cátedra
 
 ## Descripción de la versión
 
-Versión 4 de la entrega (este pull request). Checklist actualizado para alinear citas de páginas al PDF de 198 páginas; el documento PDF no cambia respecto de la versión 3:
+Versión 5 de la entrega (este pull request). PDF 197 páginas y checklist realineado:
 
-- Capítulos 1–9: plan de negocios (oportunidad, mercado, marketing, operaciones, finanzas).
-- Capítulo 10: solución tecnológica con metodología ICONIX (requerimientos, 5 CU core, robustez, secuencia, clases, patrones, arquitectura, V&V).
+- Diagramas PlantUML regenerados sin corte (CORE en 2 partes; SEC-SUP-005 en 4 partes; leyendas completas).
+- D-CLA con atributos privados y operaciones; nota Parnas.
+- Título del modelo de dominio sin «v0»; notas internas quitadas del diagrama general de CU.
+- Capítulos 1–9: plan de negocios. Capítulo 10: solución tecnológica ICONIX (5 CU CORE).
 - Prototipo GUI y evidencia de pruebas referenciados desde el Atlas.

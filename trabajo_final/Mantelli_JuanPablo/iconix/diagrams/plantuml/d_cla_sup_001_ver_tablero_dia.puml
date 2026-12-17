@@ -1,6 +1,6 @@
 @startuml d_cla_sup_001_ver_tablero_dia
 ' D-CLA-SUP-001 — CU-SUP-001 Ver tablero del día
-' Sin atributos · operaciones = mensajes SEC · mismos objetos que ROB/SEC
+' Atributos privados (-) en entidades · operaciones públicas (+) = mensajes SEC
 ' Render: plantuml -tsvg -tpng d_cla_sup_001_ver_tablero_dia.puml
 
 title D-CLA-SUP-001 — Ver tablero del día (CU-SUP-001)\nDiagrama de clases de diseño — SiCheck
@@ -17,11 +17,13 @@ legend right
   <<boundary>> prototipo
   <<control>> verbos CU
   <<entity>> DOM SUP-001
-  Sin atributos
+  Attrs privados (-) = dato / decisión oculta (Parnas)
+  Ops públicas (+) = interfaz (mensajes SEC)
+  Sin getters/setters
   Strategy detalle → D-PAT-SUP-001
   Módulo = archivo del código (backend/app · frontend/src)
   <<entity>>: también la clase del código
-  Firma: operación(parámetros) : retorno (parámetros = argumentos de D-SEC)
+  Firma: operación(parámetros) : retorno
 endlegend
 
 package "Boundaries" <<Rectangle>> {
@@ -54,31 +56,67 @@ package "Controls" <<Rectangle>> {
 
 package "Entities" <<Rectangle>> {
   class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    - id : Integer
+    - nombre : String
+    - rol : UserRole
+    --
     + tieneRol(rol) : boolean
   }
   class "SupervisorAsignacion\n<size:9><color:#555555>módulo: models.py · clase: SupervisorAssignment</color></size>" as SupervisorAsignacion <<entity>> {
+    - id : Integer
+    - activa : Boolean
+    --
     + obtenerAsignaciones() : SupervisorAsignacion[*]
     + empleadosSupervisados() : empleados
   }
   class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    - id : Integer
+    - activo : Boolean
+    --
     + obtenerActivas() : AsignacionSede[*]
   }
   class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    - id : Integer
+    - nombre : String
+    - activa : Boolean
+    --
     + cargar() : Sede
   }
   class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    - id : Integer
+    - tipo : String
+    - momento : DateTime
+    --
     + delDia() : Fichada[*]
   }
   class "AsignacionTurno\n<size:9><color:#555555>módulo: models.py · clase: EmployeeShift</color></size>" as AsignacionTurno <<entity>> {
+    - id : Integer
+    - vigenteDesde : Date
+    - vigenteHasta : Date
+    --
     + vigente() : AsignacionTurno
   }
   class "Turno\n<size:9><color:#555555>módulo: models.py · clase: Shift</color></size>" as Turno <<entity>> {
+    - id : Integer
+    - nombre : String
+    - diaSemana : Integer
+    - horaInicio : Time
+    - horaFin : Time
+    - graciaMinutos : Integer
+    --
     + resolver() : Turno
   }
   class "Jornada\n<size:9><color:#555555>módulo: schemas.py · clase: PunchSessionOut, derivada de TimePunch</color></size>" as Jornada <<entity>> {
+    - checkIn : DateTime
+    - checkOut : DateTime
+    - abierta : Boolean
+    --
     + armar() : Jornada[*]
   }
   class "EstadoAsistencia\n<size:9><color:#555555>módulo: services/attendance_status.py · clase: sin clase propia, valor de EstrategiaEstado</color></size>" as EstadoAsistencia <<entity>> {
+    - codigo : String
+    - etiqueta : String
+    --
     + producir(estado) : EstadoAsistencia
   }
 }
@@ -111,6 +149,8 @@ note right of C_STATE
   <<Strategy>>
   Estandar | Nocturno
   (D-PAT-SUP-001)
+  Parnas: oculta la regla
+  de cruce de medianoche.
 end note
 
 @enduml

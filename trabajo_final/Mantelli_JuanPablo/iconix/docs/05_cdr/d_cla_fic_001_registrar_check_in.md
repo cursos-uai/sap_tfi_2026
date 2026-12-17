@@ -9,7 +9,8 @@
 ## Objetivo
 
 Estático del diseño del check-in: mismas clases que el SEC/ROB.  
-**Sin atributos** · solo **nombre + operaciones** (= mensajes de la secuencia) + relaciones.
+**Atributos privados (-)** en entidades · **operaciones públicas (+)** (= mensajes de la secuencia) · relaciones.  
+Parnas: attrs y algoritmos quedan encapsulados; la interfaz son las ops del SEC (ver [nota Parnas](./07_nota_parnas_ocultamiento.md)).
 
 ---
 
@@ -61,10 +62,22 @@ Estático del diseño del check-in: mismas clases que el SEC/ROB.
 | **Sede** | entity | `models.py` | `Factory` |
 | **Fichada** | entity | `models.py` | `TimePunch` |
 
+## Ocultamiento (Parnas) — FIC-001
+
+| Clase | Secreto / decisión oculta | Interfaz visible |
+|-------|---------------------------|------------------|
+| ValidarUbicacionGPS | Haversine, umbrales | `+ validar(GPS, sede)` |
+| VerificarIdentidadFacial | Rekognition, storage | `+ verificarOEnrolar()` |
+| ValidarSesion | JWT / bcrypt | `+ validarSesion()` |
+| RegistrarCheckIn | Chain, HTTP, SQL | `+ registrar(...)` |
+| Sede | tabla `sites` | attrs `- latitud/- longitud/- radioMetros` + `+ leerGeocerca()` |
+| Fichada | tabla `time_punches` | attrs `- tipo/- momento/...` + `+ crear` / `+ ultimaFichada` |
+
 ## Checklist
 
 - [x] Mismos objetos que ROB / SEC (incl. CHECKIN + Legajo)
-- [x] **Sin atributos**
+- [x] **Atributos privados (-)** en entidades + ops públicas (+)
+- [x] Ocultamiento Parnas (attrs / proveedores / SQL no son interfaz)
 - [x] Operaciones = mensajes SEC (voz activa)
 - [x] Estereotipos boundary / control / entity
 - [x] Firmas = `operación(parámetros) : retorno`: los parámetros se copian de los mensajes del D-SEC (en la SEC van los valores reales; en la CLA, el nombre formal, p. ej. `tieneRol(employee)` → `tieneRol(rol)`)

@@ -3,7 +3,7 @@
 > **CU:** [CU-SUP-001](../03_casos_uso/cu_sup_001_ver_tablero_dia.md) · **Deriva de:** [D-SEC-SUP-001](./d_sec_sup_001_ver_tablero_dia.md)  
 > **Diagrama:** [`d_cla_sup_001_ver_tablero_dia.puml`](../../diagrams/plantuml/d_cla_sup_001_ver_tablero_dia.puml)
 
-**Sin atributos.** Mismos objetos que ROB/SEC: `UI-SUP-TABLERO` · `UI-LOGIN` · ValidarSesion · ListarSedesSupervision · ConstruirTableroDia · CalcularEstadoAsistencia · DOM SUP-001 (AsignacionTurno · Jornada · EstadoAsistencia).  
+**Attrs privados (-) + ops públicas (+).** Parnas: [nota](./07_nota_parnas_ocultamiento.md). Mismos objetos que ROB/SEC: `UI-SUP-TABLERO` · `UI-LOGIN` · ValidarSesion · ListarSedesSupervision · ConstruirTableroDia · CalcularEstadoAsistencia · DOM SUP-001 (AsignacionTurno · Jornada · EstadoAsistencia).  
 Strategy concretas → [D-PAT-SUP-001](./d_pat_sup_001_strategy_estado.md).
 
 **Firmas:** cada operación se escribe `operación(parámetros) : retorno`. Los parámetros se copian de los mensajes del D-SEC (en la SEC van los valores reales; en la CLA, el nombre formal, p. ej. `tieneRol(employee)` → `tieneRol(rol)`). El retorno sale de las flechas de retorno de la SEC; `void` si la operación no devuelve nada.
@@ -30,3 +30,10 @@ Strategy concretas → [D-PAT-SUP-001](./d_pat_sup_001_strategy_estado.md).
 | **Jornada** | entity | `schemas.py` | `PunchSessionOut` (derivada de `TimePunch`) |
 | **EstadoAsistencia** | entity | `services/attendance_status.py` | sin clase propia (valor calculado por `EstrategiaEstado`) |
 
+## Ocultamiento (Parnas)
+
+| Clase | Secreto / decisión oculta | Interfaz visible |
+|-------|---------------------------|------------------|
+| CalcularEstadoAsistencia | regla Strategy (medianoche) | `+ calcular(jornada, turno)` |
+| Turno | persistencia turnos | attrs `- horaInicio/- horaFin/...` |
+| EstadoAsistencia | mapeo interno de códigos | `+ producir(estado)` |

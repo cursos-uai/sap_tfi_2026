@@ -1,10 +1,15 @@
 @startuml d_cu_core_include_extend
 ' SiCheck — CORE: ≥5 <<include>> (Validar…) + ≥5 <<extend>> (menú)
+' Apilado en columna (2 bloques al exportar: FIC+SUP-001 | SUP-005/006)
+' Evita la franja de 5 en línea cortada por PLANTUML_LIMIT_SIZE=4096
 ' Criterio oral profe. Satélites: docs/03_casos_uso/cu_satelites_core_include_extend.md
 
-top to bottom direction
+left to right direction
 skinparam packageStyle rectangle
 skinparam linetype ortho
+skinparam nodesep 20
+skinparam ranksep 40
+skinparam shadowing false
 
 title D-CU-CORE-001 — Include / Extend de los 5 CORE\n(include = Validar… · extend = menú / opcional)
 
@@ -12,7 +17,7 @@ actor "Empleado" as EMP
 actor "Supervisor" as SUP
 actor "Dueño" as OWN
 
-' ========== FIC-001 ==========
+' ========== Bloque 1: FIC-001 · FIC-002 · SUP-001 ==========
 rectangle "CORE CU-FIC-001 Registrar check-in" as R1 {
   usecase "CU-FIC-001\nRegistrar check-in" as FIC001
   usecase "CU-AUTH-001\nValidar sesión" as I1A
@@ -38,7 +43,6 @@ E1C ..> FIC001 : <<extend>>
 E1D ..> FIC001 : <<extend>>
 E1E ..> FIC001 : <<extend>>
 
-' ========== FIC-002 ==========
 rectangle "CORE CU-FIC-002 Registrar check-out" as R2 {
   usecase "CU-FIC-002\nRegistrar check-out" as FIC002
   usecase "CU-AUTH-001\nValidar sesión" as I2A
@@ -64,7 +68,6 @@ E2C ..> FIC002 : <<extend>>
 E2D ..> FIC002 : <<extend>>
 E2E ..> FIC002 : <<extend>>
 
-' ========== SUP-001 ==========
 rectangle "CORE CU-SUP-001 Ver tablero del día" as R3 {
   usecase "CU-SUP-001\nVer tablero del día" as SUP001
   usecase "CU-AUTH-001\nValidar sesión" as I3A
@@ -91,7 +94,7 @@ E3C ..> SUP001 : <<extend>>
 E3D ..> SUP001 : <<extend>>
 E3E ..> SUP001 : <<extend>>
 
-' ========== SUP-005 ==========
+' ========== Bloque 2: SUP-005 · SUP-006 ==========
 rectangle "CORE CU-SUP-005 Horas / Pre-liq" as R4 {
   usecase "CU-SUP-005\nConsultar horas / Pre-liq" as SUP005
   usecase "CU-AUTH-001\nValidar sesión" as I4A
@@ -118,7 +121,6 @@ E4C ..> SUP005 : <<extend>>
 E4D ..> SUP005 : <<extend>>
 E4E ..> SUP005 : <<extend>>
 
-' ========== SUP-006 ==========
 rectangle "CORE CU-SUP-006 Anomalías / corregir" as R5 {
   usecase "CU-SUP-006\nRevisar inconsistencias\ny corregir" as SUP006
   usecase "CU-AUTH-001\nValidar sesión" as I5A
@@ -145,10 +147,15 @@ E5C ..> SUP006 : <<extend>>
 E5D ..> SUP006 : <<extend>>
 E5E ..> SUP006 : <<extend>>
 
-legend right
-  <<include>> = Validar… (obligatorio)
-  <<extend>> = menú / flujo opcional
-  Entre CORE: un solo sentido (p. ej. Horas←Anomalías,\n  Tablero←Horas/Anomalías). "Ir al tablero" / "Volver a…" = UI, no <<extend>>.
-  Detalle: cu_satelites_core_include_extend.md
+' Orden de apilado (columna legible en papel / 2 partes al exportar)
+R1 -[hidden]down- R2
+R2 -[hidden]down- R3
+R3 -[hidden]down- R4
+R4 -[hidden]down- R5
+
+legend bottom
+  <<include>> = Validar… (obligatorio) · <<extend>> = menú / flujo opcional
+  Entre CORE: un solo sentido (p. ej. Horas←Anomalías, Tablero←Horas/Anomalías).
+  "Ir al tablero" / "Volver a…" = UI, no <<extend>>.
 endlegend
 @enduml
