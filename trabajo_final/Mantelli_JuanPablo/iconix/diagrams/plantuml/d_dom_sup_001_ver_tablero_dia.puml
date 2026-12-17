@@ -1,0 +1,35 @@
+@startuml d_dom_sup_001_ver_tablero_dia
+' D-DOM-SUP-001 — Dominio del problema (CU-SUP-001)
+
+title D-DOM-SUP-001 — Dominio · Ver tablero del día\n(solo conceptos del mundo real)
+
+hide members
+hide circle
+skinparam shadowing false
+skinparam classFontSize 13
+
+class SupervisorAsignacion
+class Usuario
+class AsignacionSede
+class Sede
+class Fichada
+class AsignacionTurno
+class Turno
+class Jornada
+class EstadoAsistencia
+
+SupervisorAsignacion --> Usuario
+SupervisorAsignacion --> Sede
+Usuario --> AsignacionSede
+AsignacionSede --> Sede
+AsignacionSede --> Fichada
+AsignacionSede --> AsignacionTurno
+AsignacionTurno --> Turno
+Jornada --> Fichada
+Jornada --> EstadoAsistencia
+
+legend right
+  Leyenda
+  Solo nombres y relaciones (sin atributos, operaciones ni cardinalidad)
+endlegend
+@enduml

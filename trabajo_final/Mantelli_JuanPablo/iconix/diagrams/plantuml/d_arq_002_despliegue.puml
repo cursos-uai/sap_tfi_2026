@@ -1,0 +1,96 @@
+@startuml d_arq_002_despliegue
+' D-ARQ-002 — Diagrama de despliegue de SiCheck (entorno publicado)
+' Nodos = dispositivos / servidores; artefactos = lo que se instala en cada nodo.
+' Fuente: deploy/update.sh, deploy/Dockerfile.api, deploy/nginx/*.conf, backend/app/config.py
+
+title D-ARQ-002 — Despliegue de SiCheck\nEntorno publicado: sicheck.sicorpsrl.com.ar
+
+skinparam shadowing false
+skinparam nodeStyle rectangle
+skinparam defaultTextAlignment center
+skinparam ArrowFontSize 11
+skinparam node {
+  BackgroundColor #F5F8FD
+  BorderColor #3B5B92
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+skinparam database {
+  BackgroundColor #FFF3CD
+  BorderColor #8A6D1D
+}
+
+legend right
+  Caja = nodo (hardware o entorno de ejecucion)
+  Hoja con esquina = artefacto instalado en el nodo
+  Linea llena = conexion en uso
+  Linea punteada = prototipo o servicio opcional
+  Los pedidos los inicia siempre el cliente
+endlegend
+
+node "Dispositivos de usuario" as USR {
+  node "PC / notebook\n(Dueño, Supervisor)\n<<navegador web>>" as PC {
+    artifact "SPA React\n(frontend/build)" as SPA1
+  }
+  node "Celular\n(Empleado)\n<<navegador web>>" as CEL {
+    artifact "SPA React\n(mismo build)" as SPA2
+  }
+  node "Tablet de sede\n(Kiosco)\n<<navegador web>>" as TAB {
+    artifact "SPA React\n(mismo build, modo kiosco)" as SPA3
+  }
+}
+
+node "VPS Linux\nsicheck.sicorpsrl.com.ar" as VPS {
+  node "Nginx\n<<servidor web>>\n:80 / :443 (certbot)" as NGX {
+    artifact "Sitio estatico\n/var/www/sicheck\n(SPA + /atlas + /iconix)" as STATIC
+    artifact "Reglas de proxy\n/auth /attendance /management\n/dm /health /pre-liquidations\n/export-templates" as PROXY
+  }
+  node "Docker\n<<contenedor>> sicheck-api\nimagen python:3.11-slim" as DKR {
+    artifact "API SiCheck\nFastAPI + Uvicorn\n(main.py + backend/)\n:8000 interno" as API
+  }
+}
+
+node "Neon (nube)" as NEON {
+  database "PostgreSQL\n(plan gratuito)" as PG
+  database "Object Storage\nS3-compatible\n(documentos de novedades)" as OBJ
+}
+
+node "AWS (nube)" as AWS {
+  node "Rekognition\n(comparar y detectar rostros)" as REK
+  database "S3\n(foto de enrolamiento)" as S3
+}
+
+node "OpenAI API\n(IA de anomalias, opcional)" as OAI
+node "Google Maps JS API\n(autocompletar direccion, opcional)" as GMP
+node "Claude + servidor MCP\n(prototipo local,\nno desplegado en el VPS)" as MCP #EEEEEE
+
+PC --> NGX : HTTPS 443
+CEL --> NGX : HTTPS 443
+TAB --> NGX : HTTPS 443
+
+PROXY --> API : HTTP\n127.0.0.1:5004 -> :8000
+
+API --> PG : SQL (TLS)\nSQLAlchemy / psycopg2
+API --> OBJ : HTTPS / S3 API\nboto3
+API --> REK : HTTPS / boto3
+API --> S3 : HTTPS / boto3
+API ..> OAI : HTTPS\n(si hay OPENAI_API_KEY)
+
+PC ..> GMP : HTTPS (script del navegador)
+MCP ..> NGX : HTTPS + OAuth\n(solo lectura)
+
+note bottom of VPS
+  Publicacion: ./deploy/update.sh en el VPS
+  1) git pull --ff-only
+  2) docker build + run (127.0.0.1:5004:8000, restart unless-stopped)
+  3) npm run build y copia a /var/www/sicheck
+  4) copia de atlas e iconix y chequeo /health
+end note
+
+note bottom of NEON
+  Respaldo automatico diario: pendiente
+  (REQ-NFUN-033, depende del plan pago)
+end note
+@enduml

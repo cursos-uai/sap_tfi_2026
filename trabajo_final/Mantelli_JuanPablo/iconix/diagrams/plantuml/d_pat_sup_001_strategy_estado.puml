@@ -1,0 +1,58 @@
+@startuml d_pat_sup_001_strategy_estado
+' D-PAT-SUP-001 — Strategy · estado asistencia (CU-SUP-001)
+' Sin atributos · alineado a CLA CalcularEstadoAsistencia
+' Render: plantuml -tsvg -tpng d_pat_sup_001_strategy_estado.puml
+
+title D-PAT-SUP-001 — CalculadorEstadoAsistencia\nbased on: Strategy
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+
+class "ConstruirTableroDia\n<<control>>\n<<Context>>" as Ctx {
+  + construir(sede, fecha) : filas
+  + elegirStrategy()
+}
+
+interface "EstrategiaEstado\n<<Strategy>>" as St {
+  + calcular(jornada, turno) : estado
+}
+
+class EstadoVsTurnoEstandar <<ConcreteStrategy>> {
+  + calcular(jornada, turno) : estado
+}
+
+class EstadoTurnoNocturno <<ConcreteStrategy>> {
+  + calcular(jornada, turno) : estado
+}
+
+class "EstadoAsistencia\n<<entity>>" as Est {
+  + present()
+  + late()
+  + early_exit()
+  + absent()
+  + scheduled()
+  + no_shift()
+}
+
+Ctx --> St : elige / usa
+St <|.. EstadoVsTurnoEstandar
+St <|.. EstadoTurnoNocturno
+St --> Est : produce
+
+note right of Ctx
+  pattern: CalculadorEstadoAsistencia
+  based on: Strategy
+  because: diurno vs nocturno
+  sin mezclar reglas en el tablero
+  where:
+  Context = ConstruirTableroDia
+  Strategy = EstrategiaEstado
+  Concrete = Estandar | Nocturno
+  Select = is_overnight_shift
+  Estandar aplica early_exit
+  Nocturno no aplica early_exit
+  Code: attendance_status.py
+end note
+
+@enduml

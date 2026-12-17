@@ -1,0 +1,34 @@
+@startuml d_dom_sup_006_revisar_inconsistencias
+' D-DOM-SUP-006 — Dominio del problema (CU-SUP-006)
+' Nombres de dominio (glosario): CorreccionFichada · Novedad. El mapeo al código está en D-CLA-SUP-006.
+
+title D-DOM-SUP-006 — Dominio · Anomalías / corregir fichadas\n(solo conceptos del mundo real)
+
+hide members
+hide circle
+skinparam shadowing false
+skinparam classFontSize 13
+
+class Usuario
+class Sede
+class AsignacionSede
+class Contrato
+class Fichada
+class CorreccionFichada
+class Novedad
+
+Usuario --> AsignacionSede
+AsignacionSede --> Sede
+AsignacionSede --> Fichada
+Usuario --> Contrato
+CorreccionFichada --> Fichada
+CorreccionFichada --> Usuario
+Novedad --> Usuario
+Novedad --> Sede
+CorreccionFichada --> Novedad
+
+legend right
+  Leyenda
+  Solo nombres y relaciones (sin atributos, operaciones ni cardinalidad)
+endlegend
+@enduml

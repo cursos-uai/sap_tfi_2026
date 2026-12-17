@@ -1,0 +1,77 @@
+@startuml d_rob_fic_001_registrar_check_in
+' D-ROB-FIC-001 — CU-FIC-001 Registrar check-in
+' ICONIX PDR — Análisis de robustez
+' Criterio oral: frontera = pantallas prototipo · control = verbos CU · entity = DOM
+' Render: plantuml -tsvg -tpng d_rob_fic_001_registrar_check_in.puml
+
+title D-ROB-FIC-001 — Registrar check-in (CU-FIC-001)\nAnálisis de robustez — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam backgroundColor white
+
+
+' Robustez (ICONIX): objetos conectados SIN orden temporal. El orden de los pasos va en el .md y en D-SEC.
+left to right direction
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 70
+
+actor "Empleado" as EMP
+boundary "UI-FIC-FICHADA\n(PantallaFichada)" as B_FIC
+boundary "UI-FIC-CHECKIN\n(BotonCheckIn)" as B_IN
+boundary "UI-FIC-FACE\n(CapturaFacial)" as B_FACE
+boundary "UI-FIC-ERROR-RADIO\n(MensajeErrorGeocerca)" as B_ERR #white;line:red;line.bold;text:red
+boundary "UI-LOGIN\n(PantallaLogin)" as B_LOGIN #white;line:red;line.bold;text:red
+control "ValidarSesion\n(CU-AUTH-001)" as C_AUTH
+control "ListarSedesAsignadas" as C_LIST
+control "RegistrarCheckIn" as C_CHECKIN
+control "ValidarUbicacionGPS\n(CU-GPS-001)" as C_GPS
+control "VerificarIdentidadFacial\n(CU-FACE-001)" as C_FACE
+entity "Usuario" as E_USER
+entity "Legajo" as E_LEG
+entity "AsignacionSede" as E_ASIG
+entity "Sede" as E_SEDE
+entity "Fichada" as E_FIC
+
+EMP -- B_FIC
+EMP -- B_IN
+EMP -- B_FACE
+EMP -[#red,bold]- B_ERR : <color:red>FA-02</color>
+EMP -[#red,bold]- B_LOGIN : <color:red>FA-05</color>
+B_FIC -- C_AUTH
+B_FIC -- C_LIST
+B_IN -- C_CHECKIN
+B_FIC -- C_CHECKIN
+B_IN -- C_FACE
+B_FACE -- C_FACE
+B_FACE -- C_CHECKIN
+B_ERR -[#red,bold]- C_CHECKIN : <color:red>FA-02</color>
+B_LOGIN -[#red,bold]- C_AUTH : <color:red>FA-05</color>
+C_CHECKIN -- C_AUTH
+C_CHECKIN -- C_GPS
+C_AUTH -- E_USER
+C_LIST -- E_USER
+C_LIST -- E_LEG
+C_LIST -- E_ASIG
+C_LIST -- E_SEDE
+C_FACE -- E_USER
+C_CHECKIN -- E_USER
+C_CHECKIN -- E_LEG
+C_CHECKIN -- E_ASIG
+C_CHECKIN -- E_FIC
+C_GPS -- E_SEDE
+
+C_CHECKIN -[#red,bold]- B_FIC : <color:red>FA-01 · FA-03 · FA-04</color>
+C_FACE -[#red,bold]- B_FACE : <color:red>FA-06</color>
+
+legend right
+  frontera = pantallas prototipo
+  control = verbos del CU
+  entity = DOM (FIC-001)
+  Includes: AUTH · GPS · FACE
+  <color:red>rojo = camino alternativo (FA-xx)</color>
+endlegend
+
+@enduml

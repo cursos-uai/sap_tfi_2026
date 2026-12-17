@@ -1,0 +1,74 @@
+@startuml d_rob_sup_006_revisar_inconsistencias
+' D-ROB-SUP-006 — CU-SUP-006 Revisar inconsistencias y corregir fichadas
+' Criterio oral: frontera = pantallas prototipo · control = verbos CU · entity = DOM
+' Render: plantuml -tsvg -tpng d_rob_sup_006_revisar_inconsistencias.puml
+
+title D-ROB-SUP-006 — Revisar inconsistencias y corregir fichadas\nAnálisis de robustez — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam backgroundColor white
+
+
+' Robustez (ICONIX): objetos conectados SIN orden temporal. El orden de los pasos va en el .md y en D-SEC.
+left to right direction
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 70
+
+actor "Supervisor" as SUP
+boundary "UI-SUP-INCONSISTENCIAS\n(SolapaAnomalias)" as B
+boundary "UI-SUP-HORAS\n(Editar detalle)" as B_H
+boundary "UI-LOGIN\n(PantallaLogin)" as B_LOGIN #white;line:red;line.bold;text:red
+control "ValidarSesion\n(CU-AUTH-001)" as C_AUTH
+control "DetectarInconsistencias" as C_DET
+control "CalcularSemaforoHistorial" as C_HIST
+control "EnriquecerAnomaliaIA\n(opc. Solo doc)" as C_AI
+control "AplicarCorreccionFichada\n<<Command>>" as C_CMD
+entity "Usuario" as E_USER
+entity "Sede" as E_SEDE
+entity "AsignacionSede" as E_ASIG
+entity "Contrato" as E_CTR
+entity "Fichada" as E_FIC
+entity "CorreccionFichada" as E_AUD
+entity "Novedad" as E_NOV
+
+SUP -- B
+SUP -- B_H
+SUP -[#red,bold]- B_LOGIN : <color:red>FA-08</color>
+B -- C_AUTH
+B_H -- C_AUTH
+B -- C_DET
+B -- C_HIST
+B -- C_AI
+B -- C_CMD
+B_H -- C_CMD
+B_LOGIN -[#red,bold]- C_AUTH : <color:red>FA-08</color>
+C_AUTH -- E_USER
+C_DET -- E_ASIG
+C_DET -- E_SEDE
+C_DET -- E_FIC
+C_DET -- E_NOV
+C_DET -- E_CTR
+C_HIST -- E_AUD
+C_AI -- E_NOV
+C_CMD -- E_FIC
+C_CMD -- E_AUD
+
+C_AUTH -[#red,bold]- B : <color:red>FA-01</color>
+C_CMD -[#red,bold]- B : <color:red>FA-02 · FA-03 · FA-04</color>
+C_CMD -[#red,bold]- B_H : <color:red>FA-02 · FA-03 · FA-04</color>
+C_AI -[#red,bold]- B : <color:red>FA-05 · FA-06</color>
+C_DET -[#red,bold]- B : <color:red>FA-07</color>
+
+legend right
+  frontera = pantallas prototipo
+  control = verbos del CU
+  entity = DOM (SUP-006)
+  Pattern: Command
+  Entradas: Anomalias | Editar en Horas
+  <color:red>rojo = camino alternativo (FA-xx)</color>
+endlegend
+
+@enduml

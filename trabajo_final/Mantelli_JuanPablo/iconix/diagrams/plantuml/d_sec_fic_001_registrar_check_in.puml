@@ -1,0 +1,141 @@
+@startuml d_sec_fic_001_registrar_check_in
+' D-SEC-FIC-001 — CU-FIC-001 Registrar check-in
+' ICONIX CDR — Diagrama de secuencia (deriva de D-ROB-FIC-001)
+' Criterio: mismos objetos que ROB · orden UI: GPS → FACE → API
+' Render: plantuml -tsvg -tpng d_sec_fic_001_registrar_check_in.puml
+
+title D-SEC-FIC-001 — Registrar check-in (CU-FIC-001)\nDiagrama de secuencia — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+
+actor "Empleado" as EMP
+
+participant "UI-FIC-FICHADA\n<<boundary>>" as B_FIC
+participant "UI-FIC-CHECKIN\n<<boundary>>" as B_IN
+participant "UI-FIC-FACE\n<<boundary>>" as B_FACE
+participant "UI-FIC-ERROR-RADIO\n<<boundary>>" as B_ERR
+participant "UI-LOGIN\n<<boundary>>" as B_LOGIN
+
+participant "ValidarSesion\n<<control>>\n(CU-AUTH-001)" as C_AUTH
+participant "ListarSedesAsignadas\n<<control>>" as C_LIST
+participant "VerificarIdentidadFacial\n<<control>>\n(CU-FACE-001)" as C_FACE
+participant "RegistrarCheckIn\n<<control>>" as C_CHECKIN
+participant "ValidarUbicacionGPS\n<<control>>\n(CU-GPS-001)" as C_GPS
+
+database "Usuario\n<<entity>>" as E_USER
+database "Legajo\n<<entity>>" as E_LEG
+database "AsignacionSede\n<<entity>>" as E_ASIG
+database "Sede\n<<entity>>" as E_SEDE
+database "Fichada\n<<entity>>" as E_FIC
+
+== Apertura de pantalla ==
+
+EMP -> B_FIC : 1. abrir()
+activate B_FIC
+B_FIC -> C_AUTH : 2. validarSesion()
+activate C_AUTH
+C_AUTH -> E_USER : 3. tieneRol(employee)
+C_AUTH --> B_FIC : 4. retorna acceso autorizado
+deactivate C_AUTH
+
+B_FIC -> C_LIST : 5. listar()
+activate C_LIST
+C_LIST -> E_USER : 6. obtenerActual()
+C_LIST -> E_LEG : 7. obtenerActivo()
+C_LIST -> E_ASIG : 8. obtenerActivas()
+C_LIST -> E_SEDE : 9. cargar()
+C_LIST --> B_FIC : 10. mostrarSedes(sedes)
+deactivate C_LIST
+
+EMP -> B_FIC : 11. seleccionarSede()
+EMP -> B_IN : 12. presionarCheckIn()
+
+== Check-in (GPS dispositivo → facial → API / Chain) ==
+
+alt FA-01 — permiso GPS denegado
+  B_IN -> C_CHECKIN : 13b. informarFalloUbicacion()
+  activate C_CHECKIN
+  C_CHECKIN --> B_FIC : mostrarError(ubicacion obligatoria)
+  deactivate C_CHECKIN
+  B_FIC --> EMP : muestra mensaje FA-01
+else ubicacion disponible
+  B_IN -> C_FACE : 13. verificarOEnrolar()
+  activate C_FACE
+  C_FACE -> B_FACE : mostrarCamara()
+  activate B_FACE
+  EMP -> B_FACE : capturarRostro()
+  C_FACE -> E_USER : compararOEnrolarFoto()
+
+  alt FA-06 — identidad rechazada
+    C_FACE --> B_FACE : mostrarErrorIdentidad()
+    deactivate C_FACE
+    B_FACE --> EMP : permite reintento
+    deactivate B_FACE
+  else identidad OK
+    B_FACE -> C_CHECKIN : 14. registrar(sede, GPS, tokenFacial)
+    deactivate B_FACE
+    deactivate C_FACE
+    activate C_CHECKIN
+
+    note over C_CHECKIN, C_GPS
+      Pasos 15-23: los ejecuta la cadena de validacion (Chain, D-PAT-FIC-002).
+      El control la arma y la invoca; las entidades solo responden consultas.
+    end note
+    C_CHECKIN -> C_AUTH : 15. «include» validarSesion()
+    activate C_AUTH
+    C_CHECKIN -> E_USER : 16. tieneRol(employee)
+    C_CHECKIN -> E_LEG : 17. obtenerActivo()
+    C_CHECKIN -> E_ASIG : 18. buscarActiva(sede)
+    C_CHECKIN -> E_FIC : 19. ultimaFichada()
+    C_CHECKIN -> C_GPS : 20. «include» validar(GPS, sede)
+    activate C_GPS
+    C_GPS -> E_SEDE : 21. leerGeocerca()
+    C_GPS --> C_CHECKIN : 22. retorna (esValido, distancia)
+    deactivate C_GPS
+
+    alt GPS dentro del radio
+      C_CHECKIN -> E_FIC : 23. crear(check_in)
+      C_CHECKIN --> B_FIC : 24. mostrarJornadaEnCurso(fichada)
+      deactivate C_CHECKIN
+      B_FIC --> EMP : 25. muestra jornada en curso
+    else FA-02 — fuera del radio
+      C_CHECKIN -> B_ERR : mostrarFueraDeRadio(distancia, radio)
+      activate B_ERR
+      B_ERR --> EMP : informa distancia y radio
+      deactivate B_ERR
+      deactivate C_CHECKIN
+    else FA-03 — ya tiene check_in abierto
+      C_CHECKIN --> B_FIC : mostrarError(FA-03 check-in duplicado)
+      deactivate C_CHECKIN
+      B_FIC --> EMP : informa FA-03
+    else FA-04 — sin AsignacionSede
+      C_CHECKIN --> B_FIC : mostrarError(FA-04 sin AsignacionSede)
+      deactivate C_CHECKIN
+      B_FIC --> EMP : informa FA-04
+    else FA-05 — token invalido
+      C_AUTH -> B_LOGIN : mostrarLogin()
+      deactivate C_AUTH
+      deactivate C_CHECKIN
+      activate B_LOGIN
+      B_LOGIN --> EMP : muestra pantalla login
+      deactivate B_LOGIN
+    end
+  end
+end
+
+deactivate B_FIC
+
+legend right
+  Leyenda
+  mismos objetos que D-ROB-FIC-001
+  UI: GPS → FACE → API
+  Chain: asig → face → abierta → GPS → persist
+  Includes: AUTH · GPS · FACE
+  Mensaje = operacion(args) de la clase que lo recibe
+endlegend
+
+@enduml

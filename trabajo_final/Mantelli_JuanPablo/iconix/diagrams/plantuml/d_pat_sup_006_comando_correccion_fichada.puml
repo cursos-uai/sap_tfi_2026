@@ -1,0 +1,59 @@
+@startuml d_pat_sup_006_comando_correccion_fichada
+' D-PAT-SUP-006 — Command · corrección fichada (CU-SUP-006)
+' Sin atributos · nombres DOM (CorreccionFichada)
+' Render: plantuml -tsvg -tpng d_pat_sup_006_comando_correccion_fichada.puml
+
+title D-PAT-SUP-006 — ComandoCorreccionFichada\nbased on: Command
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+
+class "AplicarCorreccionFichada\n<<control>>\n<<Client>> <<Invoker>>\nrouters/punch_corrections.py" as Inv {
+  + correct_punch()
+}
+
+interface "PunchCorrectionCommand\n<<Command>>" as Cmd {
+  + execute()
+}
+
+class SetCheckoutCommand <<ConcreteCommand>> {
+  + execute()
+}
+
+class AdjustPunchCommand <<ConcreteCommand>> {
+  + execute()
+}
+
+class "Fichada\n<<entity>>\n<<Receiver>>" as RecF {
+  + mutar() : void
+}
+
+class "CorreccionFichada\n<<entity>>\n<<Receiver>>" as RecA {
+  + persistir() : void
+}
+
+Inv --> Cmd : execute
+Cmd <|.. SetCheckoutCommand
+Cmd <|.. AdjustPunchCommand
+SetCheckoutCommand --> RecF
+SetCheckoutCommand --> RecA
+AdjustPunchCommand --> RecF
+AdjustPunchCommand --> RecA
+
+note right of Inv
+  pattern: ComandoCorreccionFichada
+  based on: Command
+  because: validar + mutar + auditar
+  where:
+  Client + Invoker = AplicarCorreccionFichada
+           (correct_punch: arma y ejecuta)
+  Command = PunchCorrectionCommand
+  Concrete = set_checkout | adjust_punch
+  Receiver = Fichada + CorreccionFichada
+  Code: punch_corrections.py
+  Satélites: detector · historial · IA
+  (no son el Command)
+end note
+
+@enduml

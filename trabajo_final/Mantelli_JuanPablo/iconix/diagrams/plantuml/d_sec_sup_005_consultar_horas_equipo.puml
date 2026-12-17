@@ -1,0 +1,138 @@
+@startuml d_sec_sup_005_consultar_horas_equipo
+' D-SEC-SUP-005 — CU-SUP-005 Consultar horas del equipo
+' Deriva de D-ROB-SUP-005 · mismos objetos
+' Render: plantuml -tsvg -tpng d_sec_sup_005_consultar_horas_equipo.puml
+
+title D-SEC-SUP-005 — Consultar horas del equipo (CU-SUP-005)\nDiagrama de secuencia — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+
+actor "Supervisor" as SUP
+
+participant "UI-SUP-HORAS\n<<boundary>>" as B_H
+participant "UI-LOGIN\n<<boundary>>" as B_LOGIN
+
+participant "ValidarSesion\n<<control>>\n(CU-AUTH-001)" as C_AUTH
+participant "ConsultarHorasEquipo\n<<control>>" as C_HP
+participant "CalcularHorasLiquidacion\n<<control>>\n(política OvertimePolicy)" as C_LIQ
+participant "CerrarPreLiquidacion\n<<control>>" as C_PL
+participant "MarcarPreLiquidacionRevisada\n<<control>>" as C_REV
+participant "ExportarPreLiquidacion\n<<control>>\n<<Adapter>>" as C_EXP
+
+database "Empresa\n<<entity>>" as E_EMP
+database "Contrato\n<<entity>>" as E_CTR
+database "Usuario\n<<entity>>" as E_USER
+database "Sede\n<<entity>>" as E_SEDE
+database "AsignacionSede\n<<entity>>" as E_ASIG
+database "Turno\n<<entity>>" as E_TURNO
+database "Fichada\n<<entity>>" as E_FIC
+database "Jornada\n<<entity>>" as E_JOR
+database "PreLiquidacion\n<<entity>>" as E_PL
+database "PreLiquidacionLinea\n<<entity>>" as E_PLL
+
+== Apertura ==
+
+SUP -> B_H : 1. abrir()
+activate B_H
+B_H -> C_AUTH : 2. validarSesion()
+activate C_AUTH
+C_AUTH -> E_USER : 3. tieneRol(supervisor|owner)
+C_AUTH --> B_H : 4. retorna acceso autorizado
+deactivate C_AUTH
+
+== Preview horas ==
+
+SUP -> B_H : 5. elegirPeriodo()
+B_H -> C_HP : 6. preview(periodo, filtros)
+activate C_HP
+C_HP -> E_EMP : 7. obtenerContexto()
+C_HP -> E_ASIG : 8. empleadosEnAlcance()
+C_HP -> E_SEDE : 9. obtener(sede)
+C_HP -> E_FIC : 10. delPeriodo()
+C_HP -> E_TURNO : 11. turnosPorDia()
+C_HP -> E_JOR : 12. armar()
+C_HP -> E_CTR : 13. politicaLiquidacion()
+
+loop jornadas
+  C_HP -> C_LIQ : 14. clasificar(jornada, politica)
+  activate C_LIQ
+  C_LIQ --> C_HP : 15. normal / 50% / 100%
+  deactivate C_LIQ
+end
+
+C_HP --> B_H : 16. mostrarTotales(totales)
+deactivate C_HP
+B_H --> SUP : 17. muestra tabla
+
+opt expandir detalle
+  SUP -> B_H : 18. expandirEmpleado()
+  B_H -> C_HP : 19. detalleDiario(empleado)
+  activate C_HP
+  C_HP --> B_H : 20. mostrarDetalle(dias)
+  deactivate C_HP
+end
+
+opt editar in/out (<<extend>> SUP-006)
+  SUP -> B_H : editarDia()
+  note right of B_H
+    extend CU-SUP-006
+    Command → recalcula preview
+  end note
+end
+
+opt cerrar pre-liquidacion
+  SUP -> B_H : 21. cerrarPreLiquidacion()
+  B_H -> C_PL : 22. crearSnapshot()
+  activate C_PL
+  C_PL -> E_PL : 23. crearDraft()
+  C_PL -> E_PLL : 24. persistir()
+  C_PL --> B_H : 25. mostrarBorrador()
+  deactivate C_PL
+end
+
+opt marcar revisada
+  SUP -> B_H : 26. marcarRevisada()
+  B_H -> C_REV : 27. marcarRevisada()
+  activate C_REV
+  C_REV -> E_PL : 28. cambiarEstado(reviewed)
+  C_REV --> B_H : 29. mostrarRevisada()
+  deactivate C_REV
+end
+
+opt exportar
+  SUP -> B_H : 30. exportar()
+  B_H -> C_EXP : 31. exportar(formato)
+  activate C_EXP
+  C_EXP -> E_PL : 32. estado()
+  C_EXP -> E_PL : 32b. cambiarEstado(exported)
+  C_EXP -> E_PLL : 33. lineas()
+  C_EXP --> B_H : 34. descargarArchivo(archivo)
+  deactivate C_EXP
+end
+
+alt periodo invalido / sin datos / sin permiso
+  C_HP --> B_H : mostrarError(periodo invalido o sin datos)
+  C_REV --> B_H : mostrarError(no es borrador)
+  C_EXP --> B_H : mostrarError(borrador 400 · ARCA stub 501)
+else FA-07 — sesion invalida
+  C_AUTH -> B_LOGIN : mostrarLogin()
+  activate B_LOGIN
+  B_LOGIN --> SUP : pantalla login
+  deactivate B_LOGIN
+end
+
+deactivate B_H
+
+legend right
+  Mismos objetos que D-ROB-SUP-005
+  Horas: política parametrizable (OvertimePolicy), no es Strategy
+  Pattern: Adapter export (D-PAT-SUP-005)
+  extend Editar → SUP-006
+  Mensaje = operacion(args) de la clase que lo recibe
+endlegend
+
+@enduml

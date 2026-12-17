@@ -1,0 +1,32 @@
+@startuml d_arq_001_flujo_comunicacion
+' D-ARQ-001b — Flujo de comunicación (mismo estilo C/S)
+
+title D-ARQ-001b — Flujo de comunicación (Cliente → Servidor → Datos)\nMisma arquitectura · vista de pedido/respuesta
+
+skinparam shadowing false
+
+actor "Usuario" as U
+participant "Cliente UI" as C
+participant "API SiCheck" as S
+database "PostgreSQL" as DB
+participant "Servicio externo" as X
+
+U -> C : accion
+C -> S : pedido HTTPS/REST
+alt Persistencia / dominio
+  S -> DB : SQL
+  DB --> S : datos
+else Identidad facial / IA
+  S -> X : pedido HTTPS
+  X --> S : resultado
+end
+S --> C : respuesta JSON
+C --> U : pantalla
+
+note right of S
+  Estilo Cristia: Cliente-Servidor
+  de Tres Capas.
+  El flujo lo inicia el cliente.
+end note
+
+@enduml

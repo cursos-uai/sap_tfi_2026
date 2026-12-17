@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.3;
+  node [fontname="Helvetica", fontsize=10, style=filled, color="#555555", margin="0.08,0.04"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+  n1 [label="1\nInicio:\nfinalize_hour_buckets", shape="ellipse", fillcolor="#E2E3E5"];
+  n2 [label="2\n¿Refrigerio ≤ 0?", shape="diamond", fillcolor="#FFF3CD"];
+  n3 [label="3\nSin descuento de\nrefrigerio", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n4 [label="4\nDescuenta refrigerio:\nnormal → 50 % → 100 %", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n5 [label="5\n¿Tope diario ≤ 0?", shape="diamond", fillcolor="#FFF3CD"];
+  n6 [label="6\nSin tope de extras", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n7 [label="7\n¿Extras ≤ tope?", shape="diamond", fillcolor="#FFF3CD"];
+  n8 [label="8\nExtras dentro del tope", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n9 [label="9\nRecorta extras al tope; el\nexcedente vuelve a normal", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n10 [label="10\nRetorna los buckets", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n11 [label="11\nFin", shape="ellipse", fillcolor="#E2E3E5", peripheries="2"];
+  n1 -> n2;
+  n2 -> n3 [label="sí"];
+  n2 -> n4 [label="no"];
+  n3 -> n5;
+  n4 -> n5;
+  n5 -> n6 [label="sí"];
+  n5 -> n7 [label="no"];
+  n6 -> n10;
+  n7 -> n8 [label="sí"];
+  n7 -> n9 [label="no"];
+  n8 -> n10;
+  n9 -> n10;
+  n10 -> n11;
+}

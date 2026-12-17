@@ -1,0 +1,27 @@
+@startuml d_dom_fic_001_registrar_check_in
+' D-DOM-FIC-001 — Dominio del problema (CU-FIC-001)
+' Solo nombres · flechas unidireccionales · sin atributos / ops / cardinalidad
+
+title D-DOM-FIC-001 — Dominio · Registrar check-in\n(solo conceptos del mundo real)
+
+hide members
+hide circle
+skinparam shadowing false
+skinparam classFontSize 13
+
+class Usuario
+class Legajo
+class AsignacionSede
+class Sede
+class Fichada
+
+Usuario --> Legajo
+Usuario --> AsignacionSede
+AsignacionSede --> Sede
+AsignacionSede --> Fichada
+
+legend right
+  Leyenda
+  Solo nombres y relaciones (sin atributos, operaciones ni cardinalidad)
+endlegend
+@enduml

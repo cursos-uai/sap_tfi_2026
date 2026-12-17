@@ -1,0 +1,203 @@
+@startuml d_cla_sup_005_consultar_horas_equipo
+' D-CLA-SUP-005 — CU-SUP-005 Consultar horas del equipo
+' Atributos privados (-) en entidades · operaciones públicas (+) = mensajes SEC
+' Render: plantuml -tsvg -tpng d_cla_sup_005_consultar_horas_equipo.puml
+
+title D-CLA-SUP-005 — Consultar horas del equipo (CU-SUP-005)\nDiagrama de clases de diseño — SiCheck
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 40
+
+legend right
+  <<boundary>> prototipo
+  <<control>> verbos CU
+  <<entity>> DOM SUP-005
+  Attrs privados (-) = dato / decisión oculta (Parnas)
+  Ops públicas (+) = interfaz (mensajes SEC)
+  Sin getters/setters
+  Adapter export → D-PAT-SUP-005
+  Módulo = archivo del código (backend/app · frontend/src)
+  <<entity>>: también la clase del código
+  Firma: operación(parámetros) : retorno
+endlegend
+
+package "Boundaries" <<Rectangle>> {
+  class "UI-SUP-HORAS\n<size:9><color:#555555>módulo: components/HoursPreview.js</color></size>" as B_H <<boundary>> {
+    + abrir() : void
+    + elegirPeriodo() : void
+    + mostrarTotales(totales) : void
+    + expandirEmpleado() : void
+    + mostrarDetalle(dias) : void
+    + editarDia() : void
+    + cerrarPreLiquidacion() : void
+    + mostrarBorrador() : void
+    + marcarRevisada() : void
+    + mostrarRevisada() : void
+    + exportar() : void
+    + descargarArchivo(archivo) : void
+    + mostrarError(mensaje) : void
+  }
+  class "UI-LOGIN\n<size:9><color:#555555>módulo: components/Login.js</color></size>" as B_LOGIN <<boundary>> {
+    + mostrarLogin() : void
+  }
+}
+
+package "Controls" <<Rectangle>> {
+  class "ValidarSesion\n<size:9><color:#555555>módulo: auth.py</color></size>" as C_AUTH <<control>> {
+    + validarSesion() : accesoAutorizado
+  }
+  class "ConsultarHorasEquipo\n<size:9><color:#555555>módulo: routers/attendance.py</color></size>" as C_HP <<control>> {
+    + preview(periodo, filtros) : totales
+    + detalleDiario(empleado) : dias
+  }
+  class "CalcularHorasLiquidacion\n<size:9><color:#555555>módulo: services/overtime_rules.py</color></size>" as C_LIQ <<control>> {
+    + clasificar(jornada, politica) : tipoHora
+  }
+  class "CerrarPreLiquidacion\n<size:9><color:#555555>módulo: routers/pre_liquidations.py</color></size>" as C_PL <<control>> {
+    + crearSnapshot() : PreLiquidacion
+  }
+  class "MarcarPreLiquidacionRevisada\n<size:9><color:#555555>módulo: routers/pre_liquidations.py</color></size>" as C_REV <<control>> {
+    + marcarRevisada() : PreLiquidacion
+  }
+  class "ExportarPreLiquidacion\n<size:9><color:#555555>módulo: routers/pre_liquidations.py</color></size>" as C_EXP <<control>> {
+    + exportar(formato) : archivo
+  }
+}
+
+package "Entities" <<Rectangle>> {
+  class "Empresa\n<size:9><color:#555555>módulo: models.py · clase: Company</color></size>" as Empresa <<entity>> {
+    - id : Integer
+    - nombre : String
+    - redondeoMinutos : Integer
+    --
+    + obtenerContexto() : contexto
+  }
+  class "Contrato\n<size:9><color:#555555>módulo: models.py · clase: Contract</color></size>" as Contrato <<entity>> {
+    - id : Integer
+    - nombre : String
+    - activo : Boolean
+    - extrasTrasTurnoPct : Integer
+    - extrasDomingoPct : Integer
+    - extrasFeriadoPct : Integer
+    - refrigerioMinutos : Integer
+    --
+    + politicaLiquidacion() : politica
+  }
+  class "Usuario\n<size:9><color:#555555>módulo: models.py · clase: User</color></size>" as Usuario <<entity>> {
+    - id : Integer
+    - nombre : String
+    - rol : UserRole
+    --
+    + tieneRol(rol) : boolean
+  }
+  class "Sede\n<size:9><color:#555555>módulo: models.py · clase: Factory</color></size>" as Sede <<entity>> {
+    - id : Integer
+    - nombre : String
+    --
+    + obtener(sede) : Sede
+  }
+  class "AsignacionSede\n<size:9><color:#555555>módulo: models.py · clase: FactoryEmployee</color></size>" as AsignacionSede <<entity>> {
+    - id : Integer
+    - activo : Boolean
+    --
+    + empleadosEnAlcance() : empleados
+  }
+  class "Turno\n<size:9><color:#555555>módulo: models.py · clase: Shift</color></size>" as Turno <<entity>> {
+    - id : Integer
+    - horaInicio : Time
+    - horaFin : Time
+    --
+    + turnosPorDia() : Turno[*]
+  }
+  class "Fichada\n<size:9><color:#555555>módulo: models.py · clase: TimePunch</color></size>" as Fichada <<entity>> {
+    - id : Integer
+    - tipo : String
+    - momento : DateTime
+    --
+    + delPeriodo() : Fichada[*]
+  }
+  class "Jornada\n<size:9><color:#555555>módulo: schemas.py · clase: PunchSessionOut, derivada de TimePunch</color></size>" as Jornada <<entity>> {
+    - checkIn : DateTime
+    - checkOut : DateTime
+    - abierta : Boolean
+    --
+    + armar() : Jornada[*]
+  }
+  class "PreLiquidacion\n<size:9><color:#555555>módulo: models.py · clase: PreLiquidation</color></size>" as PreLiquidacion <<entity>> {
+    - id : Integer
+    - desde : Date
+    - hasta : Date
+    - estado : String
+    - politicaJson : String
+    - totalesJson : String
+    --
+    + crearDraft() : PreLiquidacion
+    + estado() : estado
+    + cambiarEstado(estado) : void
+  }
+  class "PreLiquidacionLinea\n<size:9><color:#555555>módulo: models.py · clase: PreLiquidationLine</color></size>" as PreLiquidacionLinea <<entity>> {
+    - id : Integer
+    - minutosTrabajados : Integer
+    - minutosNormales : Integer
+    - minutosExtra50 : Integer
+    - minutosExtra100 : Integer
+    --
+    + persistir() : void
+    + lineas() : PreLiquidacionLinea[*]
+  }
+}
+
+B_H ..> C_AUTH : usa
+B_H ..> C_HP : usa
+B_H ..> C_PL : usa
+B_H ..> C_REV : usa
+B_H ..> C_EXP : usa
+C_HP ..> C_LIQ : usa
+C_AUTH ..> B_LOGIN : sesion invalida
+C_PL ..> C_HP : usa preview
+
+C_AUTH ..> Usuario
+C_HP ..> Empresa
+C_HP ..> AsignacionSede
+C_HP ..> Sede
+C_HP ..> Fichada
+C_HP ..> Turno
+C_HP ..> Jornada
+C_HP ..> Contrato
+C_PL ..> PreLiquidacion
+C_PL ..> PreLiquidacionLinea
+C_REV ..> PreLiquidacion
+C_EXP ..> PreLiquidacion
+C_EXP ..> PreLiquidacionLinea
+
+Empresa "1" *-- "0..*" Contrato : tiene
+Empresa "1" *-- "0..*" Sede : tiene
+PreLiquidacion "1" *-- "0..*" PreLiquidacionLinea
+AsignacionSede "0..*" --> "1" Sede : en
+Jornada "1" o-- "1..2" Fichada : compuesta por
+
+note right of C_LIQ
+  Política parametrizable (OvertimePolicy)
+  N / 50% / 100%: no es Strategy.
+  Parnas: oculta redondeo y topes.
+end note
+
+note right of C_EXP
+  <<Adapter>> export
+  PayrollExportTarget · CSV · ARCA stub
+  (D-PAT-SUP-005)
+  Parnas: oculta formato
+  de salida / proveedor.
+end note
+
+note bottom of B_H
+  Editar in/out =
+  <<extend>> CU-SUP-006
+end note
+
+@enduml

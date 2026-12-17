@@ -1,0 +1,38 @@
+@startuml d_dom_sup_005_consultar_horas_equipo
+' D-DOM-SUP-005 — Dominio del problema (CU-SUP-005)
+
+title D-DOM-SUP-005 — Dominio · Horas / Pre-liquidación\n(solo conceptos del mundo real)
+
+hide members
+hide circle
+skinparam shadowing false
+skinparam classFontSize 13
+
+class Empresa
+class Contrato
+class Sede
+class Usuario
+class AsignacionSede
+class Turno
+class Fichada
+class Jornada
+class PreLiquidacion
+class PreLiquidacionLinea
+
+Empresa --> Contrato
+Empresa --> Sede
+Empresa --> Usuario
+Contrato --> Turno
+Usuario --> AsignacionSede
+AsignacionSede --> Sede
+AsignacionSede --> Fichada
+Jornada --> Fichada
+Empresa --> PreLiquidacion
+PreLiquidacion --> PreLiquidacionLinea
+PreLiquidacionLinea --> Usuario
+
+legend right
+  Leyenda
+  Solo nombres y relaciones (sin atributos, operaciones ni cardinalidad)
+endlegend
+@enduml

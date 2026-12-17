@@ -1,0 +1,26 @@
+@startuml d_dom_fic_002_registrar_check_out
+' D-DOM-FIC-002 — Dominio del problema (CU-FIC-002)
+
+title D-DOM-FIC-002 — Dominio · Registrar check-out\n(solo conceptos del mundo real)
+
+hide members
+hide circle
+skinparam shadowing false
+skinparam classFontSize 13
+
+class Usuario
+class AsignacionSede
+class Sede
+class Fichada
+class Jornada
+
+Usuario --> AsignacionSede
+AsignacionSede --> Sede
+AsignacionSede --> Fichada
+Jornada --> Fichada
+
+legend right
+  Leyenda
+  Solo nombres y relaciones (sin atributos, operaciones ni cardinalidad)
+endlegend
+@enduml

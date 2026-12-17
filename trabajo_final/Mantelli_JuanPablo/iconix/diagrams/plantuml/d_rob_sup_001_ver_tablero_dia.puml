@@ -1,0 +1,68 @@
+@startuml d_rob_sup_001_ver_tablero_dia
+' D-ROB-SUP-001 — CU-SUP-001 Ver tablero del día
+' Criterio oral: frontera = pantallas prototipo · control = verbos CU · entity = DOM
+' Render: plantuml -tsvg -tpng d_rob_sup_001_ver_tablero_dia.puml
+
+title D-ROB-SUP-001 — Ver tablero del día (CU-SUP-001)\nAnálisis de robustez — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam backgroundColor white
+
+
+' Robustez (ICONIX): objetos conectados SIN orden temporal. El orden de los pasos va en el .md y en D-SEC.
+left to right direction
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 70
+
+actor "Supervisor" as SUP
+boundary "UI-SUP-TABLERO\n(TableroDelDia)" as B_TAB
+boundary "UI-LOGIN\n(PantallaLogin)" as B_LOGIN #white;line:red;line.bold;text:red
+control "ValidarSesion\n(CU-AUTH-001)" as C_AUTH
+control "ListarSedesSupervision" as C_SITES
+control "ConstruirTableroDia" as C_BOARD
+control "CalcularEstadoAsistencia\n<<Strategy>>" as C_STATE
+entity "Usuario" as E_USER
+entity "SupervisorAsignacion" as E_SA
+entity "AsignacionSede" as E_ASIG
+entity "Sede" as E_SEDE
+entity "Fichada" as E_FIC
+entity "AsignacionTurno" as E_AT
+entity "Turno" as E_TURNO
+entity "Jornada" as E_JOR
+entity "EstadoAsistencia" as E_EST
+
+SUP -- B_TAB
+SUP -[#red,bold]- B_LOGIN : <color:red>FA-05</color>
+B_TAB -- C_AUTH
+B_TAB -- C_SITES
+B_TAB -- C_BOARD
+B_LOGIN -[#red,bold]- C_AUTH : <color:red>FA-05</color>
+C_BOARD -- C_STATE
+C_AUTH -- E_USER
+C_SITES -- E_SA
+C_SITES -- E_SEDE
+C_BOARD -- E_SA
+C_BOARD -- E_ASIG
+C_BOARD -- E_FIC
+C_BOARD -- E_AT
+C_BOARD -- E_TURNO
+C_BOARD -- E_JOR
+C_STATE -- E_EST
+
+C_BOARD -[#red,bold]- C_STATE : <color:red>FA-01</color>
+C_BOARD -[#red,bold]- B_TAB : <color:red>FA-02 · FA-03</color>
+B_TAB -[#red,bold]- C_SITES : <color:red>FA-04</color>
+
+legend right
+  frontera = pantallas prototipo
+  control = verbos del CU
+  entity = DOM (SUP-001)
+  Pattern: Strategy estado
+  Includes: AUTH · alcance · sede · turno
+  <color:red>rojo = camino alternativo (FA-xx)</color>
+endlegend
+
+@enduml

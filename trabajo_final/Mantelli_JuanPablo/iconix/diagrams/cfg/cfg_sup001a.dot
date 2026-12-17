@@ -1,0 +1,69 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.3;
+  node [fontname="Helvetica", fontsize=10, style=filled, color="#555555", margin="0.08,0.04"];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+  n1 [label="1\nInicio:\nresolve_attendance_status", shape="ellipse", fillcolor="#E2E3E5"];
+  n2 [label="2\n¿Turno nocturno?", shape="diamond", fillcolor="#FFF3CD"];
+  n3 [label="3\nEstrategia nocturna (sin\nalerta de salida\nanticipada)", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n4 [label="4\nEstrategia estándar (con\nalerta de salida\nanticipada)", shape="box", style="rounded,filled", fillcolor="#DCE9F9"];
+  n5 [label="5\n¿Hay turno asignado?", shape="diamond", fillcolor="#FFF3CD"];
+  n6 [label="6\n¿Hay check-in? (sin\nturno)", shape="diamond", fillcolor="#FFF3CD"];
+  n7 [label="7\npresent", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n8 [label="8\nno_shift", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n9 [label="9\n¿Hay check-in? (con\nturno)", shape="diamond", fillcolor="#FFF3CD"];
+  n10 [label="10\n¿El día es anterior\na hoy?", shape="diamond", fillcolor="#FFF3CD"];
+  n11 [label="11\nabsent", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n12 [label="12\n¿El día es posterior\na hoy?", shape="diamond", fillcolor="#FFF3CD"];
+  n13 [label="13\nscheduled", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n14 [label="14\n¿Ahora dentro de la\ngracia del turno?", shape="diamond", fillcolor="#FFF3CD"];
+  n15 [label="15\nscheduled (en gracia)", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n16 [label="16\nabsent (gracia vencida)", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n17 [label="17\n¿Aplica salida\nanticipada y hay\ncheck-out?", shape="diamond", fillcolor="#FFF3CD"];
+  n18 [label="18\n¿Salió ≥ umbral\nantes del fin de\nturno?", shape="diamond", fillcolor="#FFF3CD"];
+  n19 [label="19\nearly_exit", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n20 [label="20\n¿Llegó tarde?", shape="diamond", fillcolor="#FFF3CD"];
+  n21 [label="21\nlate", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n22 [label="22\npresent", shape="box", style="rounded,filled", fillcolor="#D4EDDA"];
+  n23 [label="23\nFin", shape="ellipse", fillcolor="#E2E3E5", peripheries="2"];
+  n1 -> n2;
+  n2 -> n3 [label="sí"];
+  n2 -> n4 [label="no"];
+  n3 -> n5;
+  n4 -> n5;
+  n5 -> n9 [label="sí"];
+  n5 -> n6 [label="no"];
+  n6 -> n7 [label="sí"];
+  n6 -> n8 [label="no"];
+  n7 -> n23;
+  n8 -> n23;
+  n9 -> n17 [label="sí"];
+  n9 -> n10 [label="no"];
+  n10 -> n11 [label="sí"];
+  n10 -> n12 [label="no"];
+  n11 -> n23;
+  n12 -> n13 [label="sí"];
+  n12 -> n14 [label="no"];
+  n13 -> n23;
+  n14 -> n15 [label="sí"];
+  n14 -> n16 [label="no"];
+  n15 -> n23;
+  n16 -> n23;
+  n17 -> n18 [label="sí"];
+  n17 -> n20 [label="no"];
+  n18 -> n19 [label="sí"];
+  n18 -> n20 [label="no"];
+  n19 -> n23;
+  n20 -> n21 [label="sí"];
+  n20 -> n22 [label="no"];
+  n21 -> n23;
+  n22 -> n23;
+  {rank=same; n6; n7;}
+  {rank=same; n6; n8;}
+  {rank=same; n10; n11;}
+  {rank=same; n12; n13;}
+  {rank=same; n14; n15;}
+  {rank=same; n14; n16;}
+  {rank=same; n18; n19;}
+  {rank=same; n20; n21;}
+  {rank=same; n20; n22;}
+}

@@ -1,0 +1,60 @@
+@startuml d_pseq_fic_001_adapter_facial
+' Secuencia del patrón Adapter (identidad facial) en acción (CU-FIC-001 / CU-FACE-001)
+' Nombres reales del código: backend/app/routers/face.py, backend/app/services/face_rekognition.py
+' Render: plantuml -tsvg -tpng d_pseq_fic_001_adapter_facial.puml
+
+title Adapter facial en acción — Verificar identidad y fichar (CU-FACE-001 / CU-FIC-001)\nSecuencia del patrón D-PAT-FIC-001
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 180
+
+actor "Empleado" as EMP
+participant "UI-FIC-FACE\n<<boundary>>" as UI
+participant "VerificarIdentidadFacial\n<<control>> <<Client>>\nrouters/face.py · face_verify" as C
+participant "face_rekognition\n<<Adapter>>\nservices/face_rekognition.py" as AD
+participant "AWS Rekognition y S3\n<<Adaptee>>\n(boto3)" as AWS
+participant "RegistrarCheckIn\n<<control>>\nattendance.check_in_v2" as CI
+participant "VerificarFaceHandler\n<<ConcreteHandler>>\n(Chain del check-in)" as H
+
+== A. Verificar la cara (el Client usa el Adapter) ==
+EMP -> UI : 1. mirar a la cámara
+UI -> C : 2. POST /face/verify(imagen en base64)
+C -> AD : 3. decode_image_payload(image_base64)
+AD --> C : 4. bytes de la imagen
+C -> AD : 5. compare_with_enrollment(user_id, face_s3_key, bytes)
+AD -> AWS : 6. rekognition.detect_faces(bytes)\n(exige una sola cara frontal)
+AWS --> AD : 7. caras detectadas
+AD -> AWS : 8. rekognition.compare_faces(foto en S3, captura, umbral)
+AWS --> AD : 9. FaceMatches / similitud
+AD --> C : 10. (coincide, similitud)
+
+alt coincide con el rostro enrolado
+  C -> C : 11. _issue_face_token(user_id)\n(JWT de vida corta)
+  C --> UI : 12. verified = true + face_verification_token
+else no coincide
+  C --> UI : 12. verified = false, sin token (reintentar)
+end
+
+== B. Fichar con el token (la cadena solo verifica el token) ==
+UI -> CI : 13. POST /attendance/punch/check-in(..., face_verification_token)
+CI -> H : 14. handle(ctx)\nctx.face_token_verifier = verify_face_token
+H -> C : 15. verify_face_token(token, user_id)
+note right of H
+  El handler no habla con Rekognition ni con el Adapter:
+  solo valida el token que emitió face.py.
+end note
+break token ausente, vencido o de otro usuario (400)
+  H -[#red]-> CI : PunchChainAbort(400)
+  CI --> UI : error HTTP: volver a mirar a la cámara
+end
+H --> CI : 16. continúa la cadena (GPS, entrada abierta, persistir)
+
+legend right
+  Target: contrato implícito del módulo (upload_enrollment,
+  compare_with_enrollment); Python no declara una interfaz.
+  Si cambia el proveedor se reemplaza face_rekognition; face.py no cambia.
+  Enrolamiento: face_enroll → upload_enrollment → s3.put_object.
+endlegend
+@enduml

@@ -1,0 +1,58 @@
+@startuml d_pseq_sup_006_command_correccion
+' Secuencia del patrón Command (corrección de fichada) en acción (CU-SUP-006)
+' Nombres reales del código: backend/app/routers/punch_corrections.py y backend/app/services/punch_corrections.py
+' Render: plantuml -tsvg -tpng d_pseq_sup_006_command_correccion.puml
+
+title Command en acción — Corregir una fichada (CU-SUP-006)\nSecuencia del patrón D-PAT-SUP-006
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 180
+
+actor "Supervisor / Dueño" as SUP
+participant "UI-SUP-INCONSISTENCIAS\n<<boundary>>" as UI
+participant "AplicarCorreccionFichada\n<<control>> <<Client>> <<Invoker>>\npunch_corrections.correct_punch" as C
+participant "SetCheckoutCommand | AdjustPunchCommand\n<<ConcreteCommand>>\n(base: PunchCorrectionCommand)" as CMD
+database "Fichada (TimePunch)\n<<Receiver>>" as TP
+database "CorreccionFichada\n<<Receiver>> (auditoría)" as PC
+
+SUP -> UI : 1. corregir(acción, hora, motivo)
+UI -> C : 2. POST /attendance/punches/correct(body)
+
+C -> C : 3. permisos: _require_supervisor_or_owner y _can_force_check_out
+break sin permiso (403) / empleado o fichada inexistente (404) / sin asignación (400)
+  C -[#red]-> UI : error HTTP; no se arma ningún comando
+end
+
+alt acción = "set_checkout"
+  C -> CMD : 4. new SetCheckoutCommand(check_in, checkout_time, motivo, corregido_por, tipo de anomalía)
+else acción = "adjust_punch"
+  C -> CMD : 4. new AdjustPunchCommand(fichada, nueva_hora, motivo, corregido_por, tipo de anomalía)
+else acción desconocida
+  C -[#red]-> UI : HTTP 400
+end
+
+C -> CMD : 5. execute(db)
+activate CMD
+CMD -> CMD : 6. validar (salida posterior a la entrada, jornada no cerrada, horario distinto)
+break la validación falla (ValueError)
+  CMD -[#red]-> C : ValueError
+  C -> C : db.rollback()
+  C --> UI : HTTP 400 con el motivo
+end
+CMD -> TP : 7. crear check_out administrativo (set_checkout)\no cambiar punch_time (adjust_punch)
+CMD -> PC : 8. registrar la corrección (acción, antes y después, motivo, quién, severidad)
+CMD --> C : 9. CorrectionResult(acción, ids, audit_id)
+deactivate CMD
+
+C -> C : 10. db.commit()
+C --> UI : 11. PunchCorrectionOut(fichada corregida, auditoría, semáforo de historial)
+UI --> SUP : 12. fichada corregida
+
+legend right
+  El Invoker solo llama execute(db); no conoce el detalle de cada comando.
+  Validar, mutar y auditar ocurren juntos en el comando: o se aplica todo o se hace rollback.
+  En el código, correct_punch arma el comando (Client) y lo ejecuta (Invoker).
+endlegend
+@enduml

@@ -1,0 +1,104 @@
+@startuml d_sec_fic_002_registrar_check_out
+' D-SEC-FIC-002 — CU-FIC-002 Registrar check-out
+' Deriva de D-ROB-FIC-002 · mismos objetos
+' Render: plantuml -tsvg -tpng d_sec_fic_002_registrar_check_out.puml
+
+title D-SEC-FIC-002 — Registrar check-out (CU-FIC-002)\nDiagrama de secuencia — SiCheck
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 200
+
+actor "Empleado" as EMP
+
+participant "UI-FIC-FICHADA\n<<boundary>>" as B_FIC
+participant "UI-FIC-CHECKOUT\n<<boundary>>" as B_OUT
+participant "UI-FIC-ERROR-RADIO\n<<boundary>>" as B_ERR
+participant "UI-LOGIN\n<<boundary>>" as B_LOGIN
+
+participant "ValidarSesion\n<<control>>\n(CU-AUTH-001)" as C_AUTH
+participant "RegistrarCheckOut\n<<control>>" as C_OUT
+participant "ValidarUbicacionGPS\n<<control>>\n(CU-GPS-001)" as C_GPS
+
+database "Usuario\n<<entity>>" as E_USER
+database "AsignacionSede\n<<entity>>" as E_ASIG
+database "Sede\n<<entity>>" as E_SEDE
+database "Fichada\n<<entity>>" as E_FIC
+database "Jornada\n<<entity>>" as E_JOR
+
+== Apertura ==
+
+EMP -> B_FIC : 1. abrir()
+activate B_FIC
+B_FIC -> C_AUTH : 2. validarSesion()
+activate C_AUTH
+C_AUTH -> E_USER : 3. tieneRol(employee)
+C_AUTH --> B_FIC : 4. retorna acceso autorizado
+deactivate C_AUTH
+
+== Check-out ==
+
+EMP -> B_OUT : 5. presionarCheckOut()
+activate B_OUT
+B_OUT -> C_OUT : 6. registrar(sede, GPS)
+activate C_OUT
+
+note over C_OUT, C_GPS
+  Pasos 7-17: los ejecuta la cadena de validacion (Chain, D-PAT-FIC-002).
+  El control la arma y la invoca; las entidades solo responden consultas.
+end note
+C_OUT -> C_AUTH : 7. «include» validarSesion()
+activate C_AUTH
+C_OUT -> E_USER : 8. tieneRol(employee)
+C_OUT -> E_ASIG : 9. buscarActiva(sede)
+C_OUT -> E_SEDE : 10. cargar()
+C_OUT -> E_FIC : 11. ultimaFichada()
+C_OUT -> E_JOR : 12. estaAbierta()
+C_OUT -> C_GPS : 13. «include» validar(GPS, sede)
+activate C_GPS
+C_GPS -> E_SEDE : 14. leerGeocerca()
+C_GPS --> C_OUT : 15. retorna (esValido, distancia)
+deactivate C_GPS
+
+alt GPS dentro del radio
+  C_OUT -> E_FIC : 16. crear(check_out)
+  C_OUT -> E_JOR : 17. cerrar()
+  C_OUT --> B_FIC : 18. mostrarSinJornada()
+  deactivate C_OUT
+  B_FIC --> EMP : 19. muestra sin jornada activa
+else EX-02 — fuera de radio
+  C_OUT -> B_ERR : mostrarFueraDeRadio(distancia, radio)
+  activate B_ERR
+  B_ERR --> EMP : informa distancia y radio
+  deactivate B_ERR
+  deactivate C_OUT
+else EX-01 — sin check_in abierto
+  C_OUT --> B_OUT : mostrarError(EX-01 sin check_in abierto)
+  deactivate C_OUT
+  B_OUT --> EMP : informa EX-01
+else EX-04 — sin AsignacionSede
+  C_OUT --> B_OUT : mostrarError(EX-04 sin AsignacionSede)
+  deactivate C_OUT
+  B_OUT --> EMP : informa EX-04
+else EX-03 — sesion invalida
+  C_AUTH -> B_LOGIN : mostrarLogin()
+  deactivate C_AUTH
+  deactivate C_OUT
+  activate B_LOGIN
+  B_LOGIN --> EMP : pantalla login
+  deactivate B_LOGIN
+end
+
+deactivate B_OUT
+deactivate B_FIC
+
+legend right
+  Mismos objetos que D-ROB-FIC-002
+  Includes: AUTH · GPS · sin facial
+  Chain: asig → abierta → GPS → persist
+  Mensaje = operacion(args) de la clase que lo recibe
+endlegend
+
+@enduml

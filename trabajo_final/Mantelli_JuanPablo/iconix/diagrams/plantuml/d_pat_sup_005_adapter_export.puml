@@ -1,0 +1,66 @@
+@startuml d_pat_sup_005_adapter_export
+' D-PAT-SUP-005 — Adapter · exportación de pre-liquidación (CU-SUP-005)
+' Roles GoF con los nombres reales del código (backend/app/services/payroll_export.py)
+' Render: plantuml -tsvg -tpng d_pat_sup_005_adapter_export.puml
+
+title D-PAT-SUP-005 — ExportadorPreliquidacion\nbased on: Adapter (GoF)
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+
+class "ExportarPreLiquidacion\n<<control>>\n<<Client>>\n<size:9><color:#555555>módulo: routers/pre_liquidations.py</color></size>" as Client {
+  + exportar(formato) : archivo
+}
+
+class "get_payroll_exporter\n<<selector>>\n<size:9><color:#555555>función de services/payroll_export.py</color></size>" as Sel {
+  + get_payroll_exporter()
+}
+
+abstract class "PayrollExportTarget\n<<Target>>\n<size:9><color:#555555>módulo: services/payroll_export.py</color></size>" as Target {
+  + export()
+}
+
+class "CsvPayrollExporter\n<<Adapter>>\n(producción)" as Csv {
+  + export()
+}
+
+class "ArcaPayrollExporter\n<<Adapter>>\n(stub: no integrado)" as Arca {
+  + export()
+}
+
+class "csv.DictWriter\n<<Adaptee>>\n(biblioteca estándar)" as Dw {
+  + writeheader()
+  + writerow()
+}
+
+class "Libro de Sueldos Digital (ARCA)\n<<Adaptee>> futuro" as Libro
+
+Client --> Sel : pide el exportador
+Client --> Target : usa export()
+Sel ..> Csv : crea
+Sel ..> Arca : crea
+Csv --|> Target
+Arca --|> Target
+Csv --> Dw : traduce
+Arca ..> Libro : traducirá
+
+note right of Client
+  pattern: ExportadorPreliquidacion
+  based on: Adapter
+  because: el router no debe conocer el
+  formato del archivo de sueldos
+  where:
+  Client  = ExportarPreLiquidacion
+  Target  = PayrollExportTarget.export()
+  Adapter = CsvPayrollExporter | ArcaPayrollExporter
+  Adaptee = csv.DictWriter | Libro de Sueldos Digital
+end note
+
+note bottom of Target
+  Las horas N / 50 / 100 NO son un patrón:
+  se calculan con OvertimePolicy del Contrato
+  (overtime_rules.py). Ver la ficha.
+end note
+
+@enduml
