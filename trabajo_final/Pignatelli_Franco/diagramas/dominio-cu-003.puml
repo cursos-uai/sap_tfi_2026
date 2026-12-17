@@ -40,6 +40,6 @@ PI -[hidden]right- AN
 BI -[hidden]right- RM
 
 legend bottom
-Modelo conceptual: sin atributos (ver 10.4.4.2); flechas de un solo sentido.
+Modelo conceptual: sin atributos (ver 10.1.4.2); flechas de un solo sentido.
 endlegend
 @enduml

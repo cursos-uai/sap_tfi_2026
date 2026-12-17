@@ -12,7 +12,7 @@ skinparam rectangle<<core>> {
   BorderColor #1E3A5F
   BorderThickness 3
 }
-' Mapa de navegación — punto 10.5.1 del documento funcional (09-09, D-13).
+' Mapa de navegación — punto 10.2.1 del documento funcional (09-09, D-13).
 ' Fuente de verdad: frontend/src/App.tsx (una caja por cada Route) y
 ' frontend/src/components/layout/navConfig.ts (barra inferior, menú «Más» y menú lateral).
 ' Las cajas con borde grueso son las pantallas de los casos de uso core y llevan el nombre del boundary de la robustez.
